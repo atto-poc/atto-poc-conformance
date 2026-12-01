@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "workloads": [
+    {
+      "id": "crdt-smoke-v1",
+      "repository": "atto-poc/atto-crdt.atto",
+      "commit": "589fca61aa403c6c0bcdb8b565a2322b663ef32c",
+      "packageBlob": "0d270af85fc316abae2127c8d612fadce066dbe0",
+      "entryBlob": "c1571bf3d74ccc513d416e8fd3442cdb45f3d79a",
+      "entry": "src/main.atto",
+      "referenceCompiler": {
+        "repository": "atto-lang/atto-source.java",
+        "commit": "473606254a04518d94efcd1714814ce359619743"
+      },
+      "stdout": "PASS crdt\n",
+      "exitCode": 0,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "banking-ledger-smoke-v1",
+      "repository": "atto-poc/atto-banking-ledger.atto",
+      "commit": "02c20b3950b19a14aa7f3ba2667314cf45f008f0",
+      "packageBlob": "bfbbe198fab14009cdca56ec0b8bb67ec7c96c80",
+      "entryBlob": "35820cb1059cf09087dd8b37f59fc37e60dd8820",
+      "entry": "src/main.atto",
+      "referenceCompiler": {
+        "repository": "atto-lang/atto-source.java",
+        "commit": "473606254a04518d94efcd1714814ce359619743"
+      },
+      "stdout": "PASS banking-ledger\n",
+      "exitCode": 0,
+      "status": "NOT_EXECUTED"
+    }
+  ]
+}
