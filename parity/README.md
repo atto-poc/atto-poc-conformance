@@ -1,0 +1,3 @@
+# Scalar CRDT and ledger parity
+
+256 checks in the same Atto source bytes compare bounded scalar joins and atomic two-account arithmetic against literal expected results. Rust compiles to import-free Wasm; LLVM emits IR linked by Clang at O0 and O2. Both require actual guest execution and reject an unbound symbol without output. The expected main result is 42; failure branches return 1–4. Compiler source commits are pinned in CI. This is a scalar projection, not the original class/Array guest, actor/ownership, persistence, native zero-GC or whole-application parity. No execution is claimed until exact-head CI completes.
