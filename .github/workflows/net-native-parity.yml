@@ -1,0 +1,59 @@
+name: Native .NET scalar qualification
+on:
+  pull_request:
+    paths:
+      - 'parity/**'
+      - '.github/workflows/net-native-parity.yml'
+permissions:
+  contents: read
+jobs:
+  net-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      COMPILER_SHA: 83f6f802ec950db02c9a4bf946f512c78f73e62e
+      GUEST_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          path: poc
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Fetch exact public compiler
+        run: |
+          set -euo pipefail
+          git init compiler
+          GIT_TERMINAL_PROMPT=0 git -C compiler fetch --depth=1 https://github.com/atto-lang/atto-source.net.git "$COMPILER_SHA"
+          git -C compiler checkout --detach FETCH_HEAD
+          test "$(git -C compiler rev-parse HEAD)" = "$COMPILER_SHA"
+          test "$(git -C poc rev-parse HEAD)" = "$GUEST_SHA"
+          echo "compiler_tree=$(git -C compiler rev-parse 'HEAD^{tree}')"
+          echo "poc_tree=$(git -C poc rev-parse 'HEAD^{tree}')"
+          sha256sum poc/parity/net-balance.atto
+          dotnet --info
+      - name: Publish actual compiler and application NativeAOT
+        working-directory: compiler
+        run: bash scripts/publish-linux.sh ../poc/parity/net-balance.atto artifacts/poc-parity
+      - name: Execute native application and negative compiler check
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd compiler
+          bin=artifacts/compiler/linux-x64/oresnet
+          guest=artifacts/poc-parity/linux-x64/oreslang-app
+          bash verification/assert-linux-native-release.sh "$bin"
+          bash verification/assert-linux-native-release.sh "$guest"
+          timeout 30 "$guest" > "$RUNNER_TEMP/net.stdout"
+          printf '%s\n' 100 > "$RUNNER_TEMP/net.expected"
+          diff -u "$RUNNER_TEMP/net.expected" "$RUNNER_TEMP/net.stdout"
+          sha256sum "$bin" "$guest" "$RUNNER_TEMP/net.stdout"
+          printf '%s\n' 'pub fnc main(): int { return missing_symbol; }' > "$RUNNER_TEMP/negative.atto"
+          rc=0
+          timeout 30 "$bin" compile "$RUNNER_TEMP/negative.atto" --out "$RUNNER_TEMP/negative.dll" > "$RUNNER_TEMP/negative.stdout" 2> "$RUNNER_TEMP/negative.stderr" || rc=$?
+          test "$rc" = 1
+          test -s "$RUNNER_TEMP/negative.stderr"
+          test ! -e "$RUNNER_TEMP/negative.dll"
+          echo 'PASS .NET NativeAOT scalar balance and negative admission'
