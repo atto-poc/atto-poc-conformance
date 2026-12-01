@@ -2,7 +2,8 @@ name: Evidence contract (host only)
 on:
   pull_request:
     paths:
-      - 'evidence*.mjs'
+      - '*.mjs'
+      - 'registry/**'
       - '.github/workflows/evidence-contract.yml'
 permissions:
   contents: read
@@ -15,4 +16,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test evidence.test.mjs
+      - run: node --test evidence.test.mjs models.test.mjs
