@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const bytes = readFileSync(process.argv[2]);
+assert.ok(WebAssembly.validate(bytes));
+const module = new WebAssembly.Module(bytes);
+assert.deepEqual(WebAssembly.Module.imports(module), []);
+const instance = new WebAssembly.Instance(module, {});
+assert.equal(instance.exports.main(),42n);
+assert.equal(instance.exports.panic_code.value,0);
+console.log("PASS Rust-compiled Wasm scalar return 42");
