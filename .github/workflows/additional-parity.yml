@@ -59,3 +59,28 @@ jobs:
           esac
       - name: Execute compiler-generated arithmetic guests
         run: node poc/parity/arithmetic.mjs "$BACKEND" "$PWD/compiler"
+  formal-i64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Verify exact head and solver version
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          git rev-parse 'HEAD^{tree}'
+          sha256sum parity/i64-balance.smt2
+          sudo apt-get update
+          sudo apt-get install -y z3
+          z3 --version
+      - name: Check integer bounds and negative control
+        run: |
+          set -euo pipefail
+          z3 parity/i64-balance.smt2 > "$RUNNER_TEMP/actual"
+          cat "$RUNNER_TEMP/actual"
+          printf '%s\n' unsat unsat unsat sat sat unsat > "$RUNNER_TEMP/expected"
+          diff -u "$RUNNER_TEMP/expected" "$RUNNER_TEMP/actual"
