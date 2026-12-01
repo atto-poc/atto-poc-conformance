@@ -48,3 +48,36 @@ Select a small deterministic actor workload (e.g. CRDT convergence or a ledger f
 Suggested layout: `registry/` manifests, `workloads/` fixtures, `adapters/` runners, `schemas/` evidence contracts, `tests/` admission tests, `formal/` models, `reports/` generated matrix. See [Atto specification](https://github.com/atto-lang/atto-spec).
 
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+### Registry and execution protocol
+
+Define a closed, versioned JSON manifest with POC repository, exact Git tree identity, package entry point, workload identifier and digest, seed, input fixture, oracle identifier, applicable target profiles, required capabilities, time/memory ceilings and expected outcomes. Reject duplicate keys, unknown schema versions, malformed digests and ambiguous targets. Keep fixture identity independent of runner identity.
+
+A local dispatcher resolves each manifest to a pinned compiler adapter, builds the actual guest, records the executed command and exit status, captures normalized output plus raw artifacts and validates against the independent oracle. Normalize only explicitly declared nondeterministic fields; never normalize away correctness failures. Publish results atomically under the tuple (POC tree, compiler tree, target, workload digest, profile).
+
+### Evidence admission
+
+Use explicit states: NOT_EXECUTED, UNSUPPORTED, HOST_ONLY, EXECUTED_FAIL and EXECUTED_PASS. A passing receipt must establish actual nonempty guest-execution steps, pinned identities, output/oracle agreement and successful required tests. Keep model-checker results and performance receipts in separate evidence channels. Authorized alternate-org carriers must retain verified source-to-mirror tree equivalence and runner provenance; never transfer private material to unapproved destinations.
+
+### First implementation slices
+
+1. Define schemas and canonical JSON encoding, plus independent validator tests.
+2. Register CRDT counter, banking ledger and a reservation workload; use their actual checked-in fixtures and explicit expected outcomes.
+3. Implement two available backend adapters and run identical guest fixtures; publish a generated matrix including unsupported capabilities.
+4. Add malformed/duplicate-key JSON, forged success metadata, stale tree, mismatched oracle, missing artifact and zero-step negative fixtures.
+5. Extend registry discovery to all 123 application POCs, recording missing prerequisites and deterministic workload IDs instead of silently inventing support.
+6. Add opt-in benchmark profiles, allocation measurement and AOT/zero-guest-GC capability-specific qualification.
+
+### Formal verification
+
+Model evidence admission as a finite state machine. Check that PASS implies all mandatory predicates; removing any one predicate must make PASS unreachable. Check that receipts for different trees, target profiles or workload digests cannot substitute for one another. Document trust assumptions, bounded state space and counterexamples. Independently test the implemented validator against the model.
+
+### Reporting
+
+Generate an offline-readable matrix with one row per POC and columns for applicable backends, maturity, workload, evidence status and canonical capability gaps. Keep raw receipts linked by digest. Report coverage of the registry separately from pass rate, and show unexecuted/unsupported targets in the denominator rather than hiding them.
+
+Benchmark the validator and dispatcher on synthetic manifests, reporting validation latency, throughput, peak memory and crash-safe recovery. No fabricated performance or conformance claims.
+<!-- /atto-poc-implementation-v2 -->
