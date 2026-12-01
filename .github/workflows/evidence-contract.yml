@@ -4,6 +4,7 @@ on:
     paths:
       - '*.mjs'
       - 'registry/**'
+      - 'formal/**'
       - '.github/workflows/evidence-contract.yml'
 permissions:
   contents: read
@@ -17,3 +18,21 @@ jobs:
         with:
           node-version: '22'
       - run: node --test evidence.test.mjs models.test.mjs
+  formal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install and identify Z3
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y z3
+          z3 --version
+      - name: Check exact proof outcomes
+        shell: bash
+        run: |
+          set -euo pipefail
+          z3 formal/crdt-ledger.smt2 > "$RUNNER_TEMP/proof.actual"
+          cat "$RUNNER_TEMP/proof.actual"
+          printf '%s\n' unsat unsat unsat unsat unsat unsat unsat sat > "$RUNNER_TEMP/proof.expected"
+          diff -u "$RUNNER_TEMP/proof.expected" "$RUNNER_TEMP/proof.actual"
