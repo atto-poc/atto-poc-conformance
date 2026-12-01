@@ -81,3 +81,7 @@ Generate an offline-readable matrix with one row per POC and columns for applica
 
 Benchmark the validator and dispatcher on synthetic manifests, reporting validation latency, throughput, peak memory and crash-safe recovery. No fabricated performance or conformance claims.
 <!-- /atto-poc-implementation-v2 -->
+
+## Executable evidence-contract prototype
+
+Run `node --test evidence.test.mjs` using Node 22. The validator in `evidence.mjs` accepts only canonical JSON (sorted keys, compact encoding, safe integers, bounded length/depth); it checks tree identities, workload and expected output digest, target, execution class and internally consistent step/exit data. Matching claims produce **CANDIDATE_PASS**, never EXECUTED_PASS. The validator does not authenticate runner identities, verify Git trees or fetch artifacts; a separate trusted runner integration must establish those facts before promotion. Host-only tests are not guest conformance. The initial CI workflow tests the host validator only.
