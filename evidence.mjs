@@ -16,7 +16,7 @@ function parseCanonical(raw) {
 }
 
 function exactKeys(o,keys) {
-  return o!==null&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).sort().join(",")===keys.slice().sort().join(",")&&Object.keys(o).length===keys.length;
+  return o!==null&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k));
 }
 
 function assess(manifestRaw,receiptRaw) {
