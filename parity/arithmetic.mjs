@@ -6,6 +6,26 @@ import {spawnSync} from "node:child_process";
 import {pathToFileURL} from "node:url";
 const [target,compiler]=process.argv.slice(2);
 const corpus=[["2+3*4","14"],["(2+3)*4","20"],["(8-3)*5+2","27"],["100-(3+2)-19","76"],["3*4-2*5-7","-5"],["0-0","0"],["(-7)*6","-42"],["9223372036854775807-1","9223372036854775806"],["-9223372036854775808","-9223372036854775808"],["(100-20)+20","100"],["(20+1)-1","20"],["(7-3)*(9-2)","28"]];
+const extension=JSON.parse(readFileSync(new URL("./quota-vector-arithmetic.json",import.meta.url),"utf8"));
+assert.equal(extension.length,24);
+for(const r of extension){
+  if(r.kind==="quota"){
+    const {g,s,d,c,charge}=r.input;
+    let G=g,S=s;
+    for(let i=0;i<d;i++){if(G<4)G++;if(S<3)S++;}
+    const debit=G>=c&&S>=c?c:0;
+    assert.equal(charge,debit);
+    assert.equal(r.expression,`(${G}-${debit})*10+(${S}-${debit})`);
+    assert.equal(r.expected,String((G-debit)*10+S-debit));
+  }else{
+    assert.equal(r.kind,"vector-encoding");
+    const {a,i,value}=r.input;
+    const b=a.map((x,j)=>i===j?value:x);
+    assert.equal(r.expression,b.map((v,j)=>`(${v}*${10**(3-j)})`).join("+"));
+    assert.equal(r.expected,String(Number(b.join(""))));
+  }
+  corpus.push([r.expression,r.expected]);
+}
 const dir=mkdtempSync(join(tmpdir(),"atto-arithmetic-"));
 const invoke=(cmd,args)=>{const r=spawnSync(cmd,args,{encoding:"utf8",timeout:30000,maxBuffer:1048576});assert.equal(r.error,undefined);return r;};
 function success(cmd,args){const r=invoke(cmd,args);assert.equal(r.status,0,r.stderr);return r.stdout;}
