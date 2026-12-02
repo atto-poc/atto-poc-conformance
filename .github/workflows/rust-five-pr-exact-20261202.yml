@@ -1,0 +1,84 @@
+name: Rust five-PR exact-tree qualification
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths: ['.github/workflows/rust-five-pr-exact-20261202.yml']
+permissions: {}
+jobs:
+  qualify:
+    if: github.event.pull_request.head.ref == 'ci/rust-five-pr-exact-20261202' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: candidate-focused
+            head: cc034070a037754a4765cef88c4d49761fbbabf1
+            tree: 2f530d30bd2850f3e381aa1839e8beb32bc7c334
+          - lane: candidate-full
+            head: cc034070a037754a4765cef88c4d49761fbbabf1
+            tree: 2f530d30bd2850f3e381aa1839e8beb32bc7c334
+          - lane: baseline-full
+            head: b6a64313800d6338ce3510e5b5470ec5bdbaffcf
+            tree: fde908eac6f28de39b502ce77bb347d90668bff7
+    env:
+      EXPECTED_SOURCE_SHA: ${{ matrix.head }}
+      EXPECTED_TREE: ${{ matrix.tree }}
+      GIT_TERMINAL_PROMPT: '0'
+      RUST_MIN_STACK: '16777216'
+    steps:
+      - name: Fetch public source without credentials and bind exact tree
+        run: |
+          set -euo pipefail
+          git init source
+          git -C source -c credential.helper= fetch --depth=1 https://github.com/atto-lang/atto-source.rs.git "$EXPECTED_SOURCE_SHA"
+          git -C source checkout --detach FETCH_HEAD
+          test "$(git -C source rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+          test "$(git -C source rev-parse 'HEAD^{tree}')" = "$EXPECTED_TREE"
+          test -z "$(git -C source status --porcelain)"
+          git -C source log -1 --format='SOURCE_HEAD_TREE %H %T'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.16.0'
+      - name: Install pinned Rust toolchain
+        run: rustup toolchain install 1.85.1 --profile minimal
+      - name: Focused native and Wasm guest regression tests
+        if: matrix.lane == 'candidate-focused'
+        working-directory: source
+        run: |
+          set -euo pipefail
+          cargo +1.85.1 test --locked --test vrtl_dsp_guest --test vrtl_policy_guest -- --nocapture
+          cargo +1.85.1 test --locked actor_stack_bound -- --nocapture
+          rustup default 1.85.1
+          bash experimental/llvm-aot/ci/verify-native-guest.sh
+      - name: Exact sampling models and SAT mutation controls
+        if: matrix.lane == 'candidate-focused'
+        working-directory: source
+        run: |
+          set -euo pipefail
+          test "$(git hash-object core/perf_policy.atto)" = 9f007dae8df3e315697298dd9af3ef9439e85cfa
+          test "$(git hash-object verification/formal/perf-sampling-doubling-v1.smt2)" = df7aae4e9c14a201003f3251d6eea17de1d1bdd6
+          test "$(git hash-object verification/formal/perf-sampling-termination-v1.smt2)" = c28cdaf080ecf9bcc9a2d86736fd090d79af9c74
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends z3
+          z3 --version
+          actual="$(z3 verification/formal/perf-sampling-doubling-v1.smt2)"
+          printf '%s\n' "$actual"
+          test "$actual" = "$(printf '%s\n' unsat unsat unsat unsat unsat unsat sat sat)"
+          actual="$(z3 verification/formal/perf-sampling-termination-v1.smt2)"
+          printf '%s\n' "$actual"
+          test "$actual" = "$(printf '%s\n' unsat unsat unsat unsat unsat sat sat)"
+      - name: Full Rust suite for baseline comparison
+        if: matrix.lane != 'candidate-focused'
+        working-directory: source
+        run: cargo +1.85.1 test --locked --no-fail-fast
+      - name: Recheck source identity
+        if: always()
+        working-directory: source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$EXPECTED_TREE"
+          git diff --exit-code HEAD
+          git log -1 --format='SOURCE_HEAD_TREE_AFTER %H %T'
