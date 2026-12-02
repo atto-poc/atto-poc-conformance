@@ -44,7 +44,7 @@ jobs:
           test "$(git -C poc rev-parse HEAD)" = "$GUEST_SHA"
           echo "compiler_tree=$(git -C compiler rev-parse 'HEAD^{tree}')"
           echo "poc_tree=$(git -C poc rev-parse 'HEAD^{tree}')"
-          sha256sum poc/parity/scalar.atto poc/parity/raft-term.atto poc/parity/reactive-diamond.atto poc/parity/incremental-dag.atto poc/parity/graph-cache.atto poc/parity/topological-1.atto poc/parity/topological-2.atto poc/parity/topological-3.atto
+          sha256sum poc/parity/scalar.atto poc/parity/raft-term.atto poc/parity/reactive-diamond.atto poc/parity/incremental-dag.atto poc/parity/graph-cache.atto poc/parity/topological-1.atto poc/parity/topological-2.atto poc/parity/topological-3.atto poc/parity/saga-compensation.atto
           rustc --version
           cargo --version
           clang --version
@@ -71,7 +71,7 @@ jobs:
           fi
           test -s "$work/negative.log"
           test ! -e "$work/negative.out"
-          for fixture in scalar raft-term reactive-diamond incremental-dag graph-cache topological-1 topological-2 topological-3; do
+          for fixture in scalar raft-term reactive-diamond incremental-dag graph-cache topological-1 topological-2 topological-3 saga-compensation; do
             source="$PWD/poc/parity/$fixture.atto"
             echo "Executing $fixture"
             if [[ "$COMPILER_BIN" == attoc ]]; then
