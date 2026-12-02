@@ -1,0 +1,326 @@
+[
+  {
+    "kind": "quota",
+    "expression": "(0-0)*10+(0-0)",
+    "expected": "0",
+    "input": {
+      "g": 0,
+      "s": 0,
+      "d": 0,
+      "c": 3,
+      "charge": 0
+    }
+  },
+  {
+    "kind": "quota",
+    "expression": "(1-0)*10+(1-0)",
+    "expected": "11",
+    "input": {
+      "g": 0,
+      "s": 0,
+      "d": 1,
+      "c": 3,
+      "charge": 0
+    }
+  },
+  {
+    "kind": "quota",
+    "expression": "(4-3)*10+(3-3)",
+    "expected": "10",
+    "input": {
+      "g": 0,
+      "s": 0,
+      "d": 4,
+      "c": 3,
+      "charge": 3
+    }
+  },
+  {
+    "kind": "quota",
+    "expression": "(0-0)*10+(3-0)",
+    "expected": "3",
+    "input": {
+      "g": 0,
+      "s": 3,
+      "d": 0,
+      "c": 3,
+      "charge": 0
+    }
+  },
+  {
+    "kind": "quota",
+    "expression": "(1-0)*10+(3-0)",
+    "expected": "13",
+    "input": {
+      "g": 0,
+      "s": 3,
+      "d": 1,
+      "c": 3,
+      "charge": 0
+    }
+  },
+  {
+    "kind": "quota",
+    "expression": "(4-3)*10+(3-3)",
+    "expected": "10",
+    "input": {
+      "g": 0,
+      "s": 3,
+      "d": 4,
+      "c": 3,
+      "charge": 3
+    }
+  },
+  {
+    "kind": "quota",
+    "expression": "(4-0)*10+(0-0)",
+    "expected": "40",
+    "input": {
+      "g": 4,
+      "s": 0,
+      "d": 0,
+      "c": 3,
+      "charge": 0
+    }
+  },
+  {
+    "kind": "quota",
+    "expression": "(4-0)*10+(1-0)",
+    "expected": "41",
+    "input": {
+      "g": 4,
+      "s": 0,
+      "d": 1,
+      "c": 3,
+      "charge": 0
+    }
+  },
+  {
+    "kind": "quota",
+    "expression": "(4-3)*10+(3-3)",
+    "expected": "10",
+    "input": {
+      "g": 4,
+      "s": 0,
+      "d": 4,
+      "c": 3,
+      "charge": 3
+    }
+  },
+  {
+    "kind": "quota",
+    "expression": "(4-3)*10+(3-3)",
+    "expected": "10",
+    "input": {
+      "g": 4,
+      "s": 3,
+      "d": 0,
+      "c": 3,
+      "charge": 3
+    }
+  },
+  {
+    "kind": "quota",
+    "expression": "(4-3)*10+(3-3)",
+    "expected": "10",
+    "input": {
+      "g": 4,
+      "s": 3,
+      "d": 1,
+      "c": 3,
+      "charge": 3
+    }
+  },
+  {
+    "kind": "quota",
+    "expression": "(4-3)*10+(3-3)",
+    "expected": "10",
+    "input": {
+      "g": 4,
+      "s": 3,
+      "d": 4,
+      "c": 3,
+      "charge": 3
+    }
+  },
+  {
+    "kind": "vector-encoding",
+    "expression": "(0*1000)+(2*100)+(3*10)+(4*1)",
+    "expected": "234",
+    "input": {
+      "a": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "i": 0,
+      "value": 0
+    }
+  },
+  {
+    "kind": "vector-encoding",
+    "expression": "(2*1000)+(2*100)+(3*10)+(4*1)",
+    "expected": "2234",
+    "input": {
+      "a": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "i": 0,
+      "value": 2
+    }
+  },
+  {
+    "kind": "vector-encoding",
+    "expression": "(9*1000)+(2*100)+(3*10)+(4*1)",
+    "expected": "9234",
+    "input": {
+      "a": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "i": 0,
+      "value": 9
+    }
+  },
+  {
+    "kind": "vector-encoding",
+    "expression": "(1*1000)+(0*100)+(3*10)+(4*1)",
+    "expected": "1034",
+    "input": {
+      "a": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "i": 1,
+      "value": 0
+    }
+  },
+  {
+    "kind": "vector-encoding",
+    "expression": "(1*1000)+(2*100)+(3*10)+(4*1)",
+    "expected": "1234",
+    "input": {
+      "a": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "i": 1,
+      "value": 2
+    }
+  },
+  {
+    "kind": "vector-encoding",
+    "expression": "(1*1000)+(9*100)+(3*10)+(4*1)",
+    "expected": "1934",
+    "input": {
+      "a": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "i": 1,
+      "value": 9
+    }
+  },
+  {
+    "kind": "vector-encoding",
+    "expression": "(1*1000)+(2*100)+(0*10)+(4*1)",
+    "expected": "1204",
+    "input": {
+      "a": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "i": 2,
+      "value": 0
+    }
+  },
+  {
+    "kind": "vector-encoding",
+    "expression": "(1*1000)+(2*100)+(2*10)+(4*1)",
+    "expected": "1224",
+    "input": {
+      "a": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "i": 2,
+      "value": 2
+    }
+  },
+  {
+    "kind": "vector-encoding",
+    "expression": "(1*1000)+(2*100)+(9*10)+(4*1)",
+    "expected": "1294",
+    "input": {
+      "a": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "i": 2,
+      "value": 9
+    }
+  },
+  {
+    "kind": "vector-encoding",
+    "expression": "(1*1000)+(2*100)+(3*10)+(0*1)",
+    "expected": "1230",
+    "input": {
+      "a": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "i": 3,
+      "value": 0
+    }
+  },
+  {
+    "kind": "vector-encoding",
+    "expression": "(1*1000)+(2*100)+(3*10)+(2*1)",
+    "expected": "1232",
+    "input": {
+      "a": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "i": 3,
+      "value": 2
+    }
+  },
+  {
+    "kind": "vector-encoding",
+    "expression": "(1*1000)+(2*100)+(3*10)+(9*1)",
+    "expected": "1239",
+    "input": {
+      "a": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "i": 3,
+      "value": 9
+    }
+  }
+]
