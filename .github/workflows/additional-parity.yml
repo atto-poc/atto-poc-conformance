@@ -1,0 +1,86 @@
+name: Additional scalar backend qualification
+on:
+  pull_request:
+    paths:
+      - 'parity/**'
+      - '.github/workflows/additional-parity.yml'
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: forge
+            repo: atto-source.forge
+            sha: 05096cbb40ad4c48b3ca0e840890ea7188cb9b30
+          - target: cranelift
+            repo: atto-source.cranelift
+            sha: 576a4879480ce782be30ee7b1ec6797fdf1d20aa
+          - target: js
+            repo: atto-source.js
+            sha: c73ed3f79b3383f3b22cfba5ef928eae89d6ceff
+    env:
+      BACKEND: ${{ matrix.target }}
+      COMPILER_REPO: ${{ matrix.repo }}
+      COMPILER_SHA: ${{ matrix.sha }}
+      GUEST_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          path: poc
+      - name: Fetch pinned public compiler
+        run: |
+          set -euo pipefail
+          git init compiler
+          GIT_TERMINAL_PROMPT=0 git -C compiler fetch --depth=1 "https://github.com/atto-lang/$COMPILER_REPO.git" "$COMPILER_SHA"
+          git -C compiler checkout --detach FETCH_HEAD
+          test "$(git -C compiler rev-parse HEAD)" = "$COMPILER_SHA"
+          test "$(git -C poc rev-parse HEAD)" = "$GUEST_SHA"
+          echo "compiler_tree=$(git -C compiler rev-parse 'HEAD^{tree}')"
+          echo "poc_tree=$(git -C poc rev-parse 'HEAD^{tree}')"
+          sha256sum poc/parity/arithmetic.mjs
+          node --version
+      - name: Build selected compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$BACKEND" in
+            forge) cmake -S compiler -B compiler/build -DCMAKE_BUILD_TYPE=Release
+                   cmake --build compiler/build --target forge_scalar --parallel 2;;
+            cranelift) (cd compiler && cargo build --locked --release --bin orescranelift);;
+            js) node --check compiler/src/atto-scalar-v1.mjs;;
+            *) exit 1;;
+          esac
+      - name: Execute compiler-generated arithmetic guests
+        run: node poc/parity/arithmetic.mjs "$BACKEND" "$PWD/compiler"
+  formal-i64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Verify exact head and solver version
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          git rev-parse 'HEAD^{tree}'
+          sha256sum parity/i64-balance.smt2
+          sudo apt-get update
+          sudo apt-get install -y z3
+          z3 --version
+      - name: Check integer bounds and negative control
+        run: |
+          set -euo pipefail
+          z3 parity/i64-balance.smt2 > "$RUNNER_TEMP/actual"
+          cat "$RUNNER_TEMP/actual"
+          printf '%s\n' unsat unsat unsat sat sat unsat > "$RUNNER_TEMP/expected"
+          diff -u "$RUNNER_TEMP/expected" "$RUNNER_TEMP/actual"

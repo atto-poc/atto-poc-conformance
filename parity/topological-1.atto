@@ -1,0 +1,223 @@
+// Four-node Kahn traversal using scalar mask values only.
+// Independent permutation oracle supplies literal expected schedules.
+pub fnc member(int mask,int node): bool {
+  if node == 0 then return mask == 1 || mask == 3 || mask == 5 || mask == 7 || mask == 9 || mask == 11 || mask == 13 || mask == 15; fi
+  if node == 1 then return mask == 2 || mask == 3 || mask == 6 || mask == 7 || mask == 10 || mask == 11 || mask == 14 || mask == 15; fi
+  if node == 2 then return mask == 4 || mask == 5 || mask == 6 || mask == 7 || mask == 12 || mask == 13 || mask == 14 || mask == 15; fi
+  if node == 3 then return mask == 8 || mask == 9 || mask == 10 || mask == 11 || mask == 12 || mask == 13 || mask == 14 || mask == 15; fi
+  return false;
+}
+pub fnc ready(int mask,int visitedMask,int node): bool {
+  return !member(visitedMask,node) && (!member(mask,0) || member(visitedMask,0)) && (!member(mask,1) || member(visitedMask,1)) && (!member(mask,2) || member(visitedMask,2)) && (!member(mask,3) || member(visitedMask,3));
+}
+pub fnc choose(int p0,int p1,int p2,int p3,int visitedMask): int {
+  if ready(p0,visitedMask,0) then return 0; fi
+  if ready(p1,visitedMask,1) then return 1; fi
+  if ready(p2,visitedMask,2) then return 2; fi
+  if ready(p3,visitedMask,3) then return 3; fi
+  return -1;
+}
+pub fnc bit(int node): int {
+  if node == 0 then return 1; fi
+  if node == 1 then return 2; fi
+  if node == 2 then return 4; fi
+  return 8;
+}
+pub fnc schedule(int p0,int p1,int p2,int p3): int {
+  const a = choose(p0,p1,p2,p3,0);
+  if a < 0 then return -1; fi
+  const m1 = bit(a);
+  const b = choose(p0,p1,p2,p3,m1);
+  if b < 0 then return -1; fi
+  const m2 = m1+bit(b);
+  const c = choose(p0,p1,p2,p3,m2);
+  if c < 0 then return -1; fi
+  const d = choose(p0,p1,p2,p3,m2+bit(c));
+  if d < 0 then return -1; fi
+  return (a+1)*1000+(b+1)*100+(c+1)*10+d+1;
+}
+pub fnc main(): int {
+  if schedule(0,0,0,0) != 1234 then return 1; fi
+  if schedule(0,1,0,0) != 1234 then return 1; fi
+  if schedule(0,0,1,0) != 1234 then return 1; fi
+  if schedule(0,1,1,0) != 1234 then return 1; fi
+  if schedule(0,0,0,1) != 1234 then return 1; fi
+  if schedule(0,1,0,1) != 1234 then return 1; fi
+  if schedule(0,0,1,1) != 1234 then return 1; fi
+  if schedule(0,1,1,1) != 1234 then return 1; fi
+  if schedule(2,0,0,0) != 2134 then return 1; fi
+  if schedule(2,0,1,0) != 2134 then return 1; fi
+  if schedule(2,0,0,1) != 2134 then return 1; fi
+  if schedule(2,0,1,1) != 2134 then return 1; fi
+  if schedule(0,0,2,0) != 1234 then return 1; fi
+  if schedule(0,1,2,0) != 1234 then return 1; fi
+  if schedule(0,0,3,0) != 1234 then return 1; fi
+  if schedule(0,1,3,0) != 1234 then return 1; fi
+  if schedule(0,0,2,1) != 1234 then return 1; fi
+  if schedule(0,1,2,1) != 1234 then return 1; fi
+  if schedule(0,0,3,1) != 1234 then return 1; fi
+  if schedule(0,1,3,1) != 1234 then return 1; fi
+  if schedule(2,0,2,0) != 2134 then return 1; fi
+  if schedule(2,0,3,0) != 2134 then return 1; fi
+  if schedule(2,0,2,1) != 2134 then return 1; fi
+  if schedule(2,0,3,1) != 2134 then return 1; fi
+  if schedule(0,0,0,2) != 1234 then return 1; fi
+  if schedule(0,1,0,2) != 1234 then return 1; fi
+  if schedule(0,0,1,2) != 1234 then return 1; fi
+  if schedule(0,1,1,2) != 1234 then return 1; fi
+  if schedule(0,0,0,3) != 1234 then return 1; fi
+  if schedule(0,1,0,3) != 1234 then return 1; fi
+  if schedule(0,0,1,3) != 1234 then return 1; fi
+  if schedule(0,1,1,3) != 1234 then return 1; fi
+  if schedule(2,0,0,2) != 2134 then return 1; fi
+  if schedule(2,0,1,2) != 2134 then return 1; fi
+  if schedule(2,0,0,3) != 2134 then return 1; fi
+  if schedule(2,0,1,3) != 2134 then return 1; fi
+  if schedule(0,0,2,2) != 1234 then return 1; fi
+  if schedule(0,1,2,2) != 1234 then return 1; fi
+  if schedule(0,0,3,2) != 1234 then return 1; fi
+  if schedule(0,1,3,2) != 1234 then return 1; fi
+  if schedule(0,0,2,3) != 1234 then return 1; fi
+  if schedule(0,1,2,3) != 1234 then return 1; fi
+  if schedule(0,0,3,3) != 1234 then return 1; fi
+  if schedule(0,1,3,3) != 1234 then return 1; fi
+  if schedule(2,0,2,2) != 2134 then return 1; fi
+  if schedule(2,0,3,2) != 2134 then return 1; fi
+  if schedule(2,0,2,3) != 2134 then return 1; fi
+  if schedule(2,0,3,3) != 2134 then return 1; fi
+  if schedule(4,0,0,0) != 2314 then return 1; fi
+  if schedule(4,1,0,0) != 3124 then return 1; fi
+  if schedule(4,0,0,1) != 2314 then return 1; fi
+  if schedule(4,1,0,1) != 3124 then return 1; fi
+  if schedule(6,0,0,0) != 2314 then return 1; fi
+  if schedule(6,0,0,1) != 2314 then return 1; fi
+  if schedule(4,0,2,0) != 2314 then return 1; fi
+  if schedule(4,0,2,1) != 2314 then return 1; fi
+  if schedule(6,0,2,0) != 2314 then return 1; fi
+  if schedule(6,0,2,1) != 2314 then return 1; fi
+  if schedule(4,0,0,2) != 2314 then return 1; fi
+  if schedule(4,1,0,2) != 3124 then return 1; fi
+  if schedule(4,0,0,3) != 2314 then return 1; fi
+  if schedule(4,1,0,3) != 3124 then return 1; fi
+  if schedule(6,0,0,2) != 2314 then return 1; fi
+  if schedule(6,0,0,3) != 2314 then return 1; fi
+  if schedule(4,0,2,2) != 2314 then return 1; fi
+  if schedule(4,0,2,3) != 2314 then return 1; fi
+  if schedule(6,0,2,2) != 2314 then return 1; fi
+  if schedule(6,0,2,3) != 2314 then return 1; fi
+  if schedule(0,4,0,0) != 1324 then return 1; fi
+  if schedule(0,5,0,0) != 1324 then return 1; fi
+  if schedule(0,4,1,0) != 1324 then return 1; fi
+  if schedule(0,5,1,0) != 1324 then return 1; fi
+  if schedule(0,4,0,1) != 1324 then return 1; fi
+  if schedule(0,5,0,1) != 1324 then return 1; fi
+  if schedule(0,4,1,1) != 1324 then return 1; fi
+  if schedule(0,5,1,1) != 1324 then return 1; fi
+  if schedule(2,4,0,0) != 3214 then return 1; fi
+  if schedule(2,4,0,1) != 3214 then return 1; fi
+  if schedule(0,4,0,2) != 1324 then return 1; fi
+  if schedule(0,5,0,2) != 1324 then return 1; fi
+  if schedule(0,4,1,2) != 1324 then return 1; fi
+  if schedule(0,5,1,2) != 1324 then return 1; fi
+  if schedule(0,4,0,3) != 1324 then return 1; fi
+  if schedule(0,5,0,3) != 1324 then return 1; fi
+  if schedule(0,4,1,3) != 1324 then return 1; fi
+  if schedule(0,5,1,3) != 1324 then return 1; fi
+  if schedule(2,4,0,2) != 3214 then return 1; fi
+  if schedule(2,4,0,3) != 3214 then return 1; fi
+  if schedule(4,4,0,0) != 3124 then return 1; fi
+  if schedule(4,5,0,0) != 3124 then return 1; fi
+  if schedule(4,4,0,1) != 3124 then return 1; fi
+  if schedule(4,5,0,1) != 3124 then return 1; fi
+  if schedule(6,4,0,0) != 3214 then return 1; fi
+  if schedule(6,4,0,1) != 3214 then return 1; fi
+  if schedule(4,4,0,2) != 3124 then return 1; fi
+  if schedule(4,5,0,2) != 3124 then return 1; fi
+  if schedule(4,4,0,3) != 3124 then return 1; fi
+  if schedule(4,5,0,3) != 3124 then return 1; fi
+  if schedule(6,4,0,2) != 3214 then return 1; fi
+  if schedule(6,4,0,3) != 3214 then return 1; fi
+  if schedule(0,0,0,4) != 1234 then return 1; fi
+  if schedule(0,1,0,4) != 1234 then return 1; fi
+  if schedule(0,0,1,4) != 1234 then return 1; fi
+  if schedule(0,1,1,4) != 1234 then return 1; fi
+  if schedule(0,0,0,5) != 1234 then return 1; fi
+  if schedule(0,1,0,5) != 1234 then return 1; fi
+  if schedule(0,0,1,5) != 1234 then return 1; fi
+  if schedule(0,1,1,5) != 1234 then return 1; fi
+  if schedule(2,0,0,4) != 2134 then return 1; fi
+  if schedule(2,0,1,4) != 2134 then return 1; fi
+  if schedule(2,0,0,5) != 2134 then return 1; fi
+  if schedule(2,0,1,5) != 2134 then return 1; fi
+  if schedule(0,0,2,4) != 1234 then return 1; fi
+  if schedule(0,1,2,4) != 1234 then return 1; fi
+  if schedule(0,0,3,4) != 1234 then return 1; fi
+  if schedule(0,1,3,4) != 1234 then return 1; fi
+  if schedule(0,0,2,5) != 1234 then return 1; fi
+  if schedule(0,1,2,5) != 1234 then return 1; fi
+  if schedule(0,0,3,5) != 1234 then return 1; fi
+  if schedule(0,1,3,5) != 1234 then return 1; fi
+  if schedule(2,0,2,4) != 2134 then return 1; fi
+  if schedule(2,0,3,4) != 2134 then return 1; fi
+  if schedule(2,0,2,5) != 2134 then return 1; fi
+  if schedule(2,0,3,5) != 2134 then return 1; fi
+  if schedule(0,0,0,6) != 1234 then return 1; fi
+  if schedule(0,1,0,6) != 1234 then return 1; fi
+  if schedule(0,0,1,6) != 1234 then return 1; fi
+  if schedule(0,1,1,6) != 1234 then return 1; fi
+  if schedule(0,0,0,7) != 1234 then return 1; fi
+  if schedule(0,1,0,7) != 1234 then return 1; fi
+  if schedule(0,0,1,7) != 1234 then return 1; fi
+  if schedule(0,1,1,7) != 1234 then return 1; fi
+  if schedule(2,0,0,6) != 2134 then return 1; fi
+  if schedule(2,0,1,6) != 2134 then return 1; fi
+  if schedule(2,0,0,7) != 2134 then return 1; fi
+  if schedule(2,0,1,7) != 2134 then return 1; fi
+  if schedule(0,0,2,6) != 1234 then return 1; fi
+  if schedule(0,1,2,6) != 1234 then return 1; fi
+  if schedule(0,0,3,6) != 1234 then return 1; fi
+  if schedule(0,1,3,6) != 1234 then return 1; fi
+  if schedule(0,0,2,7) != 1234 then return 1; fi
+  if schedule(0,1,2,7) != 1234 then return 1; fi
+  if schedule(0,0,3,7) != 1234 then return 1; fi
+  if schedule(0,1,3,7) != 1234 then return 1; fi
+  if schedule(2,0,2,6) != 2134 then return 1; fi
+  if schedule(2,0,3,6) != 2134 then return 1; fi
+  if schedule(2,0,2,7) != 2134 then return 1; fi
+  if schedule(2,0,3,7) != 2134 then return 1; fi
+  if schedule(4,0,0,4) != 2314 then return 1; fi
+  if schedule(4,1,0,4) != 3124 then return 1; fi
+  if schedule(4,0,0,5) != 2314 then return 1; fi
+  if schedule(4,1,0,5) != 3124 then return 1; fi
+  if schedule(6,0,0,4) != 2314 then return 1; fi
+  if schedule(6,0,0,5) != 2314 then return 1; fi
+  if schedule(4,0,2,4) != 2314 then return 1; fi
+  if schedule(4,0,2,5) != 2314 then return 1; fi
+  if schedule(6,0,2,4) != 2314 then return 1; fi
+  if schedule(6,0,2,5) != 2314 then return 1; fi
+  if schedule(4,0,0,6) != 2314 then return 1; fi
+  if schedule(4,1,0,6) != 3124 then return 1; fi
+  if schedule(4,0,0,7) != 2314 then return 1; fi
+  if schedule(4,1,0,7) != 3124 then return 1; fi
+  if schedule(6,0,0,6) != 2314 then return 1; fi
+  if schedule(6,0,0,7) != 2314 then return 1; fi
+  if schedule(4,0,2,6) != 2314 then return 1; fi
+  if schedule(4,0,2,7) != 2314 then return 1; fi
+  if schedule(6,0,2,6) != 2314 then return 1; fi
+  if schedule(6,0,2,7) != 2314 then return 1; fi
+  if schedule(0,4,0,4) != 1324 then return 1; fi
+  if schedule(0,5,0,4) != 1324 then return 1; fi
+  if schedule(0,4,1,4) != 1324 then return 1; fi
+  if schedule(0,5,1,4) != 1324 then return 1; fi
+  if schedule(0,4,0,5) != 1324 then return 1; fi
+  if schedule(0,5,0,5) != 1324 then return 1; fi
+  if schedule(0,4,1,5) != 1324 then return 1; fi
+  if schedule(0,5,1,5) != 1324 then return 1; fi
+  if schedule(2,4,0,4) != 3214 then return 1; fi
+  if schedule(2,4,0,5) != 3214 then return 1; fi
+  if schedule(0,4,0,6) != 1324 then return 1; fi
+  if schedule(0,5,0,6) != 1324 then return 1; fi
+  if schedule(0,4,1,6) != 1324 then return 1; fi
+  if schedule(2,1,0,0) != -1 then return 2; fi
+  return 42;
+}

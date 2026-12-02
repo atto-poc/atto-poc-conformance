@@ -1,0 +1,109 @@
+// Fixed diamond cache policy projection, scalar only.
+// Removed edge is 1 -> 3; source values bounded by the fixture.
+pub fnc sink(int a,int b,int c,int d,int edge): int {
+  if edge == 1 then return d+(a+b)+(a+c); fi
+  return d+a+c;
+}
+pub fnc count(int valid,int edited,int changed,int altered,int edge): int {
+  if valid == 0 then return 4; fi
+  if edited == 1 then return 4; fi
+  if altered == 0 then return 0; fi
+  if changed == 0 then return 4; fi
+  if changed == 1 then
+    if edge == 1 then return 2; fi
+    return 1;
+  fi
+  if changed == 2 then return 2; fi
+  return 1;
+}
+pub fnc main(): int {
+  if count(0,0,0,0,0) != 4 then return 1; fi
+  if count(0,0,0,0,1) != 4 then return 1; fi
+  if count(0,0,0,1,0) != 4 then return 1; fi
+  if count(0,0,0,1,1) != 4 then return 1; fi
+  if count(0,0,1,0,0) != 4 then return 1; fi
+  if count(0,0,1,0,1) != 4 then return 1; fi
+  if count(0,0,1,1,0) != 4 then return 1; fi
+  if count(0,0,1,1,1) != 4 then return 1; fi
+  if count(0,0,2,0,0) != 4 then return 1; fi
+  if count(0,0,2,0,1) != 4 then return 1; fi
+  if count(0,0,2,1,0) != 4 then return 1; fi
+  if count(0,0,2,1,1) != 4 then return 1; fi
+  if count(0,0,3,0,0) != 4 then return 1; fi
+  if count(0,0,3,0,1) != 4 then return 1; fi
+  if count(0,0,3,1,0) != 4 then return 1; fi
+  if count(0,0,3,1,1) != 4 then return 1; fi
+  if count(0,1,0,0,0) != 4 then return 1; fi
+  if count(0,1,0,0,1) != 4 then return 1; fi
+  if count(0,1,0,1,0) != 4 then return 1; fi
+  if count(0,1,0,1,1) != 4 then return 1; fi
+  if count(0,1,1,0,0) != 4 then return 1; fi
+  if count(0,1,1,0,1) != 4 then return 1; fi
+  if count(0,1,1,1,0) != 4 then return 1; fi
+  if count(0,1,1,1,1) != 4 then return 1; fi
+  if count(0,1,2,0,0) != 4 then return 1; fi
+  if count(0,1,2,0,1) != 4 then return 1; fi
+  if count(0,1,2,1,0) != 4 then return 1; fi
+  if count(0,1,2,1,1) != 4 then return 1; fi
+  if count(0,1,3,0,0) != 4 then return 1; fi
+  if count(0,1,3,0,1) != 4 then return 1; fi
+  if count(0,1,3,1,0) != 4 then return 1; fi
+  if count(0,1,3,1,1) != 4 then return 1; fi
+  if count(1,0,0,0,0) != 0 then return 1; fi
+  if count(1,0,0,0,1) != 0 then return 1; fi
+  if count(1,0,0,1,0) != 4 then return 1; fi
+  if count(1,0,0,1,1) != 4 then return 1; fi
+  if count(1,0,1,0,0) != 0 then return 1; fi
+  if count(1,0,1,0,1) != 0 then return 1; fi
+  if count(1,0,1,1,0) != 1 then return 1; fi
+  if count(1,0,1,1,1) != 2 then return 1; fi
+  if count(1,0,2,0,0) != 0 then return 1; fi
+  if count(1,0,2,0,1) != 0 then return 1; fi
+  if count(1,0,2,1,0) != 2 then return 1; fi
+  if count(1,0,2,1,1) != 2 then return 1; fi
+  if count(1,0,3,0,0) != 0 then return 1; fi
+  if count(1,0,3,0,1) != 0 then return 1; fi
+  if count(1,0,3,1,0) != 1 then return 1; fi
+  if count(1,0,3,1,1) != 1 then return 1; fi
+  if count(1,1,0,0,0) != 4 then return 1; fi
+  if count(1,1,0,0,1) != 4 then return 1; fi
+  if count(1,1,0,1,0) != 4 then return 1; fi
+  if count(1,1,0,1,1) != 4 then return 1; fi
+  if count(1,1,1,0,0) != 4 then return 1; fi
+  if count(1,1,1,0,1) != 4 then return 1; fi
+  if count(1,1,1,1,0) != 4 then return 1; fi
+  if count(1,1,1,1,1) != 4 then return 1; fi
+  if count(1,1,2,0,0) != 4 then return 1; fi
+  if count(1,1,2,0,1) != 4 then return 1; fi
+  if count(1,1,2,1,0) != 4 then return 1; fi
+  if count(1,1,2,1,1) != 4 then return 1; fi
+  if count(1,1,3,0,0) != 4 then return 1; fi
+  if count(1,1,3,0,1) != 4 then return 1; fi
+  if count(1,1,3,1,0) != 4 then return 1; fi
+  if count(1,1,3,1,1) != 4 then return 1; fi
+  if sink(-2,-1,-1,3,0) != 0 then return 2; fi
+  if sink(-2,-1,-1,3,1) != -3 then return 2; fi
+  if sink(-2,-1,1,3,0) != 2 then return 2; fi
+  if sink(-2,-1,1,3,1) != -1 then return 2; fi
+  if sink(-2,1,-1,3,0) != 0 then return 2; fi
+  if sink(-2,1,-1,3,1) != -1 then return 2; fi
+  if sink(-2,1,1,3,0) != 2 then return 2; fi
+  if sink(-2,1,1,3,1) != 1 then return 2; fi
+  if sink(0,-1,-1,3,0) != 2 then return 2; fi
+  if sink(0,-1,-1,3,1) != 1 then return 2; fi
+  if sink(0,-1,1,3,0) != 4 then return 2; fi
+  if sink(0,-1,1,3,1) != 3 then return 2; fi
+  if sink(0,1,-1,3,0) != 2 then return 2; fi
+  if sink(0,1,-1,3,1) != 3 then return 2; fi
+  if sink(0,1,1,3,0) != 4 then return 2; fi
+  if sink(0,1,1,3,1) != 5 then return 2; fi
+  if sink(2,-1,-1,3,0) != 4 then return 2; fi
+  if sink(2,-1,-1,3,1) != 5 then return 2; fi
+  if sink(2,-1,1,3,0) != 6 then return 2; fi
+  if sink(2,-1,1,3,1) != 7 then return 2; fi
+  if sink(2,1,-1,3,0) != 4 then return 2; fi
+  if sink(2,1,-1,3,1) != 7 then return 2; fi
+  if sink(2,1,1,3,0) != 6 then return 2; fi
+  if sink(2,1,1,3,1) != 9 then return 2; fi
+  return 42;
+}

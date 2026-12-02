@@ -1,0 +1,190 @@
+// Fixed DAG incremental projection. Previous cache must be consistent.
+pub fnc a(int x): int { return 2*x+1; }
+pub fnc b(int y): int { return 3*y+2; }
+pub fnc next_a(int x,int nx): int {
+  if x == nx then return a(x); fi
+  return a(nx);
+}
+pub fnc next_b(int y,int ny): int {
+  if y == ny then return b(y); fi
+  return b(ny);
+}
+pub fnc update(int x,int y,int nx,int ny): int {
+  if x == nx then
+    if y == ny then return a(x)+b(y); fi
+  fi
+  return next_a(x,nx)+next_b(y,ny);
+}
+pub fnc work(int x,int y,int nx,int ny): int {
+  if x == nx then
+    if y == ny then return 0; fi
+    return 2;
+  fi
+  if y == ny then return 2; fi
+  return 3;
+}
+pub fnc main(): int {
+  if update(-2,-2,-2,-2) != -7 then return 1; fi
+  if work(-2,-2,-2,-2) != 0 then return 2; fi
+  if update(-2,-2,-2,0) != -1 then return 1; fi
+  if work(-2,-2,-2,0) != 2 then return 2; fi
+  if update(-2,-2,-2,2) != 5 then return 1; fi
+  if work(-2,-2,-2,2) != 2 then return 2; fi
+  if update(-2,-2,0,-2) != -3 then return 1; fi
+  if work(-2,-2,0,-2) != 2 then return 2; fi
+  if update(-2,-2,0,0) != 3 then return 1; fi
+  if work(-2,-2,0,0) != 3 then return 2; fi
+  if update(-2,-2,0,2) != 9 then return 1; fi
+  if work(-2,-2,0,2) != 3 then return 2; fi
+  if update(-2,-2,2,-2) != 1 then return 1; fi
+  if work(-2,-2,2,-2) != 2 then return 2; fi
+  if update(-2,-2,2,0) != 7 then return 1; fi
+  if work(-2,-2,2,0) != 3 then return 2; fi
+  if update(-2,-2,2,2) != 13 then return 1; fi
+  if work(-2,-2,2,2) != 3 then return 2; fi
+  if update(-2,0,-2,-2) != -7 then return 1; fi
+  if work(-2,0,-2,-2) != 2 then return 2; fi
+  if update(-2,0,-2,0) != -1 then return 1; fi
+  if work(-2,0,-2,0) != 0 then return 2; fi
+  if update(-2,0,-2,2) != 5 then return 1; fi
+  if work(-2,0,-2,2) != 2 then return 2; fi
+  if update(-2,0,0,-2) != -3 then return 1; fi
+  if work(-2,0,0,-2) != 3 then return 2; fi
+  if update(-2,0,0,0) != 3 then return 1; fi
+  if work(-2,0,0,0) != 2 then return 2; fi
+  if update(-2,0,0,2) != 9 then return 1; fi
+  if work(-2,0,0,2) != 3 then return 2; fi
+  if update(-2,0,2,-2) != 1 then return 1; fi
+  if work(-2,0,2,-2) != 3 then return 2; fi
+  if update(-2,0,2,0) != 7 then return 1; fi
+  if work(-2,0,2,0) != 2 then return 2; fi
+  if update(-2,0,2,2) != 13 then return 1; fi
+  if work(-2,0,2,2) != 3 then return 2; fi
+  if update(-2,2,-2,-2) != -7 then return 1; fi
+  if work(-2,2,-2,-2) != 2 then return 2; fi
+  if update(-2,2,-2,0) != -1 then return 1; fi
+  if work(-2,2,-2,0) != 2 then return 2; fi
+  if update(-2,2,-2,2) != 5 then return 1; fi
+  if work(-2,2,-2,2) != 0 then return 2; fi
+  if update(-2,2,0,-2) != -3 then return 1; fi
+  if work(-2,2,0,-2) != 3 then return 2; fi
+  if update(-2,2,0,0) != 3 then return 1; fi
+  if work(-2,2,0,0) != 3 then return 2; fi
+  if update(-2,2,0,2) != 9 then return 1; fi
+  if work(-2,2,0,2) != 2 then return 2; fi
+  if update(-2,2,2,-2) != 1 then return 1; fi
+  if work(-2,2,2,-2) != 3 then return 2; fi
+  if update(-2,2,2,0) != 7 then return 1; fi
+  if work(-2,2,2,0) != 3 then return 2; fi
+  if update(-2,2,2,2) != 13 then return 1; fi
+  if work(-2,2,2,2) != 2 then return 2; fi
+  if update(0,-2,-2,-2) != -7 then return 1; fi
+  if work(0,-2,-2,-2) != 2 then return 2; fi
+  if update(0,-2,-2,0) != -1 then return 1; fi
+  if work(0,-2,-2,0) != 3 then return 2; fi
+  if update(0,-2,-2,2) != 5 then return 1; fi
+  if work(0,-2,-2,2) != 3 then return 2; fi
+  if update(0,-2,0,-2) != -3 then return 1; fi
+  if work(0,-2,0,-2) != 0 then return 2; fi
+  if update(0,-2,0,0) != 3 then return 1; fi
+  if work(0,-2,0,0) != 2 then return 2; fi
+  if update(0,-2,0,2) != 9 then return 1; fi
+  if work(0,-2,0,2) != 2 then return 2; fi
+  if update(0,-2,2,-2) != 1 then return 1; fi
+  if work(0,-2,2,-2) != 2 then return 2; fi
+  if update(0,-2,2,0) != 7 then return 1; fi
+  if work(0,-2,2,0) != 3 then return 2; fi
+  if update(0,-2,2,2) != 13 then return 1; fi
+  if work(0,-2,2,2) != 3 then return 2; fi
+  if update(0,0,-2,-2) != -7 then return 1; fi
+  if work(0,0,-2,-2) != 3 then return 2; fi
+  if update(0,0,-2,0) != -1 then return 1; fi
+  if work(0,0,-2,0) != 2 then return 2; fi
+  if update(0,0,-2,2) != 5 then return 1; fi
+  if work(0,0,-2,2) != 3 then return 2; fi
+  if update(0,0,0,-2) != -3 then return 1; fi
+  if work(0,0,0,-2) != 2 then return 2; fi
+  if update(0,0,0,0) != 3 then return 1; fi
+  if work(0,0,0,0) != 0 then return 2; fi
+  if update(0,0,0,2) != 9 then return 1; fi
+  if work(0,0,0,2) != 2 then return 2; fi
+  if update(0,0,2,-2) != 1 then return 1; fi
+  if work(0,0,2,-2) != 3 then return 2; fi
+  if update(0,0,2,0) != 7 then return 1; fi
+  if work(0,0,2,0) != 2 then return 2; fi
+  if update(0,0,2,2) != 13 then return 1; fi
+  if work(0,0,2,2) != 3 then return 2; fi
+  if update(0,2,-2,-2) != -7 then return 1; fi
+  if work(0,2,-2,-2) != 3 then return 2; fi
+  if update(0,2,-2,0) != -1 then return 1; fi
+  if work(0,2,-2,0) != 3 then return 2; fi
+  if update(0,2,-2,2) != 5 then return 1; fi
+  if work(0,2,-2,2) != 2 then return 2; fi
+  if update(0,2,0,-2) != -3 then return 1; fi
+  if work(0,2,0,-2) != 2 then return 2; fi
+  if update(0,2,0,0) != 3 then return 1; fi
+  if work(0,2,0,0) != 2 then return 2; fi
+  if update(0,2,0,2) != 9 then return 1; fi
+  if work(0,2,0,2) != 0 then return 2; fi
+  if update(0,2,2,-2) != 1 then return 1; fi
+  if work(0,2,2,-2) != 3 then return 2; fi
+  if update(0,2,2,0) != 7 then return 1; fi
+  if work(0,2,2,0) != 3 then return 2; fi
+  if update(0,2,2,2) != 13 then return 1; fi
+  if work(0,2,2,2) != 2 then return 2; fi
+  if update(2,-2,-2,-2) != -7 then return 1; fi
+  if work(2,-2,-2,-2) != 2 then return 2; fi
+  if update(2,-2,-2,0) != -1 then return 1; fi
+  if work(2,-2,-2,0) != 3 then return 2; fi
+  if update(2,-2,-2,2) != 5 then return 1; fi
+  if work(2,-2,-2,2) != 3 then return 2; fi
+  if update(2,-2,0,-2) != -3 then return 1; fi
+  if work(2,-2,0,-2) != 2 then return 2; fi
+  if update(2,-2,0,0) != 3 then return 1; fi
+  if work(2,-2,0,0) != 3 then return 2; fi
+  if update(2,-2,0,2) != 9 then return 1; fi
+  if work(2,-2,0,2) != 3 then return 2; fi
+  if update(2,-2,2,-2) != 1 then return 1; fi
+  if work(2,-2,2,-2) != 0 then return 2; fi
+  if update(2,-2,2,0) != 7 then return 1; fi
+  if work(2,-2,2,0) != 2 then return 2; fi
+  if update(2,-2,2,2) != 13 then return 1; fi
+  if work(2,-2,2,2) != 2 then return 2; fi
+  if update(2,0,-2,-2) != -7 then return 1; fi
+  if work(2,0,-2,-2) != 3 then return 2; fi
+  if update(2,0,-2,0) != -1 then return 1; fi
+  if work(2,0,-2,0) != 2 then return 2; fi
+  if update(2,0,-2,2) != 5 then return 1; fi
+  if work(2,0,-2,2) != 3 then return 2; fi
+  if update(2,0,0,-2) != -3 then return 1; fi
+  if work(2,0,0,-2) != 3 then return 2; fi
+  if update(2,0,0,0) != 3 then return 1; fi
+  if work(2,0,0,0) != 2 then return 2; fi
+  if update(2,0,0,2) != 9 then return 1; fi
+  if work(2,0,0,2) != 3 then return 2; fi
+  if update(2,0,2,-2) != 1 then return 1; fi
+  if work(2,0,2,-2) != 2 then return 2; fi
+  if update(2,0,2,0) != 7 then return 1; fi
+  if work(2,0,2,0) != 0 then return 2; fi
+  if update(2,0,2,2) != 13 then return 1; fi
+  if work(2,0,2,2) != 2 then return 2; fi
+  if update(2,2,-2,-2) != -7 then return 1; fi
+  if work(2,2,-2,-2) != 3 then return 2; fi
+  if update(2,2,-2,0) != -1 then return 1; fi
+  if work(2,2,-2,0) != 3 then return 2; fi
+  if update(2,2,-2,2) != 5 then return 1; fi
+  if work(2,2,-2,2) != 2 then return 2; fi
+  if update(2,2,0,-2) != -3 then return 1; fi
+  if work(2,2,0,-2) != 3 then return 2; fi
+  if update(2,2,0,0) != 3 then return 1; fi
+  if work(2,2,0,0) != 3 then return 2; fi
+  if update(2,2,0,2) != 9 then return 1; fi
+  if work(2,2,0,2) != 2 then return 2; fi
+  if update(2,2,2,-2) != 1 then return 1; fi
+  if work(2,2,2,-2) != 2 then return 2; fi
+  if update(2,2,2,0) != 7 then return 1; fi
+  if work(2,2,2,0) != 2 then return 2; fi
+  if update(2,2,2,2) != 13 then return 1; fi
+  if work(2,2,2,2) != 0 then return 2; fi
+  return 42;
+}

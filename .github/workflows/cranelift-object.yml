@@ -1,0 +1,35 @@
+name: Cranelift native object qualification
+on:
+  pull_request:
+    paths:
+      - 'parity/**'
+      - '.github/workflows/cranelift-object.yml'
+permissions:
+  contents: read
+jobs:
+  native-object:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      COMPILER_SHA: 576a4879480ce782be30ee7b1ec6797fdf1d20aa
+      GUEST_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          path: poc
+      - name: Pin and build public compiler
+        run: |
+          set -euo pipefail
+          git init compiler
+          GIT_TERMINAL_PROMPT=0 git -C compiler fetch --depth=1 https://github.com/atto-lang/atto-source.cranelift.git "$COMPILER_SHA"
+          git -C compiler checkout --detach FETCH_HEAD
+          test "$(git -C compiler rev-parse HEAD)" = "$COMPILER_SHA"
+          test "$(git -C poc rev-parse HEAD)" = "$GUEST_SHA"
+          git -C compiler rev-parse 'HEAD^{tree}'
+          git -C poc rev-parse 'HEAD^{tree}'
+          (cd compiler && cargo build --locked --release --bin orescranelift)
+          sha256sum compiler/target/release/orescranelift
+      - name: Compile link and execute native objects
+        run: node poc/parity/cranelift-object.mjs "$PWD/compiler/target/release/orescranelift"

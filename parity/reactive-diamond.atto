@@ -1,0 +1,77 @@
+// Scalar committed-snapshot projection of the fixed diamond signal guest.
+// Serialized observation only; no scheduler or concurrent publication claim.
+pub fnc next_root(int old,int staged,int committed): int {
+  if committed == 1 then return staged; fi
+  return old;
+}
+pub fnc next_revision(int old,int staged,int committed,int rev): int {
+  if committed == 1 then
+    if old != staged then return rev+1; fi
+  fi
+  return rev;
+}
+pub fnc left(int root): int { return root+1; }
+pub fnc right(int root): int { return root*2+2; }
+pub fnc sink(int root): int { return left(root)+right(root); }
+pub fnc main(): int {
+  if next_root(-3,-3,0) != -3 then return 1; fi
+  if next_revision(-3,-3,0,7) != 7 then return 2; fi
+  if sink(next_root(-3,-3,0)) != -6 then return 3; fi
+  if next_root(-3,-3,1) != -3 then return 1; fi
+  if next_revision(-3,-3,1,7) != 7 then return 2; fi
+  if sink(next_root(-3,-3,1)) != -6 then return 3; fi
+  if next_root(-3,0,0) != -3 then return 1; fi
+  if next_revision(-3,0,0,7) != 7 then return 2; fi
+  if sink(next_root(-3,0,0)) != -6 then return 3; fi
+  if next_root(-3,0,1) != 0 then return 1; fi
+  if next_revision(-3,0,1,7) != 8 then return 2; fi
+  if sink(next_root(-3,0,1)) != 3 then return 3; fi
+  if next_root(-3,3,0) != -3 then return 1; fi
+  if next_revision(-3,3,0,7) != 7 then return 2; fi
+  if sink(next_root(-3,3,0)) != -6 then return 3; fi
+  if next_root(-3,3,1) != 3 then return 1; fi
+  if next_revision(-3,3,1,7) != 8 then return 2; fi
+  if sink(next_root(-3,3,1)) != 12 then return 3; fi
+  if next_root(0,-3,0) != 0 then return 1; fi
+  if next_revision(0,-3,0,7) != 7 then return 2; fi
+  if sink(next_root(0,-3,0)) != 3 then return 3; fi
+  if next_root(0,-3,1) != -3 then return 1; fi
+  if next_revision(0,-3,1,7) != 8 then return 2; fi
+  if sink(next_root(0,-3,1)) != -6 then return 3; fi
+  if next_root(0,0,0) != 0 then return 1; fi
+  if next_revision(0,0,0,7) != 7 then return 2; fi
+  if sink(next_root(0,0,0)) != 3 then return 3; fi
+  if next_root(0,0,1) != 0 then return 1; fi
+  if next_revision(0,0,1,7) != 7 then return 2; fi
+  if sink(next_root(0,0,1)) != 3 then return 3; fi
+  if next_root(0,3,0) != 0 then return 1; fi
+  if next_revision(0,3,0,7) != 7 then return 2; fi
+  if sink(next_root(0,3,0)) != 3 then return 3; fi
+  if next_root(0,3,1) != 3 then return 1; fi
+  if next_revision(0,3,1,7) != 8 then return 2; fi
+  if sink(next_root(0,3,1)) != 12 then return 3; fi
+  if next_root(3,-3,0) != 3 then return 1; fi
+  if next_revision(3,-3,0,7) != 7 then return 2; fi
+  if sink(next_root(3,-3,0)) != 12 then return 3; fi
+  if next_root(3,-3,1) != -3 then return 1; fi
+  if next_revision(3,-3,1,7) != 8 then return 2; fi
+  if sink(next_root(3,-3,1)) != -6 then return 3; fi
+  if next_root(3,0,0) != 3 then return 1; fi
+  if next_revision(3,0,0,7) != 7 then return 2; fi
+  if sink(next_root(3,0,0)) != 12 then return 3; fi
+  if next_root(3,0,1) != 0 then return 1; fi
+  if next_revision(3,0,1,7) != 8 then return 2; fi
+  if sink(next_root(3,0,1)) != 3 then return 3; fi
+  if next_root(3,3,0) != 3 then return 1; fi
+  if next_revision(3,3,0,7) != 7 then return 2; fi
+  if sink(next_root(3,3,0)) != 12 then return 3; fi
+  if next_root(3,3,1) != 3 then return 1; fi
+  if next_revision(3,3,1,7) != 7 then return 2; fi
+  if sink(next_root(3,3,1)) != 12 then return 3; fi
+  if sink(-1000) != -2997 then return 4; fi
+  if sink(-1) != 0 then return 4; fi
+  if sink(0) != 3 then return 4; fi
+  if sink(1) != 6 then return 4; fi
+  if sink(1000) != 3003 then return 4; fi
+  return 42;
+}
