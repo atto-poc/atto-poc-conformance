@@ -44,7 +44,7 @@ jobs:
           test "$(git -C poc rev-parse HEAD)" = "$GUEST_SHA"
           echo "compiler_tree=$(git -C compiler rev-parse 'HEAD^{tree}')"
           echo "poc_tree=$(git -C poc rev-parse 'HEAD^{tree}')"
-          sha256sum poc/parity/scalar.atto poc/parity/raft-term.atto poc/parity/reactive-diamond.atto poc/parity/incremental-dag.atto poc/parity/graph-cache.atto poc/parity/topological-1.atto poc/parity/topological-2.atto poc/parity/topological-3.atto poc/parity/session-protocol.atto poc/parity/session-protocol-model.mjs poc/parity/saga-compensation.atto poc/parity/saga-compensation-model.mjs poc/parity/temporal-1.atto poc/parity/temporal-2.atto poc/parity/temporal-3.atto poc/parity/temporal-4.atto poc/parity/temporal-5.atto poc/parity/temporal-6.atto poc/parity/saga-idempotence.atto poc/parity/fixed-arena-1.atto poc/parity/fixed-arena-2.atto
+          sha256sum poc/parity/scalar.atto poc/parity/raft-term.atto poc/parity/reactive-diamond.atto poc/parity/incremental-dag.atto poc/parity/graph-cache.atto poc/parity/topological-1.atto poc/parity/topological-2.atto poc/parity/topological-3.atto poc/parity/session-protocol.atto poc/parity/session-protocol-model.mjs poc/parity/saga-compensation.atto poc/parity/saga-compensation-model.mjs poc/parity/temporal-1.atto poc/parity/temporal-2.atto poc/parity/temporal-3.atto poc/parity/temporal-4.atto poc/parity/temporal-5.atto poc/parity/temporal-6.atto poc/parity/saga-idempotence.atto poc/parity/fixed-arena-1.atto poc/parity/fixed-arena-2.atto poc/parity/path-copy-1.atto poc/parity/path-copy-2.atto
           rustc --version
           cargo --version
           clang --version
@@ -77,7 +77,7 @@ jobs:
           fi
           test -s "$work/negative.log"
           test ! -e "$work/negative.out"
-          for fixture in scalar raft-term reactive-diamond incremental-dag graph-cache topological-1 topological-2 topological-3 session-protocol saga-compensation temporal-1 temporal-2 temporal-3 temporal-4 temporal-5 temporal-6 saga-idempotence fixed-arena-1 fixed-arena-2; do
+          for fixture in scalar raft-term reactive-diamond incremental-dag graph-cache topological-1 topological-2 topological-3 session-protocol saga-compensation temporal-1 temporal-2 temporal-3 temporal-4 temporal-5 temporal-6 saga-idempotence fixed-arena-1 fixed-arena-2 path-copy-1 path-copy-2; do
             source="$PWD/poc/parity/$fixture.atto"
             echo "Executing $fixture"
             if [[ "$COMPILER_BIN" == attoc ]]; then
