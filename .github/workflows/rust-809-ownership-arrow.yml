@@ -14,14 +14,14 @@ jobs:
       matrix:
         include:
           - lane: ownership
-            head: e16c2088cb40de2d139fdaf2b9b790a417a799e7
-            tree: 31d9d3cc7f5305ad3580625c4ceb8f9f762764ca
+            head: 8c96c82f607e1525557f4acf5f2e11147d64bc0d
+            tree: 8126e8062150dca247a91304257eca685217b5fe
           - lane: ownership-full
-            head: e16c2088cb40de2d139fdaf2b9b790a417a799e7
-            tree: 31d9d3cc7f5305ad3580625c4ceb8f9f762764ca
+            head: 8c96c82f607e1525557f4acf5f2e11147d64bc0d
+            tree: 8126e8062150dca247a91304257eca685217b5fe
           - lane: suspension
-            head: 1057e02bb22b71617f5b91737cb38cc249c9ea4f
-            tree: d67591c2695f42149999272e82f6edea4a601f1a
+            head: 8ec006938cc12a0dbbd42d7e60a5c9d2429ff309
+            tree: f35e94cfef73b56e2146a90fac730cb3dce85b9e
     env:
       EXPECTED_SOURCE_SHA: ${{ matrix.head }}
       EXPECTED_TREE: ${{ matrix.tree }}
@@ -55,7 +55,7 @@ jobs:
           test "$(git hash-object tests/scalar_binding_arrow_current_main.rs)" = 719996bb83c6e3347bb16702c0edcd9981c59bb5
           cargo +1.85.1 test --locked --test ownership_arrow_scalar --test ownership_arrow_token_boundary --test scalar_binding_arrow_current_main
           cargo +1.85.1 test --locked --test ownership_arrow_wasm_guest -- --ignored --nocapture
-          cargo +1.85.1 test --locked --test borrow_export_l3 --test disjoint_field_loan_guest
+          cargo +1.85.1 test --locked --test borrow_export_l3 --test disjoint_field_loan_guest --test canonical_keyword_conditionals_main --test vrtl_dsp_canonical
       - name: Execute full compiler suite without stopping at first failure
         if: matrix.lane == 'ownership-full'
         working-directory: source
