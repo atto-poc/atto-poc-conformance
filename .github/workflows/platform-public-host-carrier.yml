@@ -1,0 +1,70 @@
+name: Public platform conformance alternate runner (host only)
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/platform-public-host-carrier.yml'
+permissions:
+  contents: read
+jobs:
+  public-host-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      SOURCE_SHA: 0aa5a3d7c6c6c20cef05fa3e5143f22755843acb
+      SOURCE_TREE: 5f5ce5b88e6b5bb86a8016c30d31eb564cd96e37
+      CARRIER_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          path: carrier
+      - name: Fetch exact public source without cross-org credentials
+        run: |
+          set -euo pipefail
+          test "$(git -C carrier rev-parse HEAD)" = "$CARRIER_SHA"
+          git init source
+          GIT_TERMINAL_PROMPT=0 git -C source fetch --depth=1 https://github.com/atto-lang/atto-platform-conformance.git "$SOURCE_SHA"
+          git -C source checkout --detach FETCH_HEAD
+          test "$(git -C source rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(git -C source rev-parse 'HEAD^{tree}')" = "$SOURCE_TREE"
+          echo "source_commit=$SOURCE_SHA source_tree=$SOURCE_TREE"
+          git -C carrier rev-parse 'HEAD^{tree}'
+          node --version
+          python3 --version
+      - name: Execute existing host receipt and exact-inventory suites
+        working-directory: source
+        run: |
+          set -euo pipefail
+          node --test test/five-backend-scalar-gate.test.mjs test/five-backend-scalar-fixtures.test.mjs
+          expected_suites=(
+            tests/dop-evidence-file-v1.test.mjs
+            tests/dop-execution-integration-v1.test.mjs
+            tests/dop-execution-profile-v1.test.mjs
+            tests/dop-four-layout-input-security.test.mjs
+            tests/dop-github-api-v1.test.mjs
+            tests/dop-github-run-snapshot-v1.test.mjs
+            tests/dop-heterogeneous-soa-quota-v1.test.mjs
+            tests/dop-inverted-bool-i64-v1.test.mjs
+            tests/dop-inverted-mixed-v1.test.mjs
+            tests/dop-layout-topology-v1.test.mjs
+            tests/dop-physical-layout-v1.test.mjs
+            tests/dop-runner-job-evidence-v1.test.mjs
+            tests/dop-scalar-guest-v1.test.mjs
+            tests/dop-workflow-identity-v1.test.mjs
+            tests/dop-workflow-source-v1.test.mjs
+          )
+          actual="$(find tests -maxdepth 1 -name 'dop-*.test.mjs' -print | LC_ALL=C sort)"
+          expected="$(printf '%s\n' "${expected_suites[@]}")"
+          test "$actual" = "$expected"
+          for suite in "${expected_suites[@]}"; do test -f "$suite" && test ! -L "$suite"; done
+          timeout 240s node --test "${expected_suites[@]}"
+      - name: Run existing offline readiness unit tests
+        working-directory: source
+        run: python3 -m unittest discover -v -s tools/platform_readiness -p 'test_*.py'
+      - name: Confirm evidence boundary
+        run: |
+          echo 'HOST_ONLY: public source unit tests, not canonical workflow admission or guest execution'
+          test "$(git -C source rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(git -C source rev-parse 'HEAD^{tree}')" = "$SOURCE_TREE"
+          test -z "$(git -C source status --porcelain=v1 --untracked-files=all)"
