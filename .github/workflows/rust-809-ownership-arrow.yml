@@ -14,17 +14,17 @@ jobs:
       matrix:
         include:
           - lane: ownership
-            head: 8c96c82f607e1525557f4acf5f2e11147d64bc0d
-            tree: 8126e8062150dca247a91304257eca685217b5fe
+            head: 388c90b67d65fdaae3b2567483c41914070736d9
+            tree: 3e2c902e2d7b288f1c60695c8a83cb565f7f202f
           - lane: ownership-full
-            head: 8c96c82f607e1525557f4acf5f2e11147d64bc0d
-            tree: 8126e8062150dca247a91304257eca685217b5fe
+            head: 388c90b67d65fdaae3b2567483c41914070736d9
+            tree: 3e2c902e2d7b288f1c60695c8a83cb565f7f202f
           - lane: suspension
-            head: 6556c11fe24b25fbfb0ab64437190fa1292d8503
-            tree: 27cdd31c18abadaa728b429142741b002a3cb40c
+            head: 2cf9be182dc442e79c85a9e6a6d7a5f0156dd588
+            tree: 4cc77a520217ad2d5f7785e54ad26a729ba8e72d
           - lane: consolidated-full
-            head: 6556c11fe24b25fbfb0ab64437190fa1292d8503
-            tree: 27cdd31c18abadaa728b429142741b002a3cb40c
+            head: 2cf9be182dc442e79c85a9e6a6d7a5f0156dd588
+            tree: 4cc77a520217ad2d5f7785e54ad26a729ba8e72d
     env:
       EXPECTED_SOURCE_SHA: ${{ matrix.head }}
       EXPECTED_TREE: ${{ matrix.tree }}
@@ -79,6 +79,10 @@ jobs:
         run: |
           test "$(git hash-object tests/v2_scoped_resources.rs)" = f6fad52543c0547682eb5635cafffccb619604ea
           cargo +1.85.1 test --locked --test v2_scoped_resources --test scoped_using_timeout_gate --test scoped_telemetry_guest --no-fail-fast
+      - name: Execute explicitly ignored Node guest tests
+        if: matrix.lane == 'consolidated-full'
+        working-directory: source
+        run: cargo +1.85.1 test --locked --no-fail-fast -j 2 -- --ignored --nocapture
       - name: Recheck source identity even on failure
         if: always()
         working-directory: source
