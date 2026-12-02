@@ -1,0 +1,97 @@
+name: Rust nominal fixture diagnostic and exact baseline audit
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths: ['.github/workflows/rust-nominal-diagnostic-823.yml']
+permissions: {}
+jobs:
+  verify:
+    if: github.event.pull_request.head.ref == 'ci/rust-nominal-diagnostic-823-20261202' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: approved-fixtures
+            head: 1c8b8d6653ae558198c4cebcfd33da67aea7f33f
+            tree: f0370b191658ecbb2e9333335a2a7c567493bb33
+          - lane: current-main-audit
+            head: d41888713a9ac2a508cc7a5aacbd5cf863a003ae
+            tree: 2f530d30bd2850f3e381aa1839e8beb32bc7c334
+          - lane: consolidated-audit
+            head: 2f1032089fe46e5de117c3f93c3641d7a8f40bdc
+            tree: 2a1779695df67e1615eb4a1bd9d63dfdd4fd1903
+    env:
+      EXPECTED_SOURCE_SHA: ${{ matrix.head }}
+      EXPECTED_TREE: ${{ matrix.tree }}
+      GIT_TERMINAL_PROMPT: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+      RUST_MIN_STACK: '16777216'
+    steps:
+      - name: Fetch exact public source and verify identities
+        run: |
+          set -euo pipefail
+          git init source
+          git -C source -c credential.helper= fetch --depth=1 https://github.com/atto-lang/atto-source.rs.git "$EXPECTED_SOURCE_SHA"
+          git -C source checkout --detach FETCH_HEAD
+          test "$(git -C source rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+          test "$(git -C source rev-parse 'HEAD^{tree}')" = "$EXPECTED_TREE"
+          test -z "$(git -C source status --porcelain)"
+      - name: Build actual compiler
+        working-directory: source
+        run: |
+          rustup toolchain install 1.85.1 --profile minimal
+          cargo +1.85.1 build --locked --bin attoc
+      - name: Require exact nominal fixture diagnostics and no output artifact
+        if: matrix.lane == 'approved-fixtures'
+        working-directory: source
+        run: |
+          set -euo pipefail
+          test "$(git hash-object tests/fixtures/fail/997-class-type-passed-as-value.atto)" = 98f6ee805e6616e3607aa6022e085b6a3c20f4dc
+          test "$(git hash-object tests/fixtures/fail/nominal-array-shadowed-value.atto)" = d2002ff7afbe03fc88257f5b9af8a8ae8bea8b69
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          reject() {
+            local input="$1" code="$2"
+            rm -f "$tmp/out.wasm"
+            if target/debug/attoc "$input" -o "$tmp/out.wasm" >"$tmp/log" 2>&1; then
+              cat "$tmp/log"; echo "unexpected acceptance: $input"; exit 1
+            fi
+            cat "$tmp/log"
+            grep -F "$code:" "$tmp/log"
+            test ! -e "$tmp/out.wasm"
+          }
+          reject tests/fixtures/fail/997-class-type-passed-as-value.atto E_TYPE_NOT_VALUE
+          reject tests/fixtures/fail/nominal-array-shadowed-value.atto E_UNSUPPORTED
+          sed 's/pub int value/int value/' tests/fixtures/fail/997-class-type-passed-as-value.atto >"$tmp/private.atto"
+          test "$(git hash-object "$tmp/private.atto")" = b5851f89f824dfd15ee5cd58150f34b5a0ae1491
+          reject "$tmp/private.atto" E_PRIVATE
+          echo NOMINAL_DIAGNOSTIC_3_OF_3_PASS
+      - name: Report inherited negative fixture behavior without waiving the failures
+        if: matrix.lane != 'approved-fixtures'
+        working-directory: source
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          for fixture in tests/fixtures/fail/34-match.atto tests/fixtures/fail/997-class-type-passed-as-value.atto tests/fixtures/fail/task-await_int.atto; do
+            rm -f "$tmp/out.wasm"
+            echo "AUDIT_FIXTURE $fixture $(git hash-object "$fixture")"
+            rc=0
+            target/debug/attoc "$fixture" -o "$tmp/out.wasm" >"$tmp/log" 2>&1 || rc=$?
+            cat "$tmp/log"
+            echo "AUDIT_EXIT $rc ARTIFACT $(test -e "$tmp/out.wasm" && echo present || echo absent)"
+          done
+          echo AUDIT_ONLY_NOT_A_CONFORMANCE_PASS
+      - name: Verify source unchanged
+        if: always()
+        working-directory: source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$EXPECTED_TREE"
+          git diff --exit-code HEAD
+          git log -1 --format='SOURCE_HEAD_TREE_AFTER %H %T'
