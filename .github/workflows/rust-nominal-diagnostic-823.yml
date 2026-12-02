@@ -20,8 +20,8 @@ jobs:
             head: 47f25a27aefc616ad8edac8e8fb2c8ab812d4df5
             tree: 846f7b214a12464a3238a2e913e343cf10ae5383
           - lane: consolidated-audit
-            head: 2ffa0c2fcfeb080b074fdf5532e3b6f2b15d5e21
-            tree: 7dec328ee01123073ec193b59821959b124bd976
+            head: 39048d565f53ae82c0a24b45b40352f142ee794c
+            tree: 0927b46f72d07a81b3d0cfc36122b0c03978ca8f
     env:
       EXPECTED_SOURCE_SHA: ${{ matrix.head }}
       EXPECTED_TREE: ${{ matrix.tree }}
@@ -97,13 +97,13 @@ jobs:
           print("TASK_AUDIT_FIXTURE_SHA256", hashlib.sha256(raw).hexdigest())
           # Extract only ordinary Rust string literal arguments to the existing
           # rejected_source helper. Require the known count to avoid silent omission.
-          literals = re.findall(r'rejected_source\(\s*"((?:\\[\s\S]|[^"\\])*)"\s*,?\s*\)', raw.decode())
+          literals = re.findall(r'rejected_source(?:_with_code)?\(\s*"((?:\\[\s\S]|[^"\\])*)"(?:\s*,\s*"(E_[A-Z_]+)")?\s*,?\s*\)', raw.decode())
           print("TASK_AUDIT_CASE_COUNT", len(literals))
           assert len(literals) == 17, "fixture inventory changed; review extraction"
           failures = []
           with tempfile.TemporaryDirectory() as root:
               root = pathlib.Path(root)
-              for i, lit in enumerate(literals):
+              for i, (lit, expected) in enumerate(literals):
                   lit = re.sub(r'\\\n\s*', '', lit)
                   source = json.loads('"' + lit + '"')
                   inp, out = root / f'{i}.atto', root / f'{i}.wasm'
@@ -121,6 +121,10 @@ jobs:
           assert not failures, "task negative accepted/crashed/emitted output"
           print("TASK_AUDIT_ONLY_NOT_EXACT_DIAGNOSTIC_CONFORMANCE")
           PY
+      - name: Run exact typed-task regression assertions
+        if: matrix.lane == 'consolidated-audit'
+        working-directory: source
+        run: cargo +1.85.1 test --locked --test task_sync_admission
       - name: Verify source unchanged
         if: always()
         working-directory: source
