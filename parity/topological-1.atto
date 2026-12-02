@@ -7,14 +7,14 @@ pub fnc member(int mask,int node): bool {
   if node == 3 then return mask == 8 || mask == 9 || mask == 10 || mask == 11 || mask == 12 || mask == 13 || mask == 14 || mask == 15; fi
   return false;
 }
-pub fnc ready(int mask,int done,int node): bool {
-  return !member(done,node) && (!member(mask,0) || member(done,0)) && (!member(mask,1) || member(done,1)) && (!member(mask,2) || member(done,2)) && (!member(mask,3) || member(done,3));
+pub fnc ready(int mask,int visitedMask,int node): bool {
+  return !member(visitedMask,node) && (!member(mask,0) || member(visitedMask,0)) && (!member(mask,1) || member(visitedMask,1)) && (!member(mask,2) || member(visitedMask,2)) && (!member(mask,3) || member(visitedMask,3));
 }
-pub fnc choose(int p0,int p1,int p2,int p3,int done): int {
-  if ready(p0,done,0) then return 0; fi
-  if ready(p1,done,1) then return 1; fi
-  if ready(p2,done,2) then return 2; fi
-  if ready(p3,done,3) then return 3; fi
+pub fnc choose(int p0,int p1,int p2,int p3,int visitedMask): int {
+  if ready(p0,visitedMask,0) then return 0; fi
+  if ready(p1,visitedMask,1) then return 1; fi
+  if ready(p2,visitedMask,2) then return 2; fi
+  if ready(p3,visitedMask,3) then return 3; fi
   return -1;
 }
 pub fnc bit(int node): int {
