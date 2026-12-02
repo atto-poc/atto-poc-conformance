@@ -44,7 +44,7 @@ jobs:
           test "$(git -C poc rev-parse HEAD)" = "$GUEST_SHA"
           echo "compiler_tree=$(git -C compiler rev-parse 'HEAD^{tree}')"
           echo "poc_tree=$(git -C poc rev-parse 'HEAD^{tree}')"
-          sha256sum poc/parity/scalar.atto
+          sha256sum poc/parity/scalar.atto poc/parity/raft-term.atto
           rustc --version
           cargo --version
           clang --version
@@ -71,19 +71,23 @@ jobs:
           fi
           test -s "$work/negative.log"
           test ! -e "$work/negative.out"
-          if [[ "$COMPILER_BIN" == attoc ]]; then
-            timeout 60 "$bin" "$source" -o "$work/guest.wasm"
-            node poc/parity/run-wasm.mjs "$work/guest.wasm"
-            sha256sum "$work/guest.wasm"
-          else
-            timeout 60 "$bin" "$source" -o "$work/guest.ll" --emit-llvm
-            for opt in 0 2; do
-              clang -x ir -O"$opt" -o "$work/guest-O$opt" "$work/guest.ll"
-              rc=0
-              timeout 30 "$work/guest-O$opt" || rc=$?
-              test "$rc" = 42
-              sha256sum "$work/guest-O$opt"
-              echo "PASS LLVM O$opt scalar return 42"
-            done
-          fi
+          for fixture in scalar raft-term; do
+            source="$PWD/poc/parity/$fixture.atto"
+            echo "Executing $fixture"
+            if [[ "$COMPILER_BIN" == attoc ]]; then
+              timeout 60 "$bin" "$source" -o "$work/$fixture.wasm"
+              node poc/parity/run-wasm.mjs "$work/$fixture.wasm"
+              sha256sum "$work/$fixture.wasm"
+            else
+              timeout 60 "$bin" "$source" -o "$work/$fixture.ll" --emit-llvm
+              for opt in 0 2; do
+                clang -x ir -O"$opt" -o "$work/$fixture-O$opt" "$work/$fixture.ll"
+                rc=0
+                timeout 30 "$work/$fixture-O$opt" || rc=$?
+                test "$rc" = 42
+                sha256sum "$work/$fixture-O$opt"
+                echo "PASS LLVM O$opt $fixture return 42"
+              done
+            fi
+          done
           test -z "$(git -C poc status --porcelain --untracked-files=no)"
