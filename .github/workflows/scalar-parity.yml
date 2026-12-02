@@ -55,6 +55,9 @@ jobs:
       - name: Check independent saga model
         if: matrix.target == 'rust-wasm'
         run: node poc/parity/saga-compensation-model.mjs
+      - name: Check independent path-copy and token-bucket assertion inventory
+        if: matrix.target == 'rust-wasm'
+        run: node poc/parity/path-copy-token-oracle.mjs
       - name: Build pinned compiler
         working-directory: compiler
         run: cargo build --locked --release --bin "$COMPILER_BIN"
