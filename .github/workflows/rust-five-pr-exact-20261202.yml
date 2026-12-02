@@ -16,6 +16,12 @@ jobs:
           - lane: candidate-focused
             head: cc034070a037754a4765cef88c4d49761fbbabf1
             tree: 2f530d30bd2850f3e381aa1839e8beb32bc7c334
+          - lane: candidate-native
+            head: cc034070a037754a4765cef88c4d49761fbbabf1
+            tree: 2f530d30bd2850f3e381aa1839e8beb32bc7c334
+          - lane: candidate-formal
+            head: cc034070a037754a4765cef88c4d49761fbbabf1
+            tree: 2f530d30bd2850f3e381aa1839e8beb32bc7c334
           - lane: candidate-full
             head: cc034070a037754a4765cef88c4d49761fbbabf1
             tree: 2f530d30bd2850f3e381aa1839e8beb32bc7c334
@@ -27,6 +33,9 @@ jobs:
       EXPECTED_TREE: ${{ matrix.tree }}
       GIT_TERMINAL_PROMPT: '0'
       RUST_MIN_STACK: '16777216'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
     steps:
       - name: Fetch public source without credentials and bind exact tree
         run: |
@@ -49,11 +58,16 @@ jobs:
         run: |
           set -euo pipefail
           cargo +1.85.1 test --locked --test vrtl_dsp_guest --test vrtl_policy_guest -- --nocapture
-          cargo +1.85.1 test --locked actor_stack_bound -- --nocapture
+          cargo +1.85.1 test --locked --lib actor_stack_bound -- --nocapture
+      - name: Native AOT on pristine separate checkout
+        if: matrix.lane == 'candidate-native'
+        working-directory: source
+        run: |
+          set -euo pipefail
           rustup default 1.85.1
           bash experimental/llvm-aot/ci/verify-native-guest.sh
       - name: Exact sampling models and SAT mutation controls
-        if: matrix.lane == 'candidate-focused'
+        if: matrix.lane == 'candidate-formal'
         working-directory: source
         run: |
           set -euo pipefail
@@ -70,9 +84,11 @@ jobs:
           printf '%s\n' "$actual"
           test "$actual" = "$(printf '%s\n' unsat unsat unsat unsat unsat sat sat)"
       - name: Full Rust suite for baseline comparison
-        if: matrix.lane != 'candidate-focused'
+        if: matrix.lane == 'candidate-full' || matrix.lane == 'baseline-full'
         working-directory: source
-        run: cargo +1.85.1 test --locked --no-fail-fast
+        run: |
+          df -h .
+          cargo +1.85.1 test --locked --no-fail-fast -j 2
       - name: Recheck source identity
         if: always()
         working-directory: source
