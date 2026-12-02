@@ -20,8 +20,8 @@ jobs:
             head: 47f25a27aefc616ad8edac8e8fb2c8ab812d4df5
             tree: 846f7b214a12464a3238a2e913e343cf10ae5383
           - lane: consolidated-audit
-            head: 8ec006938cc12a0dbbd42d7e60a5c9d2429ff309
-            tree: f35e94cfef73b56e2146a90fac730cb3dce85b9e
+            head: 2ffa0c2fcfeb080b074fdf5532e3b6f2b15d5e21
+            tree: 7dec328ee01123073ec193b59821959b124bd976
     env:
       EXPECTED_SOURCE_SHA: ${{ matrix.head }}
       EXPECTED_TREE: ${{ matrix.tree }}
