@@ -20,8 +20,11 @@ jobs:
             head: 8c96c82f607e1525557f4acf5f2e11147d64bc0d
             tree: 8126e8062150dca247a91304257eca685217b5fe
           - lane: suspension
-            head: 8ec006938cc12a0dbbd42d7e60a5c9d2429ff309
-            tree: f35e94cfef73b56e2146a90fac730cb3dce85b9e
+            head: 992b68a8c2c94bd4e16da480950884db9d6dc807
+            tree: 1ce44ce77d4571218c18b09ce1b0b2d8faf25d48
+          - lane: consolidated-full
+            head: 992b68a8c2c94bd4e16da480950884db9d6dc807
+            tree: 1ce44ce77d4571218c18b09ce1b0b2d8faf25d48
     env:
       EXPECTED_SOURCE_SHA: ${{ matrix.head }}
       EXPECTED_TREE: ${{ matrix.tree }}
@@ -57,7 +60,7 @@ jobs:
           cargo +1.85.1 test --locked --test ownership_arrow_wasm_guest -- --ignored --nocapture
           cargo +1.85.1 test --locked --test borrow_export_l3 --test disjoint_field_loan_guest --test canonical_keyword_conditionals_main --test vrtl_dsp_canonical
       - name: Execute full compiler suite without stopping at first failure
-        if: matrix.lane == 'ownership-full'
+        if: matrix.lane == 'ownership-full' || matrix.lane == 'consolidated-full'
         working-directory: source
         run: cargo +1.85.1 test --locked --no-fail-fast -j 2
       - name: Execute revised suspension candidate
@@ -65,7 +68,7 @@ jobs:
         working-directory: source
         run: |
           set -euo pipefail
-          test "$(git hash-object tests/immediate_await_guest.mjs)" = f31aa699917f2519e2d2034e7cc86ae02c4261ba
+          test "$(git hash-object tests/immediate_await_guest.mjs)" = 8e0a13e8aa878d11436892acbbabe804ef2514e8
           test "$(git hash-object tests/susp_may_guest.mjs)" = 104445dc93ca0d93c4a71398216a4535a19d5a82
           cargo +1.85.1 build --locked --bin attoc
           ATTOC=target/debug/attoc node tests/susp_may_guest.mjs
