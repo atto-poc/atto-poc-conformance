@@ -14,14 +14,14 @@ jobs:
       matrix:
         include:
           - lane: approved-fixtures
-            head: 1c8b8d6653ae558198c4cebcfd33da67aea7f33f
-            tree: f0370b191658ecbb2e9333335a2a7c567493bb33
+            head: 61feb2c3d53e126062de633beba57c2681840d65
+            tree: 0f47ec3472a9eaaa37a5c273c9b90dde23726c8c
           - lane: current-main-audit
-            head: d41888713a9ac2a508cc7a5aacbd5cf863a003ae
-            tree: 2f530d30bd2850f3e381aa1839e8beb32bc7c334
+            head: 47f25a27aefc616ad8edac8e8fb2c8ab812d4df5
+            tree: 846f7b214a12464a3238a2e913e343cf10ae5383
           - lane: consolidated-audit
-            head: 2f1032089fe46e5de117c3f93c3641d7a8f40bdc
-            tree: 2a1779695df67e1615eb4a1bd9d63dfdd4fd1903
+            head: 8ec006938cc12a0dbbd42d7e60a5c9d2429ff309
+            tree: f35e94cfef73b56e2146a90fac730cb3dce85b9e
     env:
       EXPECTED_SOURCE_SHA: ${{ matrix.head }}
       EXPECTED_TREE: ${{ matrix.tree }}
