@@ -14,8 +14,8 @@ jobs:
       matrix:
         lane: [may-suspend, immediate-existing, normative-controls]
     env:
-      EXPECTED_SOURCE_SHA: 992b68a8c2c94bd4e16da480950884db9d6dc807
-      EXPECTED_TREE: 1ce44ce77d4571218c18b09ce1b0b2d8faf25d48
+      EXPECTED_SOURCE_SHA: 2cf9be182dc442e79c85a9e6a6d7a5f0156dd588
+      EXPECTED_TREE: 4cc77a520217ad2d5f7785e54ad26a729ba8e72d
       GIT_TERMINAL_PROMPT: '0'
       RUST_MIN_STACK: '16777216'
       CARGO_PROFILE_DEV_DEBUG: '0'
