@@ -1,0 +1,25 @@
+name: Exhaustive bounded graph oracle
+on:
+  pull_request:
+    paths:
+      - 'formal/exhaustive-graph.mjs'
+      - '.github/workflows/exhaustive-graph.yml'
+permissions:
+  contents: read
+jobs:
+  exhaustive-host-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Verify exact candidate and execute bounded oracle
+        env:
+          EXPECTED: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          node --version
+          node formal/exhaustive-graph.mjs

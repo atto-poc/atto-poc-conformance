@@ -1,4 +1,4 @@
-name: Fifteen pinned Java application guests
+name: Nineteen pinned Java application guests
 on:
   pull_request:
     paths:
@@ -49,6 +49,10 @@ jobs:
           ratelimiter-smoke-v1 70344e9d0e0d37168f14aeb330adce4d01cb8c77 12d81fb48f74a1fddc45a07d743b57e9ce4407a9
           feature-flags-smoke-v1 87518475b7a73cd2c95f11b807094bffcc338e6d 3069a3e3778892109a10a32a4ec561cf05d43783
           inventory-system-smoke-v1 7544a6e1f7b417d9453ad4c9b8d8b6d03133b8f4 0bd12bf50b04c85e3e0f1332f3bf0b0e807cea1c
+          raft-smoke-v1 285e20a0e0cb2315326ad8a1dd9f16126d1b452d 66a2ad0937aca1f626176a0c589218882deeaa0f
+          temporal-clone-smoke-v1 ab839b3fc97424ae30d97318df5d80b9a953ac9d 84c4b0741defee04407ca3c82661423b01af5ff5
+          akka-demo-smoke-v1 780d6217f335387baf1c4d1d1df7cfd5c4b19c45 c45b21cc0dd15fd047743d93f8c4d2038f2c07a2
+          incremental-compute-smoke-v1 2bc0f781eb297253a951f54618665d00d942919f fccdfa48d20becf079f364907b7e2013ffcbba0d
           PINS
       - name: Fetch public compiler and build pinned revision
         shell: bash
@@ -63,7 +67,7 @@ jobs:
           java -version
           mvn -version
           (cd "$compiler"; mvn -B -q -DskipTests compile dependency:build-classpath -Dmdep.outputFile=target/atto-classpath)
-      - name: Check and execute fifteen real Atto guests
+      - name: Check and execute nineteen real Atto guests
         shell: bash
         run: |
           set -euo pipefail
@@ -71,12 +75,18 @@ jobs:
           cp="$compiler/target/classes:$(cat "$compiler/target/atto-classpath")"
           root="$PWD"
           failures=0
-          for name in crdt banking-ledger exchange spreadsheet reservation-system discrete-event-simulation digital-twin job-scheduler service-discovery lock-manager timeseries-db object-storage ratelimiter feature-flags inventory-system; do
+          for name in crdt banking-ledger exchange spreadsheet reservation-system discrete-event-simulation digital-twin job-scheduler service-discovery lock-manager timeseries-db object-storage ratelimiter feature-flags inventory-system raft temporal-clone akka-demo incremental-compute; do
             id="$name-smoke-v1"
             work="$RUNNER_TEMP/$id"
             mkdir "$work"
             git archive "HEAD:guest-fixtures/$id" | tar -x -C "$work"
-            printf '%s\n' "PASS $name" > "$RUNNER_TEMP/$id.expected"
+            expected="$name"
+            case "$name" in
+              raft) expected=raft-election ;;
+              temporal-clone) expected=temporal-workflow ;;
+              akka-demo) expected=akka-supervisor ;;
+            esac
+            printf '%s\n' "PASS $expected" > "$RUNNER_TEMP/$id.expected"
             printf 'BEGIN %s\n' "$id"
             if (cd "$work"; timeout 180 java --enable-native-access=ALL-UNNAMED --sun-misc-unsafe-memory-access=allow -cp "$cp" dev.oreslang.launcher.OresMain --check) &&
                (cd "$work"; timeout 180 java --enable-native-access=ALL-UNNAMED --sun-misc-unsafe-memory-access=allow -cp "$cp" dev.oreslang.launcher.OresMain > "$RUNNER_TEMP/$id.actual") &&
