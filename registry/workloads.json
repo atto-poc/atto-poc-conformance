@@ -225,6 +225,66 @@
       "stdout": "PASS inventory-system\n",
       "exitCode": 0,
       "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "raft-smoke-v1",
+      "repository": "atto-poc/atto-raft.atto",
+      "commit": "285e20a0e0cb2315326ad8a1dd9f16126d1b452d",
+      "packageBlob": "ce8422f76515e5a3cc23b3da0899fef613b9e5f7",
+      "entryBlob": "72711b411f25f367b9a488133cb426333fa6fe9a",
+      "entry": "src/main.atto",
+      "referenceCompiler": {
+        "repository": "atto-lang/atto-source.java",
+        "commit": "473606254a04518d94efcd1714814ce359619743"
+      },
+      "stdout": "PASS raft-election\n",
+      "exitCode": 0,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "temporal-clone-smoke-v1",
+      "repository": "atto-poc/atto-temporal-clone.atto",
+      "commit": "ab839b3fc97424ae30d97318df5d80b9a953ac9d",
+      "packageBlob": "cc0ea1ca8f49b893ecb1da3887dce64a04ea07d4",
+      "entryBlob": "bce623979c1ab25b2782b84622d141fa8995572f",
+      "entry": "src/main.atto",
+      "referenceCompiler": {
+        "repository": "atto-lang/atto-source.java",
+        "commit": "473606254a04518d94efcd1714814ce359619743"
+      },
+      "stdout": "PASS temporal-workflow\n",
+      "exitCode": 0,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "akka-demo-smoke-v1",
+      "repository": "atto-poc/atto-akka-demo.atto",
+      "commit": "780d6217f335387baf1c4d1d1df7cfd5c4b19c45",
+      "packageBlob": "c4f1881695a5e948817de4141f8a365923bae2e4",
+      "entryBlob": "b6d834672fcaf17b0edcdab757f493c98587d278",
+      "entry": "src/main.atto",
+      "referenceCompiler": {
+        "repository": "atto-lang/atto-source.java",
+        "commit": "473606254a04518d94efcd1714814ce359619743"
+      },
+      "stdout": "PASS akka-supervisor\n",
+      "exitCode": 0,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "incremental-compute-smoke-v1",
+      "repository": "atto-poc/atto-incremental-compute.atto",
+      "commit": "2bc0f781eb297253a951f54618665d00d942919f",
+      "packageBlob": "fc24c40b857e6780a504218efa9ba8fe3a513d8c",
+      "entryBlob": "835c7e999f7307e7f27d60a584fd84418b954ec8",
+      "entry": "src/main.atto",
+      "referenceCompiler": {
+        "repository": "atto-lang/atto-source.java",
+        "commit": "473606254a04518d94efcd1714814ce359619743"
+      },
+      "stdout": "PASS incremental-compute\n",
+      "exitCode": 0,
+      "status": "NOT_EXECUTED"
     }
   ]
 }
