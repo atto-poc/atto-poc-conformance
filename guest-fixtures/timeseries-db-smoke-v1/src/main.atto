@@ -1,0 +1,65 @@
+define class Series as
+  let mut Array<int> ticks = new Array<int>();
+  let mut Array<int> values = new Array<int>();
+  let int retentionFloor = 0;
+
+  pub append(mut self Series)(int tick, int value): bool {
+    if tick < self.retentionFloor; do
+      return false;
+    fi
+    self.ticks.add(tick);
+    self.values.add(value);
+    return true;
+  }
+
+  // Retention is logical for this in-memory model. Expired samples remain
+  // allocated but cannot contribute to a subsequent read.
+  pub fnc retain_from(int tick): bool {
+    if tick < self.retentionFloor; do
+      return false;
+    fi
+    self.retentionFloor = tick;
+    return true;
+  }
+
+  // Return count and sum for the half-open interval [first, after).
+  pub fnc query(int first, int after): Array<int> {
+    let int count = 0;
+    let int sum = 0;
+    let int index = 0;
+    while index < self.ticks.size; do
+      val int tick = self.ticks.get(index);
+      if tick >= self.retentionFloor && tick >= first && tick < after; do
+        count = count + 1;
+        sum = sum + self.values.get(index);
+      fi
+      index = index + 1;
+    done
+    return [count, sum];
+  }
+end
+
+fnc exercise(): void {
+  let mut Series series = new Series();
+  check(series.append(20, 9) && series.append(10, 3) && series.append(15, -2), "append out of timestamp order");
+  check(series.append(15, 4), "duplicate timestamp retains distinct sample");
+  val window = series.query(10, 20);
+  check(window.get(0) == 3 && window.get(1) == 5, "half-open historical range");
+  check(series.retain_from(15), "advance logical retention");
+  check(!series.retain_from(14) && !series.append(14, 999), "refuse to resurrect expired data");
+  val retained = series.query(0, 21);
+  check(retained.get(0) == 3 && retained.get(1) == 11, "retained range includes boundary and later points");
+  val empty = series.query(20, 20);
+  check(empty.get(0) == 0 && empty.get(1) == 0, "equal endpoints return empty aggregate");
+}
+
+fnc check(bool condition, String scenario): void {
+  if !condition; do
+    rt fail(scenario);
+  fi
+}
+
+pub fnc main(): void {
+  exercise();
+  stdio.stdout.println("PASS timeseries-db");
+}

@@ -1,0 +1,95 @@
+// Fixed three-byte multipart object. Every upload has an explicit generation
+// and the published object remains readable until a whole upload commits.
+define class Store as
+  let mut Array<int> staging = [-1, -1, -1];
+  let mut Array<int> published = [-1, -1, -1];
+  let int generation = 0;
+  let int version = 0;
+  let bool active = false;
+
+  pub begin(mut self Store)(): int {
+    if self.active; do
+      return 0;
+    fi
+    self.generation = self.generation + 1;
+    self.staging.set(0, -1);
+    self.staging.set(1, -1);
+    self.staging.set(2, -1);
+    self.active = true;
+    return self.generation;
+  }
+
+  // An existing part accepts an exact retry and rejects a different byte.
+  pub put_part(mut self Store)(int upload, int index, int byteValue): bool {
+    if !self.active || upload != self.generation || index < 0 || index >= 3 || byteValue < 0 || byteValue > 255; do
+      return false;
+    fi
+    val int previous = self.staging.get(index);
+    if previous >= 0; do
+      return previous == byteValue;
+    fi
+    self.staging.set(index, byteValue);
+    return true;
+  }
+
+  pub fnc present(int upload, int index): bool {
+    return self.active && upload == self.generation && index >= 0 && index < 3 && self.staging.get(index) >= 0;
+  }
+
+  pub commit(mut self Store)(int upload, int checksum): bool {
+    if !self.present(upload, 0) || !self.present(upload, 1) || !self.present(upload, 2); do
+      return false;
+    fi
+    val int first = self.staging.get(0);
+    val int second = self.staging.get(1);
+    val int third = self.staging.get(2);
+    if first + second * 3 + third * 7 != checksum; do
+      return false;
+    fi
+    val int nextVersion = self.version + 1;
+    self.published.set(0, first);
+    self.published.set(1, second);
+    self.published.set(2, third);
+    self.version = nextVersion;
+    self.active = false;
+    return true;
+  }
+
+  pub fnc revision(): int {
+    return self.version;
+  }
+
+  pub fnc byte_at(int index): int {
+    return self.published.get(index);
+  }
+end
+
+fnc exercise(): void {
+  let mut store = new Store();
+  val int first = store.begin();
+  check(first > 0 && store.begin() == 0, "single active upload");
+  check(store.put_part(first, 1, 20), "accept out-of-order part");
+  check(store.present(first, 1) && !store.present(first, 0), "resume by detecting missing parts");
+  check(store.put_part(first, 1, 20) && !store.put_part(first, 1, 21), "exact retries preserve original part");
+  check(!store.commit(first, 280), "incomplete upload cannot publish");
+  check(store.put_part(first, 0, 10) && store.put_part(first, 2, 30), "finish remaining parts");
+  check(!store.commit(first, 281) && store.revision() == 0, "integrity mismatch does not publish");
+  check(store.commit(first, 280) && store.revision() == 1, "publish verified object");
+  check(store.byte_at(0) == 10 && store.byte_at(1) == 20 && store.byte_at(2) == 30, "read committed bytes");
+  val int second = store.begin();
+  check(second > first && !store.put_part(first, 0, 99), "old handle cannot mutate new upload");
+  check(store.put_part(second, 0, 99) && store.byte_at(0) == 10, "reader sees prior committed version during upload");
+  check(store.put_part(second, 1, 0) && store.put_part(second, 2, 0) && store.commit(second, 99), "commit replacement");
+  check(store.revision() == 2 && store.byte_at(0) == 99, "replacement advances version");
+}
+
+fnc check(bool condition, String scenario): void {
+  if !condition; do
+    rt fail(scenario);
+  fi
+}
+
+pub fnc main(): void {
+  exercise();
+  stdio.stdout.println("PASS object-storage");
+}

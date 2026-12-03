@@ -1,0 +1,63 @@
+// Model one tank with a commanded target and independently reported telemetry.
+define class TankTwin as
+  let int target = 50;
+  let int targetRevision = 0;
+  let int level = 0;
+  let int sequence = 0;
+  let mut Array<int> history = new Array<int>();
+
+  pub fnc command(int revision, int requested): bool {
+    if revision <= self.targetRevision || requested < 0 || requested > 100; do
+      return false;
+    fi
+    self.targetRevision = revision;
+    self.target = requested;
+    return true;
+  }
+
+  pub fnc sample(int serial, int observed): bool {
+    if serial <= self.sequence || observed < 0 || observed > 100; do
+      return false;
+    fi
+    self.history.add(observed);
+    self.sequence = serial;
+    self.level = observed;
+    return true;
+  }
+
+  // Positive means the tank should fill, negative means it should drain.
+  pub fnc discrepancy(): int {
+    return self.target - self.level;
+  }
+
+  pub fnc recorded(int index): int {
+    return self.history.get(index);
+  }
+
+  pub fnc samples(): int {
+    return self.history.size;
+  }
+end
+
+fnc exercise(): void {
+  let mut TankTwin tank = new TankTwin();
+  check(tank.sample(1, 25) && tank.discrepancy() == 25, "sample below original target");
+  check(tank.command(1, 60) && tank.discrepancy() == 35, "command changes target only");
+  check(tank.sample(3, 55) && tank.discrepancy() == 5, "accept newer telemetry with a gap");
+  check(!tank.sample(2, 99) && !tank.sample(3, 70), "ignore late and duplicate sample sequences");
+  check(!tank.command(2, 101) && tank.command(2, 40), "invalid target consumes no revision");
+  check(!tank.command(1, 60) && tank.discrepancy() == -15, "stale commands cannot overwrite target");
+  check(!tank.sample(4, -1) && tank.sample(4, 40) && tank.discrepancy() == 0, "recover valid sample at same sequence");
+  check(tank.samples() == 3 && tank.recorded(0) == 25 && tank.recorded(1) == 55 && tank.recorded(2) == 40, "retain accepted telemetry history");
+}
+
+fnc check(bool condition, String scenario): void {
+  if !condition; do
+    rt fail(scenario);
+  fi
+}
+
+pub fnc main(): void {
+  exercise();
+  stdio.stdout.println("PASS digital-twin");
+}

@@ -1,0 +1,107 @@
+define class Scheduler as
+  let mut Array<int> ids = new Array<int>();
+  let mut Array<int> priorities = new Array<int>();
+  let mut Array<int> dependencies = new Array<int>();
+  let mut Array<int> states = new Array<int>();
+  let mut Array<int> attempts = new Array<int>();
+
+  fnc index_of(int id): int {
+    let int index = 0;
+    while index < self.ids.size; do
+      if self.ids.get(index) == id; do
+        return index;
+      fi
+      index = index + 1;
+    done
+    return -1;
+  }
+
+  // Each job may depend on an earlier submitted job, which makes cycles
+  // impossible. State 0 is queued, 1 running, 2 done, 3 failed.
+  pub submit(mut self Scheduler)(int id, int priority, int dependency): bool {
+    if id <= 0 || self.index_of(id) >= 0; do
+      return false;
+    fi
+    val parent = self.index_of(dependency);
+    if dependency != 0 && parent < 0; do
+      return false;
+    fi
+    self.ids.add(id);
+    self.priorities.add(priority);
+    self.dependencies.add(parent);
+    self.states.add(0);
+    self.attempts.add(0);
+    return true;
+  }
+
+  pub claim(mut self Scheduler)(): int {
+    let int selected = -1;
+    let int best = 0;
+    let int index = 0;
+    while index < self.ids.size; do
+      if self.states.get(index) == 0; do
+        val parent = self.dependencies.get(index);
+        let bool ready = parent < 0;
+        if parent >= 0; do
+          ready = self.states.get(parent) == 2;
+        fi
+        val priority = self.priorities.get(index);
+        if ready && (selected < 0 || priority > best); do
+          selected = index;
+          best = priority;
+        fi
+      fi
+      index = index + 1;
+    done
+    if selected < 0; do
+      return 0;
+    fi
+    self.states.set(selected, 1);
+    self.attempts.set(selected, self.attempts.get(selected) + 1);
+    return self.ids.get(selected);
+  }
+
+  pub finish(mut self Scheduler)(int id, bool succeeded): bool {
+    val index = self.index_of(id);
+    if index < 0; do
+      return false;
+    fi
+    if self.states.get(index) != 1; do
+      return false;
+    fi
+    if succeeded; do
+      self.states.set(index, 2);
+    elif self.attempts.get(index) < 2; do
+      self.states.set(index, 0);
+    else
+      self.states.set(index, 3);
+    fi
+    return true;
+  }
+end
+
+fnc exercise(): void {
+  let mut Scheduler jobs = new Scheduler();
+  check(!jobs.submit(5, 100, 9), "reject unknown dependency");
+  check(jobs.submit(1, 1, 0) && jobs.submit(2, 9, 1), "queue parent and child");
+  check(jobs.submit(3, 3, 0) && jobs.submit(4, 3, 0), "queue unrelated jobs");
+  check(!jobs.submit(1, 99, 0), "reject duplicate id");
+  check(jobs.claim() == 3 && jobs.claim() == 4, "ready priorities use FIFO for ties");
+  check(jobs.finish(3, true) && jobs.finish(4, false), "record success and queue retry");
+  check(jobs.claim() == 4 && jobs.finish(4, false), "retry capped at two attempts");
+  check(!jobs.finish(4, true), "finished jobs cannot complete again");
+  check(jobs.claim() == 1 && jobs.claim() == 0, "child remains blocked while parent runs");
+  check(jobs.finish(1, true) && jobs.claim() == 2 && jobs.finish(2, true), "successful parent unlocks child");
+  check(jobs.claim() == 0, "no runnable jobs remain");
+}
+
+fnc check(bool condition, String scenario): void {
+  if !condition; do
+    rt fail(scenario);
+  fi
+}
+
+pub fnc main(): void {
+  exercise();
+  stdio.stdout.println("PASS job-scheduler");
+}
