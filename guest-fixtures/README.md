@@ -1,0 +1,7 @@
+# Five pinned Java application guests
+
+This is a same-organization private qualification carrier, stacked on the workload inventory PR. The five directories contain complete tracked trees of their corresponding historical application commits; connector tree readback verifies all five subtree IDs against the original repositories. No credentials or private compiler source are copied. The Java compiler is public and fetched at the immutable commit/tree in the workflow.
+
+Run receipts must distinguish a check/launch failure, missing execution, and a completed exact-output comparison. A green comparison alone is not a claim of native AOT, zero-GC, concurrency scalability, cross-backend parity, or current default-branch qualification. CRDT and ledger are deliberately historical smoke pins. The other fourteen registry workloads are out of scope for this first batch. Retain source commit/tree and carrier head when recording results. The workflow uses no custom secrets; raw logs are private to the carrier repository. Do not promote evidence until actual job steps and output are inspected.
+
+The checked-in expected output strings mirror the registry's five historical smoke contracts. A source or oracle update requires a new pinned qualification; never silently rewrite historical receipts.

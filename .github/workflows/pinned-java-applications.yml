@@ -1,0 +1,84 @@
+name: Five pinned Java application guests
+on:
+  pull_request:
+    paths:
+      - 'guest-fixtures/**'
+      - 'registry/workloads.json'
+      - '.github/workflows/pinned-java-applications.yml'
+permissions:
+  contents: read
+jobs:
+  java-guests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      COMPILER_SHA: 473606254a04518d94efcd1714814ce359619743
+      COMPILER_TREE: c907ee2cd5780e45ea6a4c021cc1fb89fbbce377
+      EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Verify pinned fixture trees
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          git rev-parse 'HEAD^{tree}'
+          while read -r id commit tree; do
+            test "$(git rev-parse "HEAD:guest-fixtures/$id")" = "$tree"
+            printf '%s %s %s\n' "$id" "$commit" "$tree"
+          done <<'PINS'
+          crdt-smoke-v1 589fca61aa403c6c0bcdb8b565a2322b663ef32c f32fe206bfdb0687c0488866df1ed295de4ad983
+          banking-ledger-smoke-v1 02c20b3950b19a14aa7f3ba2667314cf45f008f0 31f8cce63f5b86aa154d4e2764f5f334e166456c
+          exchange-smoke-v1 4b3fe7015b9f600c60059499c6d2b97a29959a07 c9ad6a3bda363d2cc80d63088fec6462f89acc9f
+          spreadsheet-smoke-v1 4e0cbe64fbf93b793d3e6773c8d705e37d77caa8 46962cf2fdbb47f08174dcf1bab473c706e71989
+          reservation-system-smoke-v1 521a925cd7deefa73dabb0904e5fa00f0f3d5213 83c43f04fcd32ac0a630ccf9fd75b0b99b015688
+          PINS
+      - name: Fetch public compiler and build pinned revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          compiler="$RUNNER_TEMP/atto-java-compiler"
+          git init "$compiler"
+          GIT_TERMINAL_PROMPT=0 git -C "$compiler" fetch --depth=1 https://github.com/atto-lang/atto-source.java.git "$COMPILER_SHA"
+          git -C "$compiler" checkout --detach FETCH_HEAD
+          test "$(git -C "$compiler" rev-parse HEAD)" = "$COMPILER_SHA"
+          test "$(git -C "$compiler" rev-parse 'HEAD^{tree}')" = "$COMPILER_TREE"
+          java -version
+          mvn -version
+          (cd "$compiler"; mvn -B -q -DskipTests compile dependency:build-classpath -Dmdep.outputFile=target/atto-classpath)
+      - name: Check and execute five real Atto guests
+        shell: bash
+        run: |
+          set -euo pipefail
+          compiler="$RUNNER_TEMP/atto-java-compiler"
+          cp="$compiler/target/classes:$(cat "$compiler/target/atto-classpath")"
+          root="$PWD"
+          failures=0
+          for name in crdt banking-ledger exchange spreadsheet reservation-system; do
+            id="$name-smoke-v1"
+            work="$RUNNER_TEMP/$id"
+            mkdir "$work"
+            git archive "HEAD:guest-fixtures/$id" | tar -x -C "$work"
+            printf '%s\n' "PASS $name" > "$RUNNER_TEMP/$id.expected"
+            printf 'BEGIN %s\n' "$id"
+            if (cd "$work"; timeout 180 java --enable-native-access=ALL-UNNAMED --sun-misc-unsafe-memory-access=allow -cp "$cp" dev.oreslang.launcher.OresMain --check) &&
+               (cd "$work"; timeout 180 java --enable-native-access=ALL-UNNAMED --sun-misc-unsafe-memory-access=allow -cp "$cp" dev.oreslang.launcher.OresMain > "$RUNNER_TEMP/$id.actual") &&
+               diff -u "$RUNNER_TEMP/$id.expected" "$RUNNER_TEMP/$id.actual"; then
+              cat "$RUNNER_TEMP/$id.actual"
+              sha256sum "$RUNNER_TEMP/$id.actual"
+              printf 'GUEST_COMPARISON_PASS %s\n' "$id"
+            else
+              printf 'GUEST_COMPARISON_FAILED_OR_INCOMPLETE %s\n' "$id"
+              failures=$((failures+1))
+            fi
+          done
+          test "$failures" -eq 0
+          test "$(git -C "$root" rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git -C "$root" status --porcelain --untracked-files=all)"

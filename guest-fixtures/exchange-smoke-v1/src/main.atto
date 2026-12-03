@@ -1,0 +1,105 @@
+define class AskBook as
+  let mut Array<int> ids = new Array<int>();
+  let mut Array<int> prices = new Array<int>();
+  let mut Array<int> quantities = new Array<int>();
+
+  pub add(mut self AskBook)(int id, int price, int quantity): bool {
+    if id <= 0 || price <= 0 || quantity <= 0; do
+      return false;
+    fi
+    let int slot = 0;
+    while slot < self.ids.size; do
+      if self.ids.get(slot) == id; do
+        return false;
+      fi
+      slot = slot + 1;
+    done
+    self.ids.add(id);
+    self.prices.add(price);
+    self.quantities.add(quantity);
+    return true;
+  }
+
+  pub cancel(mut self AskBook)(int id): bool {
+    let int slot = 0;
+    while slot < self.ids.size; do
+      if self.ids.get(slot) == id && self.quantities.get(slot) > 0; do
+        self.quantities.set(slot, 0);
+        return true;
+      fi
+      slot = slot + 1;
+    done
+    return false;
+  }
+
+  // Fill at the resting price. Strictly better prices replace the
+  // current candidate, leaving the oldest order first at each price.
+  pub buy(mut self AskBook)(int limit, int requested): Array<int> {
+    let mut Array<int> fills = new Array<int>();
+    if limit <= 0 || requested <= 0; do
+      return fills;
+    fi
+    let int remaining = requested;
+    while remaining > 0; do
+      let int selected = -1;
+      let int bestPrice = limit;
+      let int slot = 0;
+      while slot < self.ids.size; do
+        val price = self.prices.get(slot);
+        if self.quantities.get(slot) > 0 && price <= limit; do
+          if selected < 0 || price < bestPrice; do
+            selected = slot;
+            bestPrice = price;
+          fi
+        fi
+        slot = slot + 1;
+      done
+      if selected < 0; do
+        return fills;
+      fi
+      val int available = self.quantities.get(selected);
+      let int amount = remaining;
+      if available < remaining; do
+        amount = available;
+      fi
+      self.quantities.set(selected, available - amount);
+      fills.add(self.ids.get(selected));
+      fills.add(bestPrice);
+      fills.add(amount);
+      remaining = remaining - amount;
+    done
+    return fills;
+  }
+end
+
+fnc exercise(): void {
+  let mut AskBook book = new AskBook();
+  check(book.add(1, 101, 3), "add first ask");
+  check(book.add(2, 100, 4), "add better price");
+  check(book.add(3, 100, 7), "add same price later");
+  check(book.add(4, 99, 2), "add cancellable ask");
+  check(book.cancel(4), "cancel live ask");
+  check(!book.cancel(4), "repeat cancellation");
+  check(!book.add(2, 90, 1), "reject reused id");
+  val first = book.buy(100, 6);
+  check(first.size == 6, "two fills");
+  check(first.get(0) == 2 && first.get(1) == 100 && first.get(2) == 4, "earliest best-price order fills first");
+  check(first.get(3) == 3 && first.get(5) == 2, "partially fill later order");
+  val next = book.buy(101, 10);
+  check(next.size == 6, "fill remaining eligible asks");
+  check(next.get(0) == 3 && next.get(2) == 5, "preserve partial remainder");
+  check(next.get(3) == 1 && next.get(4) == 101 && next.get(5) == 3, "fill worse price last");
+  val dry = book.buy(101, 1);
+  check(dry.size == 0, "empty book");
+}
+
+fnc check(bool condition, String scenario): void {
+  if !condition; do
+    rt fail(scenario);
+  fi
+}
+
+pub fnc main(): void {
+  exercise();
+  stdio.stdout.println("PASS exchange");
+}
