@@ -30,6 +30,51 @@
       "stdout": "PASS banking-ledger\n",
       "exitCode": 0,
       "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "exchange-smoke-v1",
+      "repository": "atto-poc/atto-exchange.atto",
+      "commit": "4b3fe7015b9f600c60059499c6d2b97a29959a07",
+      "packageBlob": "1b2e764f2d10d75193962d7762d7f910f2385c31",
+      "entryBlob": "b9b72b6a8226923c7b7a0aa70d04fc553f36bc13",
+      "entry": "src/main.atto",
+      "referenceCompiler": {
+        "repository": "atto-lang/atto-source.java",
+        "commit": "473606254a04518d94efcd1714814ce359619743"
+      },
+      "stdout": "PASS exchange\n",
+      "exitCode": 0,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "spreadsheet-smoke-v1",
+      "repository": "atto-poc/atto-spreadsheet.atto",
+      "commit": "4e0cbe64fbf93b793d3e6773c8d705e37d77caa8",
+      "packageBlob": "d6a94cb6872fd253fe500711bf69e864726c7c78",
+      "entryBlob": "cfe4645329c91b2f690aeb7c5d50fc19afdca3a1",
+      "entry": "src/main.atto",
+      "referenceCompiler": {
+        "repository": "atto-lang/atto-source.java",
+        "commit": "473606254a04518d94efcd1714814ce359619743"
+      },
+      "stdout": "PASS spreadsheet\n",
+      "exitCode": 0,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "reservation-system-smoke-v1",
+      "repository": "atto-poc/atto-reservation-system.atto",
+      "commit": "521a925cd7deefa73dabb0904e5fa00f0f3d5213",
+      "packageBlob": "b48021abe816ff9e0ac9ff51c1c7c715610d5237",
+      "entryBlob": "72c9058a84a63b6702e8eeea5d1386a363410275",
+      "entry": "src/main.atto",
+      "referenceCompiler": {
+        "repository": "atto-lang/atto-source.java",
+        "commit": "473606254a04518d94efcd1714814ce359619743"
+      },
+      "stdout": "PASS reservation-system\n",
+      "exitCode": 0,
+      "status": "NOT_EXECUTED"
     }
   ]
 }
