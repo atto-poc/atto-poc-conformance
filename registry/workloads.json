@@ -75,6 +75,156 @@
       "stdout": "PASS reservation-system\n",
       "exitCode": 0,
       "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "discrete-event-simulation-smoke-v1",
+      "repository": "atto-poc/atto-discrete-event-simulation.atto",
+      "commit": "1f85809567b2c78c49b45c92a7d2bd755b15e114",
+      "packageBlob": "81cde10f22cdccd9510ddce735f56f3beb57d30a",
+      "entryBlob": "447e19688cf4ee11f76c41436ad3a4bca1af22f9",
+      "entry": "src/main.atto",
+      "referenceCompiler": {
+        "repository": "atto-lang/atto-source.java",
+        "commit": "473606254a04518d94efcd1714814ce359619743"
+      },
+      "stdout": "PASS discrete-event-simulation\n",
+      "exitCode": 0,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "digital-twin-smoke-v1",
+      "repository": "atto-poc/atto-digital-twin.atto",
+      "commit": "acad18eee467ace3c2950234a6ad32b393db9896",
+      "packageBlob": "05a8b779566825dc69111202a73454397dec6a7d",
+      "entryBlob": "3c7b6fee5eea0da0c413f9e6c4cc49823a5dadaf",
+      "entry": "src/main.atto",
+      "referenceCompiler": {
+        "repository": "atto-lang/atto-source.java",
+        "commit": "473606254a04518d94efcd1714814ce359619743"
+      },
+      "stdout": "PASS digital-twin\n",
+      "exitCode": 0,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "job-scheduler-smoke-v1",
+      "repository": "atto-poc/atto-job-scheduler.atto",
+      "commit": "d6083370cf30572b72541f37c07a4834eae91468",
+      "packageBlob": "d63d806ab44ec246e75991e6c16335f12b8e45b2",
+      "entryBlob": "a3578bb647114a8b3dbaa77fb79791fd1ac01264",
+      "entry": "src/main.atto",
+      "referenceCompiler": {
+        "repository": "atto-lang/atto-source.java",
+        "commit": "473606254a04518d94efcd1714814ce359619743"
+      },
+      "stdout": "PASS job-scheduler\n",
+      "exitCode": 0,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "service-discovery-smoke-v1",
+      "repository": "atto-poc/atto-service-discovery.atto",
+      "commit": "f46f79742b171302f96c008599479869bfeed931",
+      "packageBlob": "060efb7002d663013869c9cec93718e570d4c1f9",
+      "entryBlob": "297d27ecbafeca341153bc8f8bf7536e25f02c4a",
+      "entry": "src/main.atto",
+      "referenceCompiler": {
+        "repository": "atto-lang/atto-source.java",
+        "commit": "473606254a04518d94efcd1714814ce359619743"
+      },
+      "stdout": "PASS service-discovery\n",
+      "exitCode": 0,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "lock-manager-smoke-v1",
+      "repository": "atto-poc/atto-lock-manager.atto",
+      "commit": "c708e35adf3bb1a7518b9b8e3962d0c80751f45f",
+      "packageBlob": "6b30d448163fbca04ad31fbf86b8ddf55f6ddd15",
+      "entryBlob": "3bd09b91ca520997af5996c3f99c91880a0a0033",
+      "entry": "src/main.atto",
+      "referenceCompiler": {
+        "repository": "atto-lang/atto-source.java",
+        "commit": "473606254a04518d94efcd1714814ce359619743"
+      },
+      "stdout": "PASS lock-manager\n",
+      "exitCode": 0,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "timeseries-db-smoke-v1",
+      "repository": "atto-poc/atto-timeseries-db.atto",
+      "commit": "a8d1a84bebf86fc45881bd197ef497bea2d3c7a0",
+      "packageBlob": "709b8d90b19fac369886d09d1b09833f3c7252d9",
+      "entryBlob": "77282df0ff78a146f306d4e19ff748b7f75ea070",
+      "entry": "src/main.atto",
+      "referenceCompiler": {
+        "repository": "atto-lang/atto-source.java",
+        "commit": "473606254a04518d94efcd1714814ce359619743"
+      },
+      "stdout": "PASS timeseries-db\n",
+      "exitCode": 0,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "object-storage-smoke-v1",
+      "repository": "atto-poc/atto-object-storage.atto",
+      "commit": "4a05bd0625663a81b655bb5b429b7d349b12ef6f",
+      "packageBlob": "66910cab705584c779b1e9a4fae90a9569312096",
+      "entryBlob": "cfb8824bfa9c5f35ccac500800807f3e2267da9f",
+      "entry": "src/main.atto",
+      "referenceCompiler": {
+        "repository": "atto-lang/atto-source.java",
+        "commit": "473606254a04518d94efcd1714814ce359619743"
+      },
+      "stdout": "PASS object-storage\n",
+      "exitCode": 0,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "ratelimiter-smoke-v1",
+      "repository": "atto-poc/atto-ratelimiter.atto",
+      "commit": "70344e9d0e0d37168f14aeb330adce4d01cb8c77",
+      "packageBlob": "660ab3a3f39999188d224aeb173da2dc4dfb0013",
+      "entryBlob": "a9295ec9d1f67c798d6549a5919c2923b34e9de6",
+      "entry": "src/main.atto",
+      "referenceCompiler": {
+        "repository": "atto-lang/atto-source.java",
+        "commit": "473606254a04518d94efcd1714814ce359619743"
+      },
+      "stdout": "PASS ratelimiter\n",
+      "exitCode": 0,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "feature-flags-smoke-v1",
+      "repository": "atto-poc/atto-feature-flags.atto",
+      "commit": "87518475b7a73cd2c95f11b807094bffcc338e6d",
+      "packageBlob": "963c505b45964ec11779cc7c3d23494ea75e28f3",
+      "entryBlob": "1d2205e45ec8bc0d48bab833a02b87b1166bb2ef",
+      "entry": "src/main.atto",
+      "referenceCompiler": {
+        "repository": "atto-lang/atto-source.java",
+        "commit": "473606254a04518d94efcd1714814ce359619743"
+      },
+      "stdout": "PASS feature-flags\n",
+      "exitCode": 0,
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "id": "inventory-system-smoke-v1",
+      "repository": "atto-poc/atto-inventory-system.atto",
+      "commit": "7544a6e1f7b417d9453ad4c9b8d8b6d03133b8f4",
+      "packageBlob": "d012dcddb75de3283f09b1877e1b6a98e69c686a",
+      "entryBlob": "250e25d097fa39357919e17e5a31a452dee38408",
+      "entry": "src/main.atto",
+      "referenceCompiler": {
+        "repository": "atto-lang/atto-source.java",
+        "commit": "473606254a04518d94efcd1714814ce359619743"
+      },
+      "stdout": "PASS inventory-system\n",
+      "exitCode": 0,
+      "status": "NOT_EXECUTED"
     }
   ]
 }
