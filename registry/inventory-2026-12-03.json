@@ -268,20 +268,20 @@
       "repository": "atto-poc/atto-digital-twin.atto",
       "role": "application",
       "defaultBranch": "main",
-      "sourceInspection": "UNINSPECTED",
-      "observedCommit": null,
-      "observedTree": null,
-      "entry": null,
+      "sourceInspection": "ENTRY_PATH_OBSERVED",
+      "observedCommit": "acad18eee467ace3c2950234a6ad32b393db9896",
+      "observedTree": "0d8cd1ba81060610b39825ba83d9a8c544e6798a",
+      "entry": "src/main.atto",
       "guestExecution": "NOT_EXECUTED"
     },
     {
       "repository": "atto-poc/atto-discrete-event-simulation.atto",
       "role": "application",
       "defaultBranch": "main",
-      "sourceInspection": "UNINSPECTED",
-      "observedCommit": null,
-      "observedTree": null,
-      "entry": null,
+      "sourceInspection": "ENTRY_PATH_OBSERVED",
+      "observedCommit": "1f85809567b2c78c49b45c92a7d2bd755b15e114",
+      "observedTree": "ff82288f224af8b3c4e7bbf12b8e5e2e7dc55cc4",
+      "entry": "src/main.atto",
       "guestExecution": "NOT_EXECUTED"
     },
     {
@@ -438,10 +438,10 @@
       "repository": "atto-poc/atto-feature-flags.atto",
       "role": "application",
       "defaultBranch": "main",
-      "sourceInspection": "UNINSPECTED",
-      "observedCommit": null,
-      "observedTree": null,
-      "entry": null,
+      "sourceInspection": "ENTRY_PATH_OBSERVED",
+      "observedCommit": "87518475b7a73cd2c95f11b807094bffcc338e6d",
+      "observedTree": "3069a3e3778892109a10a32a4ec561cf05d43783",
+      "entry": "src/main.atto",
       "guestExecution": "NOT_EXECUTED"
     },
     {
@@ -528,10 +528,10 @@
       "repository": "atto-poc/atto-inventory-system.atto",
       "role": "application",
       "defaultBranch": "main",
-      "sourceInspection": "UNINSPECTED",
-      "observedCommit": null,
-      "observedTree": null,
-      "entry": null,
+      "sourceInspection": "ENTRY_PATH_OBSERVED",
+      "observedCommit": "7544a6e1f7b417d9453ad4c9b8d8b6d03133b8f4",
+      "observedTree": "0bd12bf50b04c85e3e0f1332f3bf0b0e807cea1c",
+      "entry": "src/main.atto",
       "guestExecution": "NOT_EXECUTED"
     },
     {
@@ -548,10 +548,10 @@
       "repository": "atto-poc/atto-job-scheduler.atto",
       "role": "application",
       "defaultBranch": "main",
-      "sourceInspection": "UNINSPECTED",
-      "observedCommit": null,
-      "observedTree": null,
-      "entry": null,
+      "sourceInspection": "ENTRY_PATH_OBSERVED",
+      "observedCommit": "d6083370cf30572b72541f37c07a4834eae91468",
+      "observedTree": "d2bca40bf62c081330f36bb1fbb2a14d3b3709c2",
+      "entry": "src/main.atto",
       "guestExecution": "NOT_EXECUTED"
     },
     {
@@ -608,10 +608,10 @@
       "repository": "atto-poc/atto-lock-manager.atto",
       "role": "application",
       "defaultBranch": "main",
-      "sourceInspection": "UNINSPECTED",
-      "observedCommit": null,
-      "observedTree": null,
-      "entry": null,
+      "sourceInspection": "ENTRY_PATH_OBSERVED",
+      "observedCommit": "c708e35adf3bb1a7518b9b8e3962d0c80751f45f",
+      "observedTree": "58943d9ac15f338700b7fc6d5c3d3916a6e4324b",
+      "entry": "src/main.atto",
       "guestExecution": "NOT_EXECUTED"
     },
     {
@@ -708,10 +708,10 @@
       "repository": "atto-poc/atto-object-storage.atto",
       "role": "application",
       "defaultBranch": "main",
-      "sourceInspection": "UNINSPECTED",
-      "observedCommit": null,
-      "observedTree": null,
-      "entry": null,
+      "sourceInspection": "ENTRY_PATH_OBSERVED",
+      "observedCommit": "4a05bd0625663a81b655bb5b429b7d349b12ef6f",
+      "observedTree": "9bb41130dd0cb95e1a2faffd6f33dfd2fad7a82d",
+      "entry": "src/main.atto",
       "guestExecution": "NOT_EXECUTED"
     },
     {
@@ -838,10 +838,10 @@
       "repository": "atto-poc/atto-ratelimiter.atto",
       "role": "application",
       "defaultBranch": "main",
-      "sourceInspection": "UNINSPECTED",
-      "observedCommit": null,
-      "observedTree": null,
-      "entry": null,
+      "sourceInspection": "ENTRY_PATH_OBSERVED",
+      "observedCommit": "70344e9d0e0d37168f14aeb330adce4d01cb8c77",
+      "observedTree": "12d81fb48f74a1fddc45a07d743b57e9ce4407a9",
+      "entry": "src/main.atto",
       "guestExecution": "NOT_EXECUTED"
     },
     {
@@ -988,10 +988,10 @@
       "repository": "atto-poc/atto-service-discovery.atto",
       "role": "application",
       "defaultBranch": "main",
-      "sourceInspection": "UNINSPECTED",
-      "observedCommit": null,
-      "observedTree": null,
-      "entry": null,
+      "sourceInspection": "ENTRY_PATH_OBSERVED",
+      "observedCommit": "f46f79742b171302f96c008599479869bfeed931",
+      "observedTree": "f90b3802dd59c98820bbcbeb3d37cb244d268bee",
+      "entry": "src/main.atto",
       "guestExecution": "NOT_EXECUTED"
     },
     {
@@ -1158,10 +1158,10 @@
       "repository": "atto-poc/atto-timeseries-db.atto",
       "role": "application",
       "defaultBranch": "main",
-      "sourceInspection": "UNINSPECTED",
-      "observedCommit": null,
-      "observedTree": null,
-      "entry": null,
+      "sourceInspection": "ENTRY_PATH_OBSERVED",
+      "observedCommit": "a8d1a84bebf86fc45881bd197ef497bea2d3c7a0",
+      "observedTree": "1cb360fc62934217eecac75bf7d7c6b50755fb8c",
+      "entry": "src/main.atto",
       "guestExecution": "NOT_EXECUTED"
     },
     {
