@@ -9,3 +9,7 @@ The checked-in expected output strings mirror the registry's five historical smo
 ## Second qualification batch
 
 The first five historical smoke workloads passed hosted Java guest execution on carrier head `f10fd85363080bee51712528fe472dc8d642628e` (Actions run 47167709018, job 144472254969). The next ten full source trees are independently hash-matched to their registered commits and added to the same workflow. The new run executes all fifteen against the identical compiler pin. The four remaining workloads (Raft, Temporal, Akka, incremental computation) are not yet carried. Prior results are not silently promoted to the new head.
+
+## Third qualification batch
+
+All fifteen previous fixtures executed successfully at carrier head `5984c3b2c8e21f348a7d9fff4aa4acc2dcb06b64` (Actions run 47168578169, job 144475392289). The remaining four full tracked source trees are now carried with exact subtree SHA matches. This batch executes all nineteen registered historical smoke workloads. Raft, Temporal and Akka use their actual registry output contracts (raft-election, temporal-workflow, akka-supervisor). New results require new executed receipts; earlier head evidence is retained separately.
