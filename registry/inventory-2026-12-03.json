@@ -1,0 +1,1258 @@
+{
+  "version": 1,
+  "organization": "atto-poc",
+  "observedDate": "2026-12-03",
+  "scope": "Non-archived repositories visible through the connected GitHub search; metadata enumeration is not a source or execution audit.",
+  "repositories": [
+    {
+      "repository": "atto-poc/atto-3d-scene-editor.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-actor-hot-upgrade.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-actor-migration.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-ad-exchange.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-agent-runtime.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-air-traffic-simulator.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-airline-operations.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-akka-demo.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "ENTRY_PATH_OBSERVED",
+      "observedCommit": "780d6217f335387baf1c4d1d1df7cfd5c4b19c45",
+      "observedTree": "c45b21cc0dd15fd047743d93f8c4d2038f2c07a2",
+      "entry": "src/main.atto",
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-auction-server.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-autopilot-simulation.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-banking-ledger.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "ENTRY_PATH_OBSERVED",
+      "observedCommit": "27441d484193085b7f579d2de4b346e31b9a7404",
+      "observedTree": "f09834ff00a6444dbfee2a4ee347764797d1200a",
+      "entry": "src/main.atto",
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-cad.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-chat.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-chess-server.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-ci",
+      "role": "ci",
+      "defaultBranch": "ci/net-p12-97b5344f-5ed2444f-1795297664",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-ci-platform.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-city-simulation.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-collaborative-editor.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "README_ONLY_TREE",
+      "observedCommit": "19e6428a9acd334a1d67517b92de766433540f94",
+      "observedTree": "a02572099b0c12342bf2a88868a3eff992fa4fdc",
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-collaborative-whiteboard.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "README_ONLY_TREE",
+      "observedCommit": "2833343668e505036e39f289366bab7090260caf",
+      "observedTree": "50e29c002d169cfbbc6b9f0842955db612fefa04",
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-computational-notebook.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-constraint-solver.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-crdt.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "ENTRY_PATH_OBSERVED",
+      "observedCommit": "c914dd5e4263e3d8f6a17eb121a4fbf70271108b",
+      "observedTree": "e9286bfbb0b7c4724dc5d248906ab62671359f6c",
+      "entry": "src/main.atto",
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-dashboard-builder.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-datalog.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-daw.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "README_ONLY_TREE",
+      "observedCommit": "a7205d035c5267fee3dbb9ec4b37c7c9306d9bd5",
+      "observedTree": "9f7c57635f172c27c4215a63aa5030692b120dc2",
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-deterministic-replay.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-digital-twin.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "ENTRY_PATH_OBSERVED",
+      "observedCommit": "acad18eee467ace3c2950234a6ad32b393db9896",
+      "observedTree": "0d8cd1ba81060610b39825ba83d9a8c544e6798a",
+      "entry": "src/main.atto",
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-discrete-event-simulation.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "ENTRY_PATH_OBSERVED",
+      "observedCommit": "1f85809567b2c78c49b45c92a7d2bd755b15e114",
+      "observedTree": "ff82288f224af8b3c4e7bbf12b8e5e2e7dc55cc4",
+      "entry": "src/main.atto",
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-distributed-fs.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-distributed-kv.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-distributed-training.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-distributed-transactions.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-dns-server.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-ecommerce-live.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-economic-simulation.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-ecosystem-simulation.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-email-client.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-embedded-db.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "README_ONLY_TREE",
+      "observedCommit": "ec43d6c23f8c7d41d177dc9fff5dced32bf7798d",
+      "observedTree": "bc50643d555c5a16dc3b3ecfce9a1f5a97b8f135",
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-energy-grid.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-etcd-clone.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-event-sourcing.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-exchange.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "ENTRY_PATH_OBSERVED",
+      "observedCommit": "4b3fe7015b9f600c60059499c6d2b97a29959a07",
+      "observedTree": "c9ad6a3bda363d2cc80d63088fec6462f89acc9f",
+      "entry": "src/main.atto",
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-factory-simulation.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-feature-flags.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "ENTRY_PATH_OBSERVED",
+      "observedCommit": "87518475b7a73cd2c95f11b807094bffcc338e6d",
+      "observedTree": "3069a3e3778892109a10a32a4ec561cf05d43783",
+      "entry": "src/main.atto",
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-file-manager.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-form-builder.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-fraud-detection.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-game-engine.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-graphics-editor.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-hospital-management.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-ide.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "README_ONLY_TREE",
+      "observedCommit": "81353218f1d7ecaaf43f16fd3cce7426a9d127f2",
+      "observedTree": "2f5c8461806381870a583a728c6cf75c4ad38e2b",
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-incremental-compute.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "ENTRY_PATH_OBSERVED",
+      "observedCommit": "2bc0f781eb297253a951f54618665d00d942919f",
+      "observedTree": "fccdfa48d20becf079f364907b7e2013ffcbba0d",
+      "entry": "src/main.atto",
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-inventory-system.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "ENTRY_PATH_OBSERVED",
+      "observedCommit": "7544a6e1f7b417d9453ad4c9b8d8b6d03133b8f4",
+      "observedTree": "0bd12bf50b04c85e3e0f1332f3bf0b0e807cea1c",
+      "entry": "src/main.atto",
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-iot-hub.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-job-scheduler.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "ENTRY_PATH_OBSERVED",
+      "observedCommit": "d6083370cf30572b72541f37c07a4834eae91468",
+      "observedTree": "d2bca40bf62c081330f36bb1fbb2a14d3b3709c2",
+      "entry": "src/main.atto",
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-kafka-clone.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-kanban.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-knowledge-graph.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-llm-inference.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-local-first.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-lock-manager.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "ENTRY_PATH_OBSERVED",
+      "observedCommit": "c708e35adf3bb1a7518b9b8e3962d0c80751f45f",
+      "observedTree": "58943d9ac15f338700b7fc6d5c3d3916a6e4324b",
+      "entry": "src/main.atto",
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-logistics.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-midi-synthesizer.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-mindmap.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-mmo-server.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-mqtt-broker.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-music-tracker.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-nats-clone.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-network-simulation.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-notion-clone.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-object-storage.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "ENTRY_PATH_OBSERVED",
+      "observedCommit": "4a05bd0625663a81b655bb5b429b7d349b12ef6f",
+      "observedTree": "9bb41130dd0cb95e1a2faffd6f33dfd2fad7a82d",
+      "entry": "src/main.atto",
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-observability-dashboard.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-optimization-server.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-orchestrator.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-orleans-demo.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "README_ONLY_TREE",
+      "observedCommit": "2baf3a2e1c45d696450c75afebbefb192b116573",
+      "observedTree": "6790533ab0bc85e3162eb8cffb9f4a19c96a2dde",
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-particle-simulation.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-payment-orchestrator.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-persistent-data-structures.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-phoenix-demo.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-poc-conformance",
+      "role": "conformance",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-presentation-editor.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-quic-server.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-raft.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "ENTRY_PATH_OBSERVED",
+      "observedCommit": "285e20a0e0cb2315326ad8a1dd9f16126d1b452d",
+      "observedTree": "66a2ad0937aca1f626176a0c589218882deeaa0f",
+      "entry": "src/main.atto",
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-ratelimiter.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "ENTRY_PATH_OBSERVED",
+      "observedCommit": "70344e9d0e0d37168f14aeb330adce4d01cb8c77",
+      "observedTree": "12d81fb48f74a1fddc45a07d743b57e9ce4407a9",
+      "entry": "src/main.atto",
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-reactive-analytics.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-reactive-signals.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-realtime-control.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-remote-desktop.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-reservation-system.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "ENTRY_PATH_OBSERVED",
+      "observedCommit": "521a925cd7deefa73dabb0904e5fa00f0f3d5213",
+      "observedTree": "83c43f04fcd32ac0a630ccf9fd75b0b99b015688",
+      "entry": "src/main.atto",
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-restaurant-pos.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-risk-engine.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-rmq-clone.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-robot-controller.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-robotics-simulation.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-rules-engine.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-saga-engine.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-scada.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-sensor-fusion.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-service-discovery.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "ENTRY_PATH_OBSERVED",
+      "observedCommit": "f46f79742b171302f96c008599479869bfeed931",
+      "observedTree": "f90b3802dd59c98820bbcbeb3d37cb244d268bee",
+      "entry": "src/main.atto",
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-session-types.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-sip-server.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-smart-home.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-software-defined-radio.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-sports-simulator.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-spreadsheet.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "ENTRY_PATH_OBSERVED",
+      "observedCommit": "4e0cbe64fbf93b793d3e6773c8d705e37d77caa8",
+      "observedTree": "46962cf2fdbb47f08174dcf1bab473c706e71989",
+      "entry": "src/main.atto",
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-ssh-server.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-state-machine-verification.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-state-replication.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-stm.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-stream-processor.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-streaming-graph.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-supply-chain.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-telemetry-engine.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-temporal-clone.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "ENTRY_PATH_OBSERVED",
+      "observedCommit": "ab839b3fc97424ae30d97318df5d80b9a953ac9d",
+      "observedTree": "84c4b0741defee04407ca3c82661423b01af5ff5",
+      "entry": "src/main.atto",
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-terminal.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-timeseries-db.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "ENTRY_PATH_OBSERVED",
+      "observedCommit": "a8d1a84bebf86fc45881bd197ef497bea2d3c7a0",
+      "observedTree": "1cb360fc62934217eecac75bf7d7c6b50755fb8c",
+      "entry": "src/main.atto",
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-trading-terminal.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-traffic-simulation.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-ui-benchmarks.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-vector-db.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-vector-editor.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-video-conferencing.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-video-editor.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-visual-programming.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    },
+    {
+      "repository": "atto-poc/atto-webtransport-server.atto",
+      "role": "application",
+      "defaultBranch": "main",
+      "sourceInspection": "UNINSPECTED",
+      "observedCommit": null,
+      "observedTree": null,
+      "entry": null,
+      "guestExecution": "NOT_EXECUTED"
+    }
+  ]
+}

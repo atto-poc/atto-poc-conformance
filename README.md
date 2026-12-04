@@ -85,3 +85,15 @@ Benchmark the validator and dispatcher on synthetic manifests, reporting validat
 ## Executable evidence-contract prototype
 
 Run `node --test evidence.test.mjs` using Node 22. The validator in `evidence.mjs` accepts only canonical JSON (sorted keys, compact encoding, safe integers, bounded length/depth); it checks tree identities, workload and expected output digest, target, execution class and internally consistent step/exit data. Matching claims produce **CANDIDATE_PASS**, never EXECUTED_PASS. The validator does not authenticate runner identities, verify Git trees or fetch artifacts; a separate trusted runner integration must establish those facts before promotion. Host-only tests are not guest conformance. The initial CI workflow tests the host validator only.
+
+## Local workload adapter (candidate evidence only)
+
+Run `node --test workload-runner.test.mjs` with Node 22 and Git. The tests use temporary synthetic repositories and a mock launcher; they are host-only.
+
+For a trusted local workload, prepare a clean checkout of its pinned POC commit and a clean checkout of the pinned Java compiler commit in `registry/workloads.json`. Build the compiler independently and supply an absolute path to an operator-controlled executable launcher for that build. Run:
+
+```sh
+node workload-runner.mjs registry/workloads.json exchange-smoke-v1 /path/to/poc /path/to/compiler /path/to/launcher
+```
+
+The adapter checks commit identities and fixture Git blobs before and after invocation, applies a process timeout and output cap, and compares exact stdout bytes and exit status. It returns NOT_EXECUTED for failed preflight, LOCAL_INCOMPLETE for interrupted or changed inputs, and CANDIDATE_PASS / CANDIDATE_FAIL for completed comparisons. The launcher is not authenticated or proven to derive from the compiler checkout; this is a trusted local operator tool, not a sandbox, remote execution service, or admission authority. Ignored compiler build products are allowed, and ignored POC files are rejected. The registry is trusted checked-in JSON; no adversarial JSON parser guarantee is claimed. Do not use this adapter for untrusted source or launchers. No automatic promotion to EXECUTED_PASS, native AOT, zero-GC or cross-backend parity is performed.
