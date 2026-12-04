@@ -5,3 +5,7 @@ This is a same-organization private qualification carrier, stacked on the worklo
 Run receipts must distinguish a check/launch failure, missing execution, and a completed exact-output comparison. A green comparison alone is not a claim of native AOT, zero-GC, concurrency scalability, cross-backend parity, or current default-branch qualification. CRDT and ledger are deliberately historical smoke pins. The other fourteen registry workloads are out of scope for this first batch. Retain source commit/tree and carrier head when recording results. The workflow uses no custom secrets; raw logs are private to the carrier repository. Do not promote evidence until actual job steps and output are inspected.
 
 The checked-in expected output strings mirror the registry's five historical smoke contracts. A source or oracle update requires a new pinned qualification; never silently rewrite historical receipts.
+
+## Second qualification batch
+
+The first five historical smoke workloads passed hosted Java guest execution on carrier head `f10fd85363080bee51712528fe472dc8d642628e` (Actions run 47167709018, job 144472254969). The next ten full source trees are independently hash-matched to their registered commits and added to the same workflow. The new run executes all fifteen against the identical compiler pin. The four remaining workloads (Raft, Temporal, Akka, incremental computation) are not yet carried. Prior results are not silently promoted to the new head.
