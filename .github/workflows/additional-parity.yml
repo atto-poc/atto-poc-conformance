@@ -44,7 +44,7 @@ jobs:
           test "$(git -C poc rev-parse HEAD)" = "$GUEST_SHA"
           echo "compiler_tree=$(git -C compiler rev-parse 'HEAD^{tree}')"
           echo "poc_tree=$(git -C poc rev-parse 'HEAD^{tree}')"
-          sha256sum poc/parity/arithmetic.mjs poc/parity/quota-vector-arithmetic.json
+          sha256sum poc/parity/arithmetic.mjs poc/parity/quota-vector-arithmetic.json poc/parity/bounded-counter-ledger-arithmetic.json poc/parity/bounded-counter-ledger-oracle.mjs
           node --version
       - name: Build selected compiler
         shell: bash
