@@ -1,0 +1,36 @@
+name: Distributed scalar JVM qualification
+on:
+  pull_request:
+    paths:
+      - 'parity/distributed-corpus/**'
+      - '.github/workflows/distributed-java.yml'
+permissions:
+  contents: read
+jobs:
+  java:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Verify exact source and build pinned public compiler
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          node --input-type=module -e 'import fs from "node:fs";import crypto from "node:crypto";let m=JSON.parse(fs.readFileSync("parity/distributed-corpus/manifest.json","utf8"));if(m.length!==7)process.exit(1);for(let f of m){let b=fs.readFileSync(f.path);if(crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex")!==f.sha)process.exit(1)}'
+          git init "$RUNNER_TEMP/compiler"
+          GIT_TERMINAL_PROMPT=0 git -C "$RUNNER_TEMP/compiler" fetch --depth=1 https://github.com/atto-lang/atto-source.java.git b47771027a7045708f531995490c4f34a4c335b5
+          git -C "$RUNNER_TEMP/compiler" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/compiler" rev-parse HEAD)" = b47771027a7045708f531995490c4f34a4c335b5
+          (cd "$RUNNER_TEMP/compiler"; mvn -B -q -DskipTests compile dependency:build-classpath -Dmdep.outputFile=target/atto-classpath)
+      - name: Execute unchanged source guests
+        run: |
+          set -euo pipefail
+          cp="$RUNNER_TEMP/compiler/target/classes:$(cat "$RUNNER_TEMP/compiler/target/atto-classpath")"
+          java --enable-native-access=ALL-UNNAMED --sun-misc-unsafe-memory-access=allow -cp "$cp" parity/distributed-corpus/DistributedProbe.java parity/distributed-corpus/*.atto
