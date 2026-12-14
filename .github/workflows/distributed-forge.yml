@@ -1,0 +1,28 @@
+name: Forge distributed native scalar assertion inventory
+on:
+  pull_request:
+    paths:
+      - 'parity/distributed-corpus/**'
+      - '.github/workflows/distributed-forge.yml'
+permissions:
+  contents: read
+jobs:
+  forge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          git init compiler
+          GIT_TERMINAL_PROMPT=0 git -C compiler fetch --depth=1 https://github.com/atto-lang/atto-source.forge.git c44e9931e0e07c95899f17ffed9a256a68c85b65
+          git -C compiler checkout --detach FETCH_HEAD
+          test "$(git -C compiler rev-parse HEAD)" = c44e9931e0e07c95899f17ffed9a256a68c85b65
+          test "$(git -C compiler rev-parse HEAD^{tree})" = 4e61263863673eed4cb265748b180a177b1b2e13
+          cmake -S compiler -B compiler/build -DCMAKE_BUILD_TYPE=Release
+          cmake --build compiler/build --target forge_scalar --parallel 2
+          node parity/distributed-corpus/run-forge-shards.mjs "$PWD/compiler"
