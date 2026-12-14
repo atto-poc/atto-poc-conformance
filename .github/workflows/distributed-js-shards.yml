@@ -1,0 +1,26 @@
+name: JS sharded distributed scalar parity
+on:
+  pull_request:
+    paths:
+      - 'parity/distributed-corpus/**'
+      - '.github/workflows/distributed-js-shards.yml'
+permissions:
+  contents: read
+jobs:
+  js:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Pin compiler and execute complete assertion inventory
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          git init "$RUNNER_TEMP/compiler"
+          GIT_TERMINAL_PROMPT=0 git -C "$RUNNER_TEMP/compiler" fetch --depth=1 https://github.com/atto-lang/atto-source.js.git c34b7618a6c68110b3bd182c5e5b0a9d76aabd3c
+          git -C "$RUNNER_TEMP/compiler" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/compiler" rev-parse HEAD)" = c34b7618a6c68110b3bd182c5e5b0a9d76aabd3c
+          node parity/distributed-corpus/run-sharded.mjs "$RUNNER_TEMP/compiler"
