@@ -1,0 +1,51 @@
+[
+  {
+    "n": "raft",
+    "ref": "ddd731627e5ab13d576a4eaffc0735bce76d8b56",
+    "sha": "0c9c25b246cb4b02c3faf95ec201e23288b9574c",
+    "path": "parity/distributed-corpus/raft.atto",
+    "assertions": 512
+  },
+  {
+    "n": "etcd-clone",
+    "ref": "ac9d5d53916818b1df407f9763eef43492bf6076",
+    "sha": "0739aa1279f64ecdc86ce9e9ac0150e22ab32b89",
+    "path": "parity/distributed-corpus/etcd-clone.atto",
+    "assertions": 288
+  },
+  {
+    "n": "mqtt-broker",
+    "ref": "a1a29e0659de55deed104e9326e2348da13bc22e",
+    "sha": "3f4846c46d21309c3ca0ae5313726d478db92332",
+    "path": "parity/distributed-corpus/mqtt-broker.atto",
+    "assertions": 240
+  },
+  {
+    "n": "distributed-transactions",
+    "ref": "968d5174f0a306b9a1a92d39863af18176420636",
+    "sha": "1cb95ad8657fc40ddd07cb294beefdae97fa1223",
+    "path": "parity/distributed-corpus/distributed-transactions.atto",
+    "assertions": 243
+  },
+  {
+    "n": "lock-manager",
+    "ref": "4c285fa075b56375e76597a7fd6aa80ed9d092eb",
+    "sha": "36a1a3e3496e382e5033dc6474216675f5891fcc",
+    "path": "parity/distributed-corpus/lock-manager.atto",
+    "assertions": 180
+  },
+  {
+    "n": "temporal-clone",
+    "ref": "40d7ee28dd8c88d02cb1deedd284a1a3a9b266b2",
+    "sha": "bcc7d32b3234aa5f16aa3bb748b4db5cfc21c406",
+    "path": "parity/distributed-corpus/temporal-clone.atto",
+    "assertions": 640
+  },
+  {
+    "n": "ticket-admission",
+    "ref": "8bd2af714b4cdf8007d36e94b7226c22d10ffae7",
+    "path": "parity/distributed-corpus/ticket-admission.atto",
+    "sha": "e671d1340a5516ce35fe93b0ce61399f71460a00",
+    "assertions": 250
+  }
+]
