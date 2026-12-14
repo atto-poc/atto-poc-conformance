@@ -1,0 +1,5 @@
+# NativeAOT complete distributed assertion inventory
+
+Seven original source blobs remain unchanged. Generate one derived program per fixture, preserving helper bodies and every assertion in source order, divided into functions with at most 24 assertions each. The aggregator calls every chunk and returns 42 only if all chunks return 42. Mutating the last assertion of each fixture proves the last chunk affects the result. These are pure scalar fixtures, not general source transformation semantics.
+
+Pinned compiler `622f5cdc2fce293d357d9a9a53b5c8ea824e3300`. Exact alternate run https://github.com/attomq/atto-ci/actions/runs/49320313179 executed all 2,353 assertions via 101 bounded methods in seven NativeAOT applications; seven incorrect-result applications returned 1 and unbound-source rejection emitted no artifact. The compiler and every guest were checked as native release binaries. Full original source admission still exceeds CFG budget; no budget relaxation, NativeAOT fallback, actor, storage or network claim.
