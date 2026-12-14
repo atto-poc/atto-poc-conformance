@@ -1,0 +1,90 @@
+[
+  {
+    "kind": "counter-sum",
+    "n": 1,
+    "lane": 33554430,
+    "expression": "1*33554430",
+    "expected": "33554430"
+  },
+  {
+    "kind": "counter-sum",
+    "n": 1,
+    "lane": 33554431,
+    "expression": "1*33554431",
+    "expected": "33554431"
+  },
+  {
+    "kind": "counter-sum",
+    "n": 2,
+    "lane": 33554430,
+    "expression": "2*33554430",
+    "expected": "67108860"
+  },
+  {
+    "kind": "counter-sum",
+    "n": 2,
+    "lane": 33554431,
+    "expression": "2*33554431",
+    "expected": "67108862"
+  },
+  {
+    "kind": "counter-sum",
+    "n": 63,
+    "lane": 33554430,
+    "expression": "63*33554430",
+    "expected": "2113929090"
+  },
+  {
+    "kind": "counter-sum",
+    "n": 63,
+    "lane": 33554431,
+    "expression": "63*33554431",
+    "expected": "2113929153"
+  },
+  {
+    "kind": "counter-sum",
+    "n": 64,
+    "lane": 33554430,
+    "expression": "64*33554430",
+    "expected": "2147483520"
+  },
+  {
+    "kind": "counter-sum",
+    "n": 64,
+    "lane": 33554431,
+    "expression": "64*33554431",
+    "expected": "2147483584"
+  },
+  {
+    "kind": "ledger",
+    "debit": 2147483647,
+    "credit": 0,
+    "amount": 2147483647,
+    "expression": "(2147483647-2147483647)+(0+2147483647)",
+    "expected": "2147483647"
+  },
+  {
+    "kind": "ledger",
+    "debit": 2147483646,
+    "credit": 1,
+    "amount": 2147483646,
+    "expression": "(2147483646-2147483646)+(1+2147483646)",
+    "expected": "2147483647"
+  },
+  {
+    "kind": "ledger",
+    "debit": 1,
+    "credit": 2147483646,
+    "amount": 1,
+    "expression": "(1-1)+(2147483646+1)",
+    "expected": "2147483647"
+  },
+  {
+    "kind": "ledger",
+    "debit": 1073741824,
+    "credit": 1073741823,
+    "amount": 1073741824,
+    "expression": "(1073741824-1073741824)+(1073741823+1073741824)",
+    "expected": "2147483647"
+  }
+]
