@@ -1,0 +1,5 @@
+# Forge native distributed scalar qualification
+
+Pinned merged Forge main commit `c44e9931e0e07c95899f17ffed9a256a68c85b65`, tree `4e61263863673eed4cb265748b180a177b1b2e13`. This is the identical tree to independently executed candidate `2a72cde09938eaa2c5fded621b4f65a66707818a`. See https://github.com/atto-lang/atto-source.forge/pull/1228 and https://github.com/attomq/atto-ci/actions/runs/49335884308.
+
+All seven canonical .atto source blobs stay unchanged. Preserve original helper bodies, assertion order and expected values; begin with eight-assertion shards and subdivide only on explicit resource-limit diagnostics. Compile every shard with Forge, compile emitted C++ with C++20/O2, execute and check result. Each fixture has a changed-result control; invalid unbound source must produce no output artifact. The prior exact-tree execution passed 2,353 assertions in 589 programs and seven wrong-result controls, with 293 subdivisions. Counts of subdivisions and shards are descriptive, not substitutes for the canonical assertion inventory. No budget relaxation, interpreter fallback, full-file admission, actor or storage guarantee.
