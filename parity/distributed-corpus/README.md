@@ -1,0 +1,3 @@
+# Distributed scalar corpus: explicit JS sharded lane
+
+Seven original standalone scalar programs, preserved byte-for-byte with source blob identities. The JS runner reconstructs bounded independent programs containing identical helper functions and slices of the pure main assertions. It validates every assertion line, all expected counts, the original blob identity, and a changed-expected-value negative control per fixture. It does not certify the original whole-file JS admission, which failed on six of seven files in the prior alternate CI run. The canonical source is never replaced by the derived shards. No actor, persistence, or network claim.
