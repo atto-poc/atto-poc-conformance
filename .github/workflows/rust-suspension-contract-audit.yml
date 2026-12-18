@@ -1,0 +1,116 @@
+name: Rust suspension contract and pipeline audit
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths: ['.github/workflows/rust-suspension-contract-audit.yml']
+permissions: {}
+jobs:
+  verify:
+    if: github.event.pull_request.head.ref == 'ci/rust-nominal-diagnostic-823-20261202' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [may-suspend, immediate-existing, normative-controls]
+    env:
+      EXPECTED_SOURCE_SHA: 2cf9be182dc442e79c85a9e6a6d7a5f0156dd588
+      EXPECTED_TREE: 4cc77a520217ad2d5f7785e54ad26a729ba8e72d
+      GIT_TERMINAL_PROMPT: '0'
+      RUST_MIN_STACK: '16777216'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - name: Fetch exact public source
+        run: |
+          set -euo pipefail
+          git init source
+          git -C source -c credential.helper= fetch --depth=1 https://github.com/atto-lang/atto-source.rs.git "$EXPECTED_SOURCE_SHA"
+          git -C source checkout --detach FETCH_HEAD
+          test "$(git -C source rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+          test "$(git -C source rev-parse 'HEAD^{tree}')" = "$EXPECTED_TREE"
+          test -z "$(git -C source status --porcelain)"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.16.0'
+      - name: Build actual compiler
+        working-directory: source
+        run: |
+          rustup toolchain install 1.85.1 --profile minimal
+          cargo +1.85.1 build --locked --bin attoc
+      - name: Execute shared may-suspend guest matrix
+        if: matrix.lane == 'may-suspend'
+        working-directory: source
+        run: |
+          test "$(git hash-object tests/susp_may_guest.mjs)" = 104445dc93ca0d93c4a71398216a4535a19d5a82
+          ATTOC=target/debug/attoc node tests/susp_may_guest.mjs
+      - name: Execute existing immediate await harness independently
+        if: matrix.lane == 'immediate-existing'
+        working-directory: source
+        run: |
+          test "$(git hash-object tests/immediate_await_guest.mjs)" = 8e0a13e8aa878d11436892acbbabe804ef2514e8
+          ATTOC=target/debug/attoc node tests/immediate_await_guest.mjs
+      - name: Execute independent normative controls
+        if: matrix.lane == 'normative-controls'
+        working-directory: source
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {mkdtempSync,writeFileSync,readFileSync,existsSync,rmSync} from 'node:fs';
+          import {spawnSync} from 'node:child_process';
+          import {join} from 'node:path';
+          import {tmpdir} from 'node:os';
+          const dir=mkdtempSync(join(tmpdir(),'atto-susp-contract-'));
+          let failures=0, count=0;
+          function check(id,src,expected) {
+            count++;
+            const file=join(dir,id+'.atto'),out=join(dir,id+'.wasm');
+            writeFileSync(file,src);
+            try {
+              const r=spawnSync('target/debug/attoc',[file,'-o',out],{encoding:'utf8',timeout:30000});
+              assert.ifError(r.error);
+              assert.equal(r.signal,null);
+              if(expected==='ready'){
+                assert.equal(r.status,0,r.stderr);
+                const mod=new WebAssembly.Module(readFileSync(out));
+                assert.deepEqual(WebAssembly.Module.imports(mod),[]);
+                const api=new WebAssembly.Instance(mod,{}).exports;
+                const h=api.atto_task_main();
+                assert.equal(api.atto_task_resume(h,0n),0);
+                assert.equal(api.atto_task_result(h),42n);
+                api.atto_task_close(h);
+                assert.equal(api.panic_code.value,0);
+              }else{
+                assert.equal(r.status,1,'expected rejection, got '+r.status+' '+r.stderr);
+                assert.equal(existsSync(out),false,'rejected source emitted artifact');
+                if(expected instanceof RegExp) assert.match(r.stderr,expected);
+              }
+              console.log('CONTRACT_PASS',id);
+            }catch(e){ failures++; console.error('CONTRACT_FAIL',id,String(e)); }
+          }
+          try {
+            for (const [i,marker] of ['susp','suspends','⧖','∂'].entries()){
+              check('ready-'+i,'pub '+marker+' fnc main(): int { return await 42; }','ready');
+              check('local-'+i,'pub '+marker+' fnc main(): int { val x = 42; return await x; }','ready');
+              check('bool-'+i,'pub '+marker+' fnc main(): int { return await true; }',/E_(?:TYPE|AWAIT_TYPE)/);
+              check('bare-pipeline-'+i,'pub '+marker+' fnc main(): int { return 42 |> await; }',/E_(?:PIPE_STAGE|UNSUPPORTED|SYNTAX)/);
+            }
+            check('unmarked','pub fnc main(): int { return await 42; }',/E_(?:EFFECT|SUSPEND)/);
+            check('inline-task','pub susp fnc main(): int { return await sync task<int> { return 42; }; }',/E_(?:AWAIT_TYPE|UNSUPPORTED|TYPE)/);
+            console.log('CONTRACT_TOTAL',count,'FAILURES',failures);
+            assert.equal(failures,0);
+          }finally{rmSync(dir,{recursive:true,force:true});}
+          NODE
+      - name: Execute complete fixture and typed-task regression targets
+        if: matrix.lane == 'normative-controls'
+        working-directory: source
+        run: cargo +1.85.1 test --locked --test fixtures --test task_sync_admission --no-fail-fast
+      - name: Verify source unchanged
+        if: always()
+        working-directory: source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$EXPECTED_TREE"
+          git diff --exit-code HEAD
+          git log -1 --format='SOURCE_HEAD_TREE_AFTER %H %T'
