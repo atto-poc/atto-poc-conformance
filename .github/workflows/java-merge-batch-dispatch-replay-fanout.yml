@@ -1,0 +1,144 @@
+name: Java current merge-batch qualification
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths: ['.github/workflows/java-merge-batch-dispatch-replay-fanout.yml']
+permissions: {}
+jobs:
+  verify:
+    if: github.event.pull_request.head.ref == 'ci/java-merge-batch-dispatch-replay-fanout-20261202-v1' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: dispatch
+            head: d0e29ab89687482be636aa5513e134d7710f161b
+            tree: 3bf46bff4239e54433b5d79e4404ea889d0439e1
+          - lane: native-init-host
+            head: d0e29ab89687482be636aa5513e134d7710f161b
+            tree: 3bf46bff4239e54433b5d79e4404ea889d0439e1
+          - lane: replay
+            head: d0e29ab89687482be636aa5513e134d7710f161b
+            tree: 3bf46bff4239e54433b5d79e4404ea889d0439e1
+          - lane: testing-stdlib
+            head: d0e29ab89687482be636aa5513e134d7710f161b
+            tree: 3bf46bff4239e54433b5d79e4404ea889d0439e1
+          - lane: fanout
+            head: f7418eb816e7aa89835f8ef0211e4f0960cb8260
+            tree: ea025179e7b1940ddfae43aa559a67701fe30c5d
+          - lane: dotted-record
+            head: ef34d909be88b87cc2dfe9acd05fabc5d01dd985
+            tree: a48fd5652a5e67ebbf38aa930832fc3ac615e8c4
+    env:
+      EXPECTED_HEAD: ${{ matrix.head }}
+      EXPECTED_TREE: ${{ matrix.tree }}
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - name: Verify anonymous exact public source and tree
+        run: |
+          set -euo pipefail
+          git init src
+          git -C src -c credential.helper= fetch --no-tags --depth=1 https://github.com/atto-lang/atto-source.java.git "$EXPECTED_HEAD"
+          git -C src checkout --detach FETCH_HEAD
+          test "$(git -C src rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git -C src rev-parse 'HEAD^{tree}')" = "$EXPECTED_TREE"
+          test -z "$(git -C src status --porcelain)"
+          git -C src log -1 --format='SOURCE_HEAD_TREE %H %T'
+      - uses: graalvm/setup-graalvm@27b360dbb857524eaf0b4c4cef364d38e5b4f173
+        with:
+          version: '25.3'
+          java-version: '25'
+          distribution: graalvm
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        if: matrix.lane == 'fanout'
+        with:
+          node-version: '22.16.0'
+      - name: Strict dispatch actual JVM regressions
+        if: matrix.lane == 'dispatch'
+        working-directory: src
+        run: |
+          set -euo pipefail
+          mvn -B -ntp -DfailIfNoTests=true -Dtest=CanonicalMatchJoinCurrentMainTest,CanonicalSelectJoinCurrentMainTest,ScalarValueSwitchReturnTest,StaticSelectReturnModeAdmissionTest test
+          for cls in CanonicalMatchJoinCurrentMainTest CanonicalSelectJoinCurrentMainTest ScalarValueSwitchReturnTest StaticSelectReturnModeAdmissionTest; do
+            report="target/surefire-reports/TEST-dev.oreslang.${cls}.xml"
+            test -s "$report"
+            grep -F 'skipped="0"' "$report" | head -1
+            grep -F 'failures="0"' "$report" | head -1
+            grep -F 'errors="0"' "$report" | head -1
+          done
+      - name: Fresh timer owner and UDP host regressions (not native image)
+        if: matrix.lane == 'native-init-host'
+        working-directory: src
+        run: |
+          set -euo pipefail
+          mvn -B -ntp -Dtest=OresTimersLazyDriverTest -Dores.test.requireFreshTimerDriver=true -DforkCount=1 -DreuseForks=false -Dsurefire.failIfNoSpecifiedTests=true test
+          mvn -B -ntp -Dtest=OresTimersTest,UdpDatagramKernelTest -Dsurefire.failIfNoSpecifiedTests=true test
+          for cls in OresTimersLazyDriverTest OresTimersTest UdpDatagramKernelTest; do
+            report="target/surefire-reports/TEST-dev.oreslang.runtime.${cls}.xml"
+            test -s "$report"
+            grep -F 'skipped="0"' "$report" | head -1
+            grep -F 'failures="0"' "$report" | head -1
+            grep -F 'errors="0"' "$report" | head -1
+          done
+      - name: Replay source guest seven receipts
+        if: matrix.lane == 'replay'
+        working-directory: src
+        run: |
+          set -euo pipefail
+          bash scripts/run-replay-video-smoke.sh | tee "$RUNNER_TEMP/replay.log"
+          grep -Fx 'JAVA_GUEST_VIDEO_REPLAY_SMOKE_PASS (7/7 actual guest receipts)' "$RUNNER_TEMP/replay.log"
+      - name: Test standard library real guest (retain lifetime gate)
+        if: matrix.lane == 'testing-stdlib'
+        working-directory: src
+        run: |
+          set -euo pipefail
+          mvn -B -ntp -DskipTests compile
+          mvn -B -ntp -DskipTests exec:java -Dexec.args="examples/native-testing.ores" | tee "$RUNNER_TEMP/testing-jvm.out"
+          grep -F 'ORES_TEST|SUMMARY|total=4|passed=3|failed=0|skipped=1|filtered=0' "$RUNNER_TEMP/testing-jvm.out"
+          mvn -B -ntp -DskipTests exec:java -Dexec.args="examples/native-testing-semantics.ores" | tee "$RUNNER_TEMP/testing-semantics-jvm.out"
+          grep -F 'ORES_TEST|SUMMARY|total=1|passed=1|failed=0|skipped=0|filtered=2' "$RUNNER_TEMP/testing-semantics-jvm.out"
+          grep -F 'ORES_TEST|SUMMARY|total=2|passed=1|failed=1|skipped=0|filtered=0' "$RUNNER_TEMP/testing-semantics-jvm.out"
+      - name: Execute exact bounded reference model
+        if: matrix.lane == 'fanout'
+        working-directory: src
+        run: |
+          set -euo pipefail
+          test "$(git hash-object tests/reliable-pubsub-publication-gate-model.mjs)" = 2e896afcbaafb40a71ae54c0775faa1ee9c248a8
+          node tests/reliable-pubsub-publication-gate-model.mjs
+      - name: Execute actual Java settlement host tests
+        if: matrix.lane == 'fanout'
+        working-directory: src
+        run: |
+          set -euo pipefail
+          mvn -B -ntp -Dtest=ReliableFanoutSettlementTest -DfailIfNoTests=true test
+          report=target/surefire-reports/TEST-dev.oreslang.runtime.ReliableFanoutSettlementTest.xml
+          test -s "$report"
+          grep -E '<testsuite .*tests="8"' "$report"
+          grep -F 'skipped="0"' "$report"
+          grep -F 'errors="0"' "$report"
+          grep -F 'failures="0"' "$report"
+      - name: Execute dotted Record guest and parser regression
+        if: matrix.lane == 'dotted-record'
+        working-directory: src
+        run: |
+          set -euo pipefail
+          mvn -B -ntp -DfailIfNoTests=true -Dtest=DottedRecordGuestTest,RecursiveRecordParserTest clean test
+          for cls in DottedRecordGuestTest RecursiveRecordParserTest; do
+            report="target/surefire-reports/TEST-dev.oreslang.${cls}.xml"
+            test -s "$report"
+            grep -F 'skipped="0"' "$report" | head -1
+            grep -F 'failures="0"' "$report" | head -1
+            grep -F 'errors="0"' "$report" | head -1
+          done
+          grep -E '<testsuite .*tests="6"' target/surefire-reports/TEST-dev.oreslang.DottedRecordGuestTest.xml
+      - name: Recheck exact source even on failed regression
+        if: always()
+        working-directory: src
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$EXPECTED_TREE"
+          git diff --exit-code HEAD
+          git log -1 --format='SOURCE_HEAD_TREE_AFTER %H %T'
