@@ -1,0 +1,975 @@
+{
+  "version": 1,
+  "scope": "Historical pinned application qualification; independently inspected hosted job steps and log markers, not current-main readiness or native AOT/GC certification.",
+  "runs": [
+    {
+      "profile": "java-package",
+      "run": 47169146158,
+      "job": 144477383568,
+      "head": "4e75959a8759c7ca55632927b39d86ff12539889",
+      "compiler": "473606254a04518d94efcd1714814ce359619743",
+      "tree": "c907ee2cd5780e45ea6a4c021cc1fb89fbbce377",
+      "outcome": "success"
+    },
+    {
+      "profile": "rust-wasm-package",
+      "run": 47170753017,
+      "job": 144483127216,
+      "head": "406144c5111c6350389981ca173839194237458d",
+      "compiler": "2ac74249689f1129dc4e9b932a39b21b848d3ab8",
+      "tree": "1af03dad888cd661f5f39af68401b222b4b3447e",
+      "outcome": "failure"
+    },
+    {
+      "profile": "rust-wasm-single-source",
+      "run": 47170753315,
+      "job": 144483127217,
+      "head": "406144c5111c6350389981ca173839194237458d",
+      "compiler": "2ac74249689f1129dc4e9b932a39b21b848d3ab8",
+      "tree": "1af03dad888cd661f5f39af68401b222b4b3447e",
+      "outcome": "failure"
+    },
+    {
+      "profile": "llvm-native-single-source",
+      "run": 47170753451,
+      "job": 144483127624,
+      "head": "406144c5111c6350389981ca173839194237458d",
+      "compiler": "53573596de046311eac8d5a95d624043e3104ba6",
+      "tree": "bb7e910ecb1ed70accf44231e00dde6218b47873",
+      "outcome": "failure"
+    }
+  ],
+  "records": [
+    {
+      "profile": "java-package",
+      "workload": "crdt-smoke-v1",
+      "sourceCommit": "589fca61aa403c6c0bcdb8b565a2322b663ef32c",
+      "status": "EXECUTED_PASS",
+      "guestExecuted": true,
+      "stdoutSha256": "61defd49b71a3c8122a67dc019aa25a99cdc719fff00da10ab98e12da4a4d7e0",
+      "diagnostic": null,
+      "category": null
+    },
+    {
+      "profile": "java-package",
+      "workload": "banking-ledger-smoke-v1",
+      "sourceCommit": "02c20b3950b19a14aa7f3ba2667314cf45f008f0",
+      "status": "EXECUTED_PASS",
+      "guestExecuted": true,
+      "stdoutSha256": "062d295f39716066707fcf35625e15e8acea5245af9abd40ae4e6e43f34a8d75",
+      "diagnostic": null,
+      "category": null
+    },
+    {
+      "profile": "java-package",
+      "workload": "exchange-smoke-v1",
+      "sourceCommit": "4b3fe7015b9f600c60059499c6d2b97a29959a07",
+      "status": "EXECUTED_PASS",
+      "guestExecuted": true,
+      "stdoutSha256": "d7250292321599655db0a9377f079e76256242e33d7efb743f8efc7efffadbf5",
+      "diagnostic": null,
+      "category": null
+    },
+    {
+      "profile": "java-package",
+      "workload": "spreadsheet-smoke-v1",
+      "sourceCommit": "4e0cbe64fbf93b793d3e6773c8d705e37d77caa8",
+      "status": "EXECUTED_PASS",
+      "guestExecuted": true,
+      "stdoutSha256": "52a77bf5d7bb3b732caa8c6192732817d11ae8bc60284558ea01729f302d221e",
+      "diagnostic": null,
+      "category": null
+    },
+    {
+      "profile": "java-package",
+      "workload": "reservation-system-smoke-v1",
+      "sourceCommit": "521a925cd7deefa73dabb0904e5fa00f0f3d5213",
+      "status": "EXECUTED_PASS",
+      "guestExecuted": true,
+      "stdoutSha256": "b9784b2dd9827f123774cc73f7249e1c25d6ea4a41902c2d4e9cccb35e66f3dc",
+      "diagnostic": null,
+      "category": null
+    },
+    {
+      "profile": "java-package",
+      "workload": "discrete-event-simulation-smoke-v1",
+      "sourceCommit": "1f85809567b2c78c49b45c92a7d2bd755b15e114",
+      "status": "EXECUTED_PASS",
+      "guestExecuted": true,
+      "stdoutSha256": "c7c73f02bcaf9cc74d695c29621f215da1024f31ab1872c52e9f35bfbf408cfe",
+      "diagnostic": null,
+      "category": null
+    },
+    {
+      "profile": "java-package",
+      "workload": "digital-twin-smoke-v1",
+      "sourceCommit": "acad18eee467ace3c2950234a6ad32b393db9896",
+      "status": "EXECUTED_PASS",
+      "guestExecuted": true,
+      "stdoutSha256": "25b300224422c6d73d7c76c94845514736cd0fa28a04928b624f22fd5aacaa77",
+      "diagnostic": null,
+      "category": null
+    },
+    {
+      "profile": "java-package",
+      "workload": "job-scheduler-smoke-v1",
+      "sourceCommit": "d6083370cf30572b72541f37c07a4834eae91468",
+      "status": "EXECUTED_PASS",
+      "guestExecuted": true,
+      "stdoutSha256": "c8b492703074892c1a9c49e6a49fc58e5182606e5f432a2bfe3c0e81e33797a1",
+      "diagnostic": null,
+      "category": null
+    },
+    {
+      "profile": "java-package",
+      "workload": "service-discovery-smoke-v1",
+      "sourceCommit": "f46f79742b171302f96c008599479869bfeed931",
+      "status": "EXECUTED_PASS",
+      "guestExecuted": true,
+      "stdoutSha256": "994e831641b9ac0a64bedc0c0b4c09cef20320cec16db2942d6ba8f06fb90bcd",
+      "diagnostic": null,
+      "category": null
+    },
+    {
+      "profile": "java-package",
+      "workload": "lock-manager-smoke-v1",
+      "sourceCommit": "c708e35adf3bb1a7518b9b8e3962d0c80751f45f",
+      "status": "EXECUTED_PASS",
+      "guestExecuted": true,
+      "stdoutSha256": "2718ecc7a70decc4e2d8ad16521abff8342ae65abcb02b2f89d322c69661f3c5",
+      "diagnostic": null,
+      "category": null
+    },
+    {
+      "profile": "java-package",
+      "workload": "timeseries-db-smoke-v1",
+      "sourceCommit": "a8d1a84bebf86fc45881bd197ef497bea2d3c7a0",
+      "status": "EXECUTED_PASS",
+      "guestExecuted": true,
+      "stdoutSha256": "3c894178a903631c4f3bd9d293263181d72d718d716a73c80f95f5c3e1b4468e",
+      "diagnostic": null,
+      "category": null
+    },
+    {
+      "profile": "java-package",
+      "workload": "object-storage-smoke-v1",
+      "sourceCommit": "4a05bd0625663a81b655bb5b429b7d349b12ef6f",
+      "status": "EXECUTED_PASS",
+      "guestExecuted": true,
+      "stdoutSha256": "08f3abaac0694128ad153a0983f8a67974b3bafdfa39b3367c980f24d1bd7cee",
+      "diagnostic": null,
+      "category": null
+    },
+    {
+      "profile": "java-package",
+      "workload": "ratelimiter-smoke-v1",
+      "sourceCommit": "70344e9d0e0d37168f14aeb330adce4d01cb8c77",
+      "status": "EXECUTED_PASS",
+      "guestExecuted": true,
+      "stdoutSha256": "e7575a6d6054b3008d137583f22c3b990fad53722596e172fdf7726f46620ecd",
+      "diagnostic": null,
+      "category": null
+    },
+    {
+      "profile": "java-package",
+      "workload": "feature-flags-smoke-v1",
+      "sourceCommit": "87518475b7a73cd2c95f11b807094bffcc338e6d",
+      "status": "EXECUTED_PASS",
+      "guestExecuted": true,
+      "stdoutSha256": "65254464f9fe12f1ff7b6902df64394d39284bacff5bbcea8cd0cee1ddab751a",
+      "diagnostic": null,
+      "category": null
+    },
+    {
+      "profile": "java-package",
+      "workload": "inventory-system-smoke-v1",
+      "sourceCommit": "7544a6e1f7b417d9453ad4c9b8d8b6d03133b8f4",
+      "status": "EXECUTED_PASS",
+      "guestExecuted": true,
+      "stdoutSha256": "3f2161efcadfb95b34e3db6daab86c7c479db527dca13dd5ec0587af09da0367",
+      "diagnostic": null,
+      "category": null
+    },
+    {
+      "profile": "java-package",
+      "workload": "raft-smoke-v1",
+      "sourceCommit": "285e20a0e0cb2315326ad8a1dd9f16126d1b452d",
+      "status": "EXECUTED_PASS",
+      "guestExecuted": true,
+      "stdoutSha256": "3ac2b67839a65b024adf7a9921b6dc080da227b88e5964ced1ecb2c105e61f12",
+      "diagnostic": null,
+      "category": null
+    },
+    {
+      "profile": "java-package",
+      "workload": "temporal-clone-smoke-v1",
+      "sourceCommit": "ab839b3fc97424ae30d97318df5d80b9a953ac9d",
+      "status": "EXECUTED_PASS",
+      "guestExecuted": true,
+      "stdoutSha256": "9b2f24db24360d182d2bfa8c27a83241eb1ea0245997838894a2c1f90777b032",
+      "diagnostic": null,
+      "category": null
+    },
+    {
+      "profile": "java-package",
+      "workload": "akka-demo-smoke-v1",
+      "sourceCommit": "780d6217f335387baf1c4d1d1df7cfd5c4b19c45",
+      "status": "EXECUTED_PASS",
+      "guestExecuted": true,
+      "stdoutSha256": "9d5968865802758fceb5406a4c62ee6e12d608ad6169db9471490b5928909b9d",
+      "diagnostic": null,
+      "category": null
+    },
+    {
+      "profile": "java-package",
+      "workload": "incremental-compute-smoke-v1",
+      "sourceCommit": "2bc0f781eb297253a951f54618665d00d942919f",
+      "status": "EXECUTED_PASS",
+      "guestExecuted": true,
+      "stdoutSha256": "ee35f6146c77000e37028375e79ca8ffb8dccaa257c6e0b197d06b516218394f",
+      "diagnostic": null,
+      "category": null
+    },
+    {
+      "profile": "rust-wasm-package",
+      "workload": "crdt-smoke-v1",
+      "sourceCommit": "589fca61aa403c6c0bcdb8b565a2322b663ef32c",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_MANIFEST",
+        "message": "manifest key outside supported table"
+      },
+      "category": "manifest"
+    },
+    {
+      "profile": "rust-wasm-package",
+      "workload": "banking-ledger-smoke-v1",
+      "sourceCommit": "02c20b3950b19a14aa7f3ba2667314cf45f008f0",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_MANIFEST",
+        "message": "manifest key outside supported table"
+      },
+      "category": "manifest"
+    },
+    {
+      "profile": "rust-wasm-package",
+      "workload": "exchange-smoke-v1",
+      "sourceCommit": "4b3fe7015b9f600c60059499c6d2b97a29959a07",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_MANIFEST",
+        "message": "manifest key outside supported table"
+      },
+      "category": "manifest"
+    },
+    {
+      "profile": "rust-wasm-package",
+      "workload": "spreadsheet-smoke-v1",
+      "sourceCommit": "4e0cbe64fbf93b793d3e6773c8d705e37d77caa8",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_MANIFEST",
+        "message": "manifest key outside supported table"
+      },
+      "category": "manifest"
+    },
+    {
+      "profile": "rust-wasm-package",
+      "workload": "reservation-system-smoke-v1",
+      "sourceCommit": "521a925cd7deefa73dabb0904e5fa00f0f3d5213",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_MANIFEST",
+        "message": "manifest key outside supported table"
+      },
+      "category": "manifest"
+    },
+    {
+      "profile": "rust-wasm-package",
+      "workload": "discrete-event-simulation-smoke-v1",
+      "sourceCommit": "1f85809567b2c78c49b45c92a7d2bd755b15e114",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_MANIFEST",
+        "message": "manifest key outside supported table"
+      },
+      "category": "manifest"
+    },
+    {
+      "profile": "rust-wasm-package",
+      "workload": "digital-twin-smoke-v1",
+      "sourceCommit": "acad18eee467ace3c2950234a6ad32b393db9896",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_MANIFEST",
+        "message": "manifest key outside supported table"
+      },
+      "category": "manifest"
+    },
+    {
+      "profile": "rust-wasm-package",
+      "workload": "job-scheduler-smoke-v1",
+      "sourceCommit": "d6083370cf30572b72541f37c07a4834eae91468",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_MANIFEST",
+        "message": "manifest key outside supported table"
+      },
+      "category": "manifest"
+    },
+    {
+      "profile": "rust-wasm-package",
+      "workload": "service-discovery-smoke-v1",
+      "sourceCommit": "f46f79742b171302f96c008599479869bfeed931",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_MANIFEST",
+        "message": "manifest key outside supported table"
+      },
+      "category": "manifest"
+    },
+    {
+      "profile": "rust-wasm-package",
+      "workload": "lock-manager-smoke-v1",
+      "sourceCommit": "c708e35adf3bb1a7518b9b8e3962d0c80751f45f",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_MANIFEST",
+        "message": "manifest key outside supported table"
+      },
+      "category": "manifest"
+    },
+    {
+      "profile": "rust-wasm-package",
+      "workload": "timeseries-db-smoke-v1",
+      "sourceCommit": "a8d1a84bebf86fc45881bd197ef497bea2d3c7a0",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_MANIFEST",
+        "message": "manifest key outside supported table"
+      },
+      "category": "manifest"
+    },
+    {
+      "profile": "rust-wasm-package",
+      "workload": "object-storage-smoke-v1",
+      "sourceCommit": "4a05bd0625663a81b655bb5b429b7d349b12ef6f",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_MANIFEST",
+        "message": "manifest key outside supported table"
+      },
+      "category": "manifest"
+    },
+    {
+      "profile": "rust-wasm-package",
+      "workload": "ratelimiter-smoke-v1",
+      "sourceCommit": "70344e9d0e0d37168f14aeb330adce4d01cb8c77",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_MANIFEST",
+        "message": "manifest key outside supported table"
+      },
+      "category": "manifest"
+    },
+    {
+      "profile": "rust-wasm-package",
+      "workload": "feature-flags-smoke-v1",
+      "sourceCommit": "87518475b7a73cd2c95f11b807094bffcc338e6d",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_MANIFEST",
+        "message": "manifest key outside supported table"
+      },
+      "category": "manifest"
+    },
+    {
+      "profile": "rust-wasm-package",
+      "workload": "inventory-system-smoke-v1",
+      "sourceCommit": "7544a6e1f7b417d9453ad4c9b8d8b6d03133b8f4",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_MANIFEST",
+        "message": "manifest key outside supported table"
+      },
+      "category": "manifest"
+    },
+    {
+      "profile": "rust-wasm-package",
+      "workload": "raft-smoke-v1",
+      "sourceCommit": "285e20a0e0cb2315326ad8a1dd9f16126d1b452d",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_MANIFEST",
+        "message": "manifest key outside supported table"
+      },
+      "category": "manifest"
+    },
+    {
+      "profile": "rust-wasm-package",
+      "workload": "temporal-clone-smoke-v1",
+      "sourceCommit": "ab839b3fc97424ae30d97318df5d80b9a953ac9d",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_MANIFEST",
+        "message": "manifest key outside supported table"
+      },
+      "category": "manifest"
+    },
+    {
+      "profile": "rust-wasm-package",
+      "workload": "akka-demo-smoke-v1",
+      "sourceCommit": "780d6217f335387baf1c4d1d1df7cfd5c4b19c45",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_MANIFEST",
+        "message": "manifest key outside supported table"
+      },
+      "category": "manifest"
+    },
+    {
+      "profile": "rust-wasm-package",
+      "workload": "incremental-compute-smoke-v1",
+      "sourceCommit": "2bc0f781eb297253a951f54618665d00d942919f",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_MANIFEST",
+        "message": "manifest key outside supported table"
+      },
+      "category": "manifest"
+    },
+    {
+      "profile": "rust-wasm-single-source",
+      "workload": "crdt-smoke-v1",
+      "sourceCommit": "589fca61aa403c6c0bcdb8b565a2322b663ef32c",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED",
+        "message": "generic class instantiation is not supported by the browser compiler yet"
+      },
+      "category": "collection"
+    },
+    {
+      "profile": "rust-wasm-single-source",
+      "workload": "banking-ledger-smoke-v1",
+      "sourceCommit": "02c20b3950b19a14aa7f3ba2667314cf45f008f0",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED",
+        "message": "generic class instantiation is not supported by the browser compiler yet"
+      },
+      "category": "collection"
+    },
+    {
+      "profile": "rust-wasm-single-source",
+      "workload": "exchange-smoke-v1",
+      "sourceCommit": "4b3fe7015b9f600c60059499c6d2b97a29959a07",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED",
+        "message": "generic class instantiation is not supported by the browser compiler yet"
+      },
+      "category": "collection"
+    },
+    {
+      "profile": "rust-wasm-single-source",
+      "workload": "spreadsheet-smoke-v1",
+      "sourceCommit": "4e0cbe64fbf93b793d3e6773c8d705e37d77caa8",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED",
+        "message": "'rt' is not supported by the browser compiler yet"
+      },
+      "category": "rt"
+    },
+    {
+      "profile": "rust-wasm-single-source",
+      "workload": "reservation-system-smoke-v1",
+      "sourceCommit": "521a925cd7deefa73dabb0904e5fa00f0f3d5213",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED",
+        "message": "'rt' is not supported by the browser compiler yet"
+      },
+      "category": "rt"
+    },
+    {
+      "profile": "rust-wasm-single-source",
+      "workload": "discrete-event-simulation-smoke-v1",
+      "sourceCommit": "1f85809567b2c78c49b45c92a7d2bd755b15e114",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED",
+        "message": "generic class instantiation is not supported by the browser compiler yet"
+      },
+      "category": "collection"
+    },
+    {
+      "profile": "rust-wasm-single-source",
+      "workload": "digital-twin-smoke-v1",
+      "sourceCommit": "acad18eee467ace3c2950234a6ad32b393db9896",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED",
+        "message": "generic class instantiation is not supported by the browser compiler yet"
+      },
+      "category": "collection"
+    },
+    {
+      "profile": "rust-wasm-single-source",
+      "workload": "job-scheduler-smoke-v1",
+      "sourceCommit": "d6083370cf30572b72541f37c07a4834eae91468",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED",
+        "message": "generic class instantiation is not supported by the browser compiler yet"
+      },
+      "category": "collection"
+    },
+    {
+      "profile": "rust-wasm-single-source",
+      "workload": "service-discovery-smoke-v1",
+      "sourceCommit": "f46f79742b171302f96c008599479869bfeed931",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED",
+        "message": "generic class instantiation is not supported by the browser compiler yet"
+      },
+      "category": "collection"
+    },
+    {
+      "profile": "rust-wasm-single-source",
+      "workload": "lock-manager-smoke-v1",
+      "sourceCommit": "c708e35adf3bb1a7518b9b8e3962d0c80751f45f",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNKNOWN_TYPE",
+        "message": "unknown type 'mut'"
+      },
+      "category": "mut"
+    },
+    {
+      "profile": "rust-wasm-single-source",
+      "workload": "timeseries-db-smoke-v1",
+      "sourceCommit": "a8d1a84bebf86fc45881bd197ef497bea2d3c7a0",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED",
+        "message": "generic class instantiation is not supported by the browser compiler yet"
+      },
+      "category": "collection"
+    },
+    {
+      "profile": "rust-wasm-single-source",
+      "workload": "object-storage-smoke-v1",
+      "sourceCommit": "4a05bd0625663a81b655bb5b429b7d349b12ef6f",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_RESERVED",
+        "message": "'begin' is a reserved word and cannot be used as a method name"
+      },
+      "category": "reserved"
+    },
+    {
+      "profile": "rust-wasm-single-source",
+      "workload": "ratelimiter-smoke-v1",
+      "sourceCommit": "70344e9d0e0d37168f14aeb330adce4d01cb8c77",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED",
+        "message": "'rt' is not supported by the browser compiler yet"
+      },
+      "category": "rt"
+    },
+    {
+      "profile": "rust-wasm-single-source",
+      "workload": "feature-flags-smoke-v1",
+      "sourceCommit": "87518475b7a73cd2c95f11b807094bffcc338e6d",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED",
+        "message": "'rt' is not supported by the browser compiler yet"
+      },
+      "category": "rt"
+    },
+    {
+      "profile": "rust-wasm-single-source",
+      "workload": "inventory-system-smoke-v1",
+      "sourceCommit": "7544a6e1f7b417d9453ad4c9b8d8b6d03133b8f4",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED",
+        "message": "generic class instantiation is not supported by the browser compiler yet"
+      },
+      "category": "collection"
+    },
+    {
+      "profile": "rust-wasm-single-source",
+      "workload": "raft-smoke-v1",
+      "sourceCommit": "285e20a0e0cb2315326ad8a1dd9f16126d1b452d",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED",
+        "message": "'rt' is not supported by the browser compiler yet"
+      },
+      "category": "rt"
+    },
+    {
+      "profile": "rust-wasm-single-source",
+      "workload": "temporal-clone-smoke-v1",
+      "sourceCommit": "ab839b3fc97424ae30d97318df5d80b9a953ac9d",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED",
+        "message": "'rt' is not supported by the browser compiler yet"
+      },
+      "category": "rt"
+    },
+    {
+      "profile": "rust-wasm-single-source",
+      "workload": "akka-demo-smoke-v1",
+      "sourceCommit": "780d6217f335387baf1c4d1d1df7cfd5c4b19c45",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNKNOWN_TYPE",
+        "message": "unknown type 'mut'"
+      },
+      "category": "mut"
+    },
+    {
+      "profile": "rust-wasm-single-source",
+      "workload": "incremental-compute-smoke-v1",
+      "sourceCommit": "2bc0f781eb297253a951f54618665d00d942919f",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED",
+        "message": "'rt' is not supported by the browser compiler yet"
+      },
+      "category": "rt"
+    },
+    {
+      "profile": "llvm-native-single-source",
+      "workload": "crdt-smoke-v1",
+      "sourceCommit": "589fca61aa403c6c0bcdb8b565a2322b663ef32c",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED_TYPE",
+        "message": "type 'Array' is not supported by the browser compiler yet"
+      },
+      "category": "collection"
+    },
+    {
+      "profile": "llvm-native-single-source",
+      "workload": "banking-ledger-smoke-v1",
+      "sourceCommit": "02c20b3950b19a14aa7f3ba2667314cf45f008f0",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED_TYPE",
+        "message": "type 'Array' is not supported by the browser compiler yet"
+      },
+      "category": "collection"
+    },
+    {
+      "profile": "llvm-native-single-source",
+      "workload": "exchange-smoke-v1",
+      "sourceCommit": "4b3fe7015b9f600c60059499c6d2b97a29959a07",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED_TYPE",
+        "message": "type 'Array' is not supported by the browser compiler yet"
+      },
+      "category": "collection"
+    },
+    {
+      "profile": "llvm-native-single-source",
+      "workload": "spreadsheet-smoke-v1",
+      "sourceCommit": "4e0cbe64fbf93b793d3e6773c8d705e37d77caa8",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED",
+        "message": "'rt' is not supported by the browser compiler yet"
+      },
+      "category": "rt"
+    },
+    {
+      "profile": "llvm-native-single-source",
+      "workload": "reservation-system-smoke-v1",
+      "sourceCommit": "521a925cd7deefa73dabb0904e5fa00f0f3d5213",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED",
+        "message": "'rt' is not supported by the browser compiler yet"
+      },
+      "category": "rt"
+    },
+    {
+      "profile": "llvm-native-single-source",
+      "workload": "discrete-event-simulation-smoke-v1",
+      "sourceCommit": "1f85809567b2c78c49b45c92a7d2bd755b15e114",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED_TYPE",
+        "message": "type 'Array' is not supported by the browser compiler yet"
+      },
+      "category": "collection"
+    },
+    {
+      "profile": "llvm-native-single-source",
+      "workload": "digital-twin-smoke-v1",
+      "sourceCommit": "acad18eee467ace3c2950234a6ad32b393db9896",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED_TYPE",
+        "message": "type 'Array' is not supported by the browser compiler yet"
+      },
+      "category": "collection"
+    },
+    {
+      "profile": "llvm-native-single-source",
+      "workload": "job-scheduler-smoke-v1",
+      "sourceCommit": "d6083370cf30572b72541f37c07a4834eae91468",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED_TYPE",
+        "message": "type 'Array' is not supported by the browser compiler yet"
+      },
+      "category": "collection"
+    },
+    {
+      "profile": "llvm-native-single-source",
+      "workload": "service-discovery-smoke-v1",
+      "sourceCommit": "f46f79742b171302f96c008599479869bfeed931",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED_TYPE",
+        "message": "type 'Array' is not supported by the browser compiler yet"
+      },
+      "category": "collection"
+    },
+    {
+      "profile": "llvm-native-single-source",
+      "workload": "lock-manager-smoke-v1",
+      "sourceCommit": "c708e35adf3bb1a7518b9b8e3962d0c80751f45f",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED_TYPE",
+        "message": "type 'Array' is not supported by the browser compiler yet"
+      },
+      "category": "collection"
+    },
+    {
+      "profile": "llvm-native-single-source",
+      "workload": "timeseries-db-smoke-v1",
+      "sourceCommit": "a8d1a84bebf86fc45881bd197ef497bea2d3c7a0",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED_TYPE",
+        "message": "type 'Array' is not supported by the browser compiler yet"
+      },
+      "category": "collection"
+    },
+    {
+      "profile": "llvm-native-single-source",
+      "workload": "object-storage-smoke-v1",
+      "sourceCommit": "4a05bd0625663a81b655bb5b429b7d349b12ef6f",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED_TYPE",
+        "message": "type 'Array' is not supported by the browser compiler yet"
+      },
+      "category": "collection"
+    },
+    {
+      "profile": "llvm-native-single-source",
+      "workload": "ratelimiter-smoke-v1",
+      "sourceCommit": "70344e9d0e0d37168f14aeb330adce4d01cb8c77",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED",
+        "message": "'rt' is not supported by the browser compiler yet"
+      },
+      "category": "rt"
+    },
+    {
+      "profile": "llvm-native-single-source",
+      "workload": "feature-flags-smoke-v1",
+      "sourceCommit": "87518475b7a73cd2c95f11b807094bffcc338e6d",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED",
+        "message": "'rt' is not supported by the browser compiler yet"
+      },
+      "category": "rt"
+    },
+    {
+      "profile": "llvm-native-single-source",
+      "workload": "inventory-system-smoke-v1",
+      "sourceCommit": "7544a6e1f7b417d9453ad4c9b8d8b6d03133b8f4",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED_TYPE",
+        "message": "type 'Array' is not supported by the browser compiler yet"
+      },
+      "category": "collection"
+    },
+    {
+      "profile": "llvm-native-single-source",
+      "workload": "raft-smoke-v1",
+      "sourceCommit": "285e20a0e0cb2315326ad8a1dd9f16126d1b452d",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED",
+        "message": "'rt' is not supported by the browser compiler yet"
+      },
+      "category": "rt"
+    },
+    {
+      "profile": "llvm-native-single-source",
+      "workload": "temporal-clone-smoke-v1",
+      "sourceCommit": "ab839b3fc97424ae30d97318df5d80b9a953ac9d",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED",
+        "message": "'rt' is not supported by the browser compiler yet"
+      },
+      "category": "rt"
+    },
+    {
+      "profile": "llvm-native-single-source",
+      "workload": "akka-demo-smoke-v1",
+      "sourceCommit": "780d6217f335387baf1c4d1d1df7cfd5c4b19c45",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNKNOWN_TYPE",
+        "message": "unknown type 'mut'"
+      },
+      "category": "mut"
+    },
+    {
+      "profile": "llvm-native-single-source",
+      "workload": "incremental-compute-smoke-v1",
+      "sourceCommit": "2bc0f781eb297253a951f54618665d00d942919f",
+      "status": "COMPILE_REJECTED",
+      "guestExecuted": false,
+      "stdoutSha256": null,
+      "diagnostic": {
+        "code": "E_UNSUPPORTED",
+        "message": "'rt' is not supported by the browser compiler yet"
+      },
+      "category": "rt"
+    }
+  ]
+}

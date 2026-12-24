@@ -1,0 +1,112 @@
+name: Nineteen unchanged Rust-Wasm application probes
+on:
+  pull_request:
+    paths:
+      - 'guest-fixtures/**'
+      - 'registry/workloads.json'
+      - '.github/workflows/pinned-rust-applications.yml'
+      - 'guest-runner/**'
+permissions:
+  contents: read
+jobs:
+  rust-wasm-guests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      COMPILER_SHA: 2ac74249689f1129dc4e9b932a39b21b848d3ab8
+      COMPILER_TREE: 1af03dad888cd661f5f39af68401b222b4b3447e
+      EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify pinned fixture trees
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          git rev-parse 'HEAD^{tree}'
+          while read -r id commit tree; do
+            test "$(git rev-parse "HEAD:guest-fixtures/$id")" = "$tree"
+            printf '%s %s %s\n' "$id" "$commit" "$tree"
+          done <<'PINS'
+          crdt-smoke-v1 589fca61aa403c6c0bcdb8b565a2322b663ef32c f32fe206bfdb0687c0488866df1ed295de4ad983
+          banking-ledger-smoke-v1 02c20b3950b19a14aa7f3ba2667314cf45f008f0 31f8cce63f5b86aa154d4e2764f5f334e166456c
+          exchange-smoke-v1 4b3fe7015b9f600c60059499c6d2b97a29959a07 c9ad6a3bda363d2cc80d63088fec6462f89acc9f
+          spreadsheet-smoke-v1 4e0cbe64fbf93b793d3e6773c8d705e37d77caa8 46962cf2fdbb47f08174dcf1bab473c706e71989
+          reservation-system-smoke-v1 521a925cd7deefa73dabb0904e5fa00f0f3d5213 83c43f04fcd32ac0a630ccf9fd75b0b99b015688
+          discrete-event-simulation-smoke-v1 1f85809567b2c78c49b45c92a7d2bd755b15e114 ff82288f224af8b3c4e7bbf12b8e5e2e7dc55cc4
+          digital-twin-smoke-v1 acad18eee467ace3c2950234a6ad32b393db9896 0d8cd1ba81060610b39825ba83d9a8c544e6798a
+          job-scheduler-smoke-v1 d6083370cf30572b72541f37c07a4834eae91468 d2bca40bf62c081330f36bb1fbb2a14d3b3709c2
+          service-discovery-smoke-v1 f46f79742b171302f96c008599479869bfeed931 f90b3802dd59c98820bbcbeb3d37cb244d268bee
+          lock-manager-smoke-v1 c708e35adf3bb1a7518b9b8e3962d0c80751f45f 58943d9ac15f338700b7fc6d5c3d3916a6e4324b
+          timeseries-db-smoke-v1 a8d1a84bebf86fc45881bd197ef497bea2d3c7a0 1cb360fc62934217eecac75bf7d7c6b50755fb8c
+          object-storage-smoke-v1 4a05bd0625663a81b655bb5b429b7d349b12ef6f 9bb41130dd0cb95e1a2faffd6f33dfd2fad7a82d
+          ratelimiter-smoke-v1 70344e9d0e0d37168f14aeb330adce4d01cb8c77 12d81fb48f74a1fddc45a07d743b57e9ce4407a9
+          feature-flags-smoke-v1 87518475b7a73cd2c95f11b807094bffcc338e6d 3069a3e3778892109a10a32a4ec561cf05d43783
+          inventory-system-smoke-v1 7544a6e1f7b417d9453ad4c9b8d8b6d03133b8f4 0bd12bf50b04c85e3e0f1332f3bf0b0e807cea1c
+          raft-smoke-v1 285e20a0e0cb2315326ad8a1dd9f16126d1b452d 66a2ad0937aca1f626176a0c589218882deeaa0f
+          temporal-clone-smoke-v1 ab839b3fc97424ae30d97318df5d80b9a953ac9d 84c4b0741defee04407ca3c82661423b01af5ff5
+          akka-demo-smoke-v1 780d6217f335387baf1c4d1d1df7cfd5c4b19c45 c45b21cc0dd15fd047743d93f8c4d2038f2c07a2
+          incremental-compute-smoke-v1 2bc0f781eb297253a951f54618665d00d942919f fccdfa48d20becf079f364907b7e2013ffcbba0d
+          PINS
+      - name: Build pinned public Rust compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          compiler="$RUNNER_TEMP/atto-rust-compiler"
+          git init "$compiler"
+          GIT_TERMINAL_PROMPT=0 git -C "$compiler" fetch --depth=1 https://github.com/atto-lang/atto-source.rs.git "$COMPILER_SHA"
+          git -C "$compiler" checkout --detach FETCH_HEAD
+          test "$(git -C "$compiler" rev-parse HEAD)" = "$COMPILER_SHA"
+          test "$(git -C "$compiler" rev-parse 'HEAD^{tree}')" = "$COMPILER_TREE"
+          rustc --version
+          cargo --version
+          node --version
+          (cd "$compiler"; cargo build --locked --release --bin attoc)
+          sha256sum "$compiler/target/release/attoc"
+      - name: Probe unchanged sources and execute admitted Wasm guests
+        shell: bash
+        run: |
+          set -euo pipefail
+          bin="$RUNNER_TEMP/atto-rust-compiler/target/release/attoc"
+          root="$PWD"
+          failures=0
+          for name in crdt banking-ledger exchange spreadsheet reservation-system discrete-event-simulation digital-twin job-scheduler service-discovery lock-manager timeseries-db object-storage ratelimiter feature-flags inventory-system raft temporal-clone akka-demo incremental-compute; do
+            id="$name-smoke-v1"
+            work="$RUNNER_TEMP/rust-$id"
+            mkdir "$work"
+            git archive "HEAD:guest-fixtures/$id" | tar -x -C "$work"
+            printf 'BEGIN %s\n' "$id"
+            rc=0
+            (cd "$work"; timeout 120 "$bin" --package-root . --entry src/main.atto -o "$work/guest.wasm") > "$work/compile.log" 2>&1 || rc=$?
+            cat "$work/compile.log"
+            if [ "$rc" -ne 0 ]; then
+              if [ "$rc" -eq 1 ] && [ ! -e "$work/guest.wasm" ]; then
+                printf 'COMPILE_REJECTED %s\n' "$id"
+              else
+                printf 'COMPILE_FAILED_OR_INCOMPLETE %s rc=%s\n' "$id" "$rc"
+              fi
+              failures=$((failures+1))
+              continue
+            fi
+            if [ ! -s "$work/guest.wasm" ]; then
+              printf 'MISSING_ARTIFACT %s\n' "$id"
+              failures=$((failures+1))
+              continue
+            fi
+            sha256sum "$work/guest.wasm"
+            if timeout 30 node "$root/guest-runner/run-application-wasm.mjs" "$work/guest.wasm" "$root/registry/workloads.json" "$id"; then
+              printf 'GUEST_COMPARISON_PASS %s\n' "$id"
+            else
+              printf 'GUEST_COMPARISON_FAILED_OR_INCOMPLETE %s\n' "$id"
+              failures=$((failures+1))
+            fi
+          done
+          test "$(git -C "$root" rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git -C "$root" status --porcelain --untracked-files=all)"
+          test "$failures" -eq 0
