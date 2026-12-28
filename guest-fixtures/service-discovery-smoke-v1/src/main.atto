@@ -1,0 +1,89 @@
+define class Registry as
+  let mut Array<int> services = new Array<int>();
+  let mut Array<int> endpoints = new Array<int>();
+  let mut Array<int> deadlines = new Array<int>();
+  let int clock = 0;
+
+  // The registration handle is the append position plus one. Renewals
+  // reference a particular registration, even if a later one reuses an endpoint.
+  pub register(mut self Registry)(int service, int endpoint, int now, int duration): int {
+    if service <= 0 || endpoint <= 0 || now < self.clock || duration <= 0; do
+      return 0;
+    fi
+    let int slot = 0;
+    while slot < self.services.size; do
+      if self.services.get(slot) == service && self.endpoints.get(slot) == endpoint && self.deadlines.get(slot) > now; do
+        return 0;
+      fi
+      slot = slot + 1;
+    done
+    val int expires = now + duration;
+    self.services.add(service);
+    self.endpoints.add(endpoint);
+    self.deadlines.add(expires);
+    self.clock = now;
+    return self.services.size;
+  }
+
+  pub renew(mut self Registry)(int registration, int now, int duration): bool {
+    if registration <= 0 || registration > self.services.size || now < self.clock || duration <= 0; do
+      return false;
+    fi
+    val int slot = registration - 1;
+    val int previous = self.deadlines.get(slot);
+    if now >= previous; do
+      return false;
+    fi
+    val int expires = now + duration;
+    if expires <= previous; do
+      return false;
+    fi
+    self.deadlines.set(slot, expires);
+    self.clock = now;
+    return true;
+  }
+
+  pub fnc lookup(int service, int now): Array<int> {
+    let mut Array<int> result = new Array<int>();
+    if now < self.clock; do
+      return result;
+    fi
+    let int slot = 0;
+    while slot < self.services.size; do
+      if self.services.get(slot) == service && self.deadlines.get(slot) > now; do
+        result.add(self.endpoints.get(slot));
+      fi
+      slot = slot + 1;
+    done
+    return result;
+  }
+end
+
+fnc exercise(): void {
+  let mut Registry registry = new Registry();
+  val int first = registry.register(1, 101, 0, 5);
+  val int second = registry.register(1, 102, 0, 3);
+  check(first > 0 && second > first && registry.register(2, 201, 0, 5) > 0, "register multiple endpoints and services");
+  check(registry.register(1, 101, 1, 8) == 0, "reject duplicate active endpoint");
+  check(registry.renew(second, 2, 5), "heartbeat extends lifetime");
+  val before = registry.lookup(1, 4);
+  check(before.size == 2 && before.get(0) == 101 && before.get(1) == 102, "active endpoints maintain registration order");
+  val after = registry.lookup(1, 5);
+  check(after.size == 1 && after.get(0) == 102, "expiry removes only elapsed entry");
+  val int replacement = registry.register(1, 101, 5, 4);
+  check(replacement > first && !registry.renew(first, 5, 999), "stale heartbeat does not renew replacement");
+  check(!registry.renew(second, 4, 10), "reject clock regression");
+  val finalEndpoints = registry.lookup(1, 7);
+  check(finalEndpoints.size == 1 && finalEndpoints.get(0) == 101, "replacement independently visible");
+}
+
+fnc check(bool condition, String scenario): void {
+  if !condition; do
+    rt fail(scenario);
+  fi
+}
+
+pub fnc main(): void {
+  exercise();
+  stdio.stdout.println("PASS service-discovery");
+}

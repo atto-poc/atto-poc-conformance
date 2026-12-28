@@ -1,0 +1,138 @@
+// Scalar token-bucket projection: no storage, runtime actor or clock claim.
+pub fnc refill(int balance,int delta): int {
+  if delta >= 3-balance then return 3; fi
+  return balance+delta;
+}
+pub fnc admit(int balance,int delta,int cost): int {
+  if delta < 0 || cost < 1 || cost > 3 then return 0; fi
+  if refill(balance,delta) < cost then return 0; fi
+  return 1;
+}
+pub fnc next_balance(int balance,int delta,int cost): int {
+  if delta < 0 || cost < 1 || cost > 3 then return balance; fi
+  if admit(balance,delta,cost) == 1 then return refill(balance,delta)-cost; fi
+  return refill(balance,delta);
+}
+pub fnc main(): int {
+  if admit(2,-1,0) != 0 then return 1; fi
+  if next_balance(2,-1,0) != 2 then return 2; fi
+  if admit(2,-1,1) != 0 then return 1; fi
+  if next_balance(2,-1,1) != 2 then return 2; fi
+  if admit(2,-1,2) != 0 then return 1; fi
+  if next_balance(2,-1,2) != 2 then return 2; fi
+  if admit(2,-1,3) != 0 then return 1; fi
+  if next_balance(2,-1,3) != 2 then return 2; fi
+  if admit(2,-1,4) != 0 then return 1; fi
+  if next_balance(2,-1,4) != 2 then return 2; fi
+  if admit(2,0,0) != 0 then return 1; fi
+  if next_balance(2,0,0) != 2 then return 2; fi
+  if admit(2,0,1) != 1 then return 1; fi
+  if next_balance(2,0,1) != 1 then return 2; fi
+  if admit(2,0,2) != 1 then return 1; fi
+  if next_balance(2,0,2) != 0 then return 2; fi
+  if admit(2,0,3) != 0 then return 1; fi
+  if next_balance(2,0,3) != 2 then return 2; fi
+  if admit(2,0,4) != 0 then return 1; fi
+  if next_balance(2,0,4) != 2 then return 2; fi
+  if admit(2,1,0) != 0 then return 1; fi
+  if next_balance(2,1,0) != 2 then return 2; fi
+  if admit(2,1,1) != 1 then return 1; fi
+  if next_balance(2,1,1) != 2 then return 2; fi
+  if admit(2,1,2) != 1 then return 1; fi
+  if next_balance(2,1,2) != 1 then return 2; fi
+  if admit(2,1,3) != 1 then return 1; fi
+  if next_balance(2,1,3) != 0 then return 2; fi
+  if admit(2,1,4) != 0 then return 1; fi
+  if next_balance(2,1,4) != 2 then return 2; fi
+  if admit(2,2,0) != 0 then return 1; fi
+  if next_balance(2,2,0) != 2 then return 2; fi
+  if admit(2,2,1) != 1 then return 1; fi
+  if next_balance(2,2,1) != 2 then return 2; fi
+  if admit(2,2,2) != 1 then return 1; fi
+  if next_balance(2,2,2) != 1 then return 2; fi
+  if admit(2,2,3) != 1 then return 1; fi
+  if next_balance(2,2,3) != 0 then return 2; fi
+  if admit(2,2,4) != 0 then return 1; fi
+  if next_balance(2,2,4) != 2 then return 2; fi
+  if admit(2,3,0) != 0 then return 1; fi
+  if next_balance(2,3,0) != 2 then return 2; fi
+  if admit(2,3,1) != 1 then return 1; fi
+  if next_balance(2,3,1) != 2 then return 2; fi
+  if admit(2,3,2) != 1 then return 1; fi
+  if next_balance(2,3,2) != 1 then return 2; fi
+  if admit(2,3,3) != 1 then return 1; fi
+  if next_balance(2,3,3) != 0 then return 2; fi
+  if admit(2,3,4) != 0 then return 1; fi
+  if next_balance(2,3,4) != 2 then return 2; fi
+  if admit(2,4,0) != 0 then return 1; fi
+  if next_balance(2,4,0) != 2 then return 2; fi
+  if admit(2,4,1) != 1 then return 1; fi
+  if next_balance(2,4,1) != 2 then return 2; fi
+  if admit(2,4,2) != 1 then return 1; fi
+  if next_balance(2,4,2) != 1 then return 2; fi
+  if admit(2,4,3) != 1 then return 1; fi
+  if next_balance(2,4,3) != 0 then return 2; fi
+  if admit(2,4,4) != 0 then return 1; fi
+  if next_balance(2,4,4) != 2 then return 2; fi
+  if admit(3,-1,0) != 0 then return 1; fi
+  if next_balance(3,-1,0) != 3 then return 2; fi
+  if admit(3,-1,1) != 0 then return 1; fi
+  if next_balance(3,-1,1) != 3 then return 2; fi
+  if admit(3,-1,2) != 0 then return 1; fi
+  if next_balance(3,-1,2) != 3 then return 2; fi
+  if admit(3,-1,3) != 0 then return 1; fi
+  if next_balance(3,-1,3) != 3 then return 2; fi
+  if admit(3,-1,4) != 0 then return 1; fi
+  if next_balance(3,-1,4) != 3 then return 2; fi
+  if admit(3,0,0) != 0 then return 1; fi
+  if next_balance(3,0,0) != 3 then return 2; fi
+  if admit(3,0,1) != 1 then return 1; fi
+  if next_balance(3,0,1) != 2 then return 2; fi
+  if admit(3,0,2) != 1 then return 1; fi
+  if next_balance(3,0,2) != 1 then return 2; fi
+  if admit(3,0,3) != 1 then return 1; fi
+  if next_balance(3,0,3) != 0 then return 2; fi
+  if admit(3,0,4) != 0 then return 1; fi
+  if next_balance(3,0,4) != 3 then return 2; fi
+  if admit(3,1,0) != 0 then return 1; fi
+  if next_balance(3,1,0) != 3 then return 2; fi
+  if admit(3,1,1) != 1 then return 1; fi
+  if next_balance(3,1,1) != 2 then return 2; fi
+  if admit(3,1,2) != 1 then return 1; fi
+  if next_balance(3,1,2) != 1 then return 2; fi
+  if admit(3,1,3) != 1 then return 1; fi
+  if next_balance(3,1,3) != 0 then return 2; fi
+  if admit(3,1,4) != 0 then return 1; fi
+  if next_balance(3,1,4) != 3 then return 2; fi
+  if admit(3,2,0) != 0 then return 1; fi
+  if next_balance(3,2,0) != 3 then return 2; fi
+  if admit(3,2,1) != 1 then return 1; fi
+  if next_balance(3,2,1) != 2 then return 2; fi
+  if admit(3,2,2) != 1 then return 1; fi
+  if next_balance(3,2,2) != 1 then return 2; fi
+  if admit(3,2,3) != 1 then return 1; fi
+  if next_balance(3,2,3) != 0 then return 2; fi
+  if admit(3,2,4) != 0 then return 1; fi
+  if next_balance(3,2,4) != 3 then return 2; fi
+  if admit(3,3,0) != 0 then return 1; fi
+  if next_balance(3,3,0) != 3 then return 2; fi
+  if admit(3,3,1) != 1 then return 1; fi
+  if next_balance(3,3,1) != 2 then return 2; fi
+  if admit(3,3,2) != 1 then return 1; fi
+  if next_balance(3,3,2) != 1 then return 2; fi
+  if admit(3,3,3) != 1 then return 1; fi
+  if next_balance(3,3,3) != 0 then return 2; fi
+  if admit(3,3,4) != 0 then return 1; fi
+  if next_balance(3,3,4) != 3 then return 2; fi
+  if admit(3,4,0) != 0 then return 1; fi
+  if next_balance(3,4,0) != 3 then return 2; fi
+  if admit(3,4,1) != 1 then return 1; fi
+  if next_balance(3,4,1) != 2 then return 2; fi
+  if admit(3,4,2) != 1 then return 1; fi
+  if next_balance(3,4,2) != 1 then return 2; fi
+  if admit(3,4,3) != 1 then return 1; fi
+  if next_balance(3,4,3) != 0 then return 2; fi
+  if admit(3,4,4) != 0 then return 1; fi
+  if next_balance(3,4,4) != 3 then return 2; fi
+  return 42;
+}

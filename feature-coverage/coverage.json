@@ -1,0 +1,2371 @@
+{
+  "min": 2,
+  "repos": [
+    "atto-durable-objects.atto",
+    "atto-pingora-clone.atto",
+    "atto-streaming-graph.atto",
+    "atto-kafka-clone.atto",
+    "atto-orleans-demo.atto",
+    "atto-saga-engine.atto",
+    "atto-event-sourcing.atto",
+    "atto-stdio-cli-demo.atto"
+  ],
+  "features": [
+    {
+      "id": "import-namespace-default",
+      "area": "imports",
+      "spec": "language/static-imports-v2.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/contracts.atto",
+        "atto-pingora-clone.atto": "src/limits.atto",
+        "atto-streaming-graph.atto": "src/shapes.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-orleans-demo.atto": "src/ontology.atto",
+        "atto-saga-engine.atto": "tip/policies.atto",
+        "atto-event-sourcing.atto": "tip/schema.atto",
+        "atto-stdio-cli-demo.atto": "src/capabilities.atto"
+      }
+    },
+    {
+      "id": "import-ns-synonym",
+      "area": "imports",
+      "spec": "language/static-imports-v2.md",
+      "count": 5,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/ids.atto",
+        "atto-pingora-clone.atto": "src/main.atto",
+        "atto-kafka-clone.atto": "src/partition/stdio_bridge.atto",
+        "atto-orleans-demo.atto": "tests/scenarios/features.atto",
+        "atto-stdio-cli-demo.atto": "src/actor_pipeline.atto"
+      }
+    },
+    {
+      "id": "import-project-root",
+      "area": "imports",
+      "spec": "language/static-imports-v2.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/contracts.atto",
+        "atto-pingora-clone.atto": "src/limits.atto",
+        "atto-streaming-graph.atto": "src/shapes.atto",
+        "atto-kafka-clone.atto": "src/broker.atto",
+        "atto-orleans-demo.atto": "src/ontology.atto",
+        "atto-saga-engine.atto": "tip/policies.atto",
+        "atto-event-sourcing.atto": "tip/schema.atto",
+        "atto-stdio-cli-demo.atto": "src/actor_pipeline.atto"
+      }
+    },
+    {
+      "id": "define-module",
+      "area": "imports",
+      "spec": "spec/09-modules-and-aot.md",
+      "count": 2,
+      "repos": {
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-orleans-demo.atto": "tests/scenarios/features.atto"
+      }
+    },
+    {
+      "id": "annotation-java-style",
+      "area": "annotations",
+      "spec": "language/unified-annotations-attributes-v1.md",
+      "count": 3,
+      "repos": {
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-saga-engine.atto": "tip/policies.atto",
+        "atto-event-sourcing.atto": "tip/cart.atto"
+      }
+    },
+    {
+      "id": "annotation-declaration",
+      "area": "annotations",
+      "spec": "language/unified-annotations-attributes-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/cart.atto"
+      }
+    },
+    {
+      "id": "annotation-retention-target",
+      "area": "annotations",
+      "spec": "language/unified-annotations-attributes-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/cart.atto"
+      }
+    },
+    {
+      "id": "attribute-outer",
+      "area": "annotations",
+      "spec": "language/unified-annotations-attributes-v1.md",
+      "count": 6,
+      "repos": {
+        "atto-durable-objects.atto": "tests/scenarios/durable_tip_self_test.atto",
+        "atto-streaming-graph.atto": "tests/scenarios/streaming_graph_fixture.atto",
+        "atto-kafka-clone.atto": "tests/scenarios/kafka_tip_self_test.atto",
+        "atto-orleans-demo.atto": "tests/scenarios/orleans_fixture.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/cart.atto"
+      }
+    },
+    {
+      "id": "attribute-inner",
+      "area": "annotations",
+      "spec": "language/unified-annotations-attributes-v1.md",
+      "count": 5,
+      "repos": {
+        "atto-durable-objects.atto": "src/main.atto",
+        "atto-pingora-clone.atto": "src/main.atto",
+        "atto-kafka-clone.atto": "src/main.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/cart.atto"
+      }
+    },
+    {
+      "id": "annotation-contract",
+      "area": "annotations",
+      "spec": "language/unified-annotations-attributes-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/cart.atto"
+      }
+    },
+    {
+      "id": "annotation-actor-policy",
+      "area": "annotations",
+      "spec": "language/actor-scheduling-policy-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/stream.atto"
+      }
+    },
+    {
+      "id": "annotation-deprecated",
+      "area": "annotations",
+      "spec": "language/unified-annotations-attributes-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-saga-engine.atto": "tip/parity_test.atto",
+        "atto-event-sourcing.atto": "tip/cart.atto"
+      }
+    },
+    {
+      "id": "annotation-override-throws",
+      "area": "annotations",
+      "spec": "language/java-style-failure-signature-bodies-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-saga-engine.atto": "tip/policies.atto"
+      }
+    },
+    {
+      "id": "newtype",
+      "area": "types",
+      "spec": "language/opaque-newtypes-bounds-const-generics-v1.md",
+      "count": 7,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/directory.atto",
+        "atto-pingora-clone.atto": "src/policy.atto",
+        "atto-streaming-graph.atto": "src/graph_domain.atto",
+        "atto-kafka-clone.atto": "src/controller/raft.atto",
+        "atto-orleans-demo.atto": "src/gap-fill.atto",
+        "atto-saga-engine.atto": "tip/participants.atto",
+        "atto-event-sourcing.atto": "tip/stream.atto"
+      }
+    },
+    {
+      "id": "newtype-where-bound",
+      "area": "types",
+      "spec": "language/opaque-newtypes-bounds-const-generics-v1.md",
+      "count": 7,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/ids.atto",
+        "atto-pingora-clone.atto": "src/policy.atto",
+        "atto-streaming-graph.atto": "src/graph_domain.atto",
+        "atto-kafka-clone.atto": "src/controller/raft.atto",
+        "atto-orleans-demo.atto": "src/identity.atto",
+        "atto-saga-engine.atto": "tip/participants.atto",
+        "atto-event-sourcing.atto": "tip/stream.atto"
+      }
+    },
+    {
+      "id": "const-generics",
+      "area": "types",
+      "spec": "language/opaque-newtypes-bounds-const-generics-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-streaming-graph.atto": "src/shapes.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto"
+      }
+    },
+    {
+      "id": "option-sugar",
+      "area": "types",
+      "spec": "spec/27-optional-and-named-arguments.md",
+      "count": 2,
+      "repos": {
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto",
+        "atto-orleans-demo.atto": "tests/scenarios/features.atto"
+      }
+    },
+    {
+      "id": "result-type",
+      "area": "types",
+      "spec": "spec/02-types-and-patterns.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/contracts.atto",
+        "atto-pingora-clone.atto": "src/policy.atto",
+        "atto-streaming-graph.atto": "bench/workload.atto",
+        "atto-kafka-clone.atto": "src/broker.atto",
+        "atto-orleans-demo.atto": "src/gap-fill.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/cart.atto",
+        "atto-stdio-cli-demo.atto": "src/capabilities.atto"
+      }
+    },
+    {
+      "id": "callable-type-fnc",
+      "area": "types",
+      "spec": "language/canonical-lambdas-and-closures-v1.md",
+      "count": 6,
+      "repos": {
+        "atto-pingora-clone.atto": "src/pool.atto",
+        "atto-streaming-graph.atto": "src/adapters.atto",
+        "atto-kafka-clone.atto": "src/protocol/wire.atto",
+        "atto-orleans-demo.atto": "tests/scenarios/orleans_fixture.atto",
+        "atto-saga-engine.atto": "tip/parity_test.atto",
+        "atto-event-sourcing.atto": "tip/parity_test.atto"
+      }
+    },
+    {
+      "id": "callable-type-Fnc",
+      "area": "types",
+      "spec": "language/unit-tuple-record-v3.md",
+      "count": 4,
+      "repos": {
+        "atto-pingora-clone.atto": "src/limits.atto",
+        "atto-streaming-graph.atto": "src/shapes.atto",
+        "atto-orleans-demo.atto": "tests/scenarios/globals.atto",
+        "atto-saga-engine.atto": "tip/policies.atto"
+      }
+    },
+    {
+      "id": "tuple-bracket-type",
+      "area": "types",
+      "spec": "language/unit-tuple-record-v3.md",
+      "count": 2,
+      "repos": {
+        "atto-streaming-graph.atto": "src/shapes.atto",
+        "atto-orleans-demo.atto": "tests/scenarios/tuples.atto"
+      }
+    },
+    {
+      "id": "refined-type",
+      "area": "types",
+      "spec": "language/contract-refinement-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto"
+      }
+    },
+    {
+      "id": "union-type",
+      "area": "types",
+      "spec": "grammar/grammar.ebnf union_type",
+      "count": 7,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/directory.atto",
+        "atto-pingora-clone.atto": "src/main.atto",
+        "atto-streaming-graph.atto": "src/operators.atto",
+        "atto-kafka-clone.atto": "src/controller/raft.atto",
+        "atto-orleans-demo.atto": "src/grains.atto",
+        "atto-event-sourcing.atto": "tip/stream.atto",
+        "atto-stdio-cli-demo.atto": "src/services.atto"
+      }
+    },
+    {
+      "id": "type-alias",
+      "area": "types",
+      "spec": "grammar/grammar.ebnf type_alias",
+      "count": 2,
+      "repos": {
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto",
+        "atto-streaming-graph.atto": "src/shapes.atto"
+      }
+    },
+    {
+      "id": "sized-integers",
+      "area": "types",
+      "spec": "decisions/2026-12-22-arithmetic.md",
+      "count": 5,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/directory.atto",
+        "atto-pingora-clone.atto": "src/policy.atto",
+        "atto-streaming-graph.atto": "src/shapes.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-orleans-demo.atto": "src/grains.atto"
+      }
+    },
+    {
+      "id": "decimal-double",
+      "area": "types",
+      "spec": "language/numeric-semantics-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto",
+        "atto-orleans-demo.atto": "tests/scenarios/features.atto"
+      }
+    },
+    {
+      "id": "struct",
+      "area": "declarations",
+      "spec": "language/struct-construction-v2.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/contracts.atto",
+        "atto-pingora-clone.atto": "src/main.atto",
+        "atto-streaming-graph.atto": "src/shapes.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-orleans-demo.atto": "src/silo.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/stream.atto",
+        "atto-stdio-cli-demo.atto": "src/batched.atto"
+      }
+    },
+    {
+      "id": "value-class",
+      "area": "declarations",
+      "spec": "language/value-classes-v1.md",
+      "count": 3,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/ids.atto",
+        "atto-streaming-graph.atto": "src/graph_domain.atto",
+        "atto-orleans-demo.atto": "src/gap-fill.atto"
+      }
+    },
+    {
+      "id": "sealed-class",
+      "area": "declarations",
+      "spec": "language/sealed-class-hierarchies-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-pingora-clone.atto": "src/policy.atto",
+        "atto-event-sourcing.atto": "tip/schema.atto"
+      }
+    },
+    {
+      "id": "final-class",
+      "area": "declarations",
+      "spec": "language/sealed-class-hierarchies-v1.md",
+      "count": 3,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/lock_queue.atto",
+        "atto-pingora-clone.atto": "src/policy.atto",
+        "atto-event-sourcing.atto": "tip/schema.atto"
+      }
+    },
+    {
+      "id": "abstract-class",
+      "area": "declarations",
+      "spec": "grammar/grammar.ebnf class_modifier",
+      "count": 2,
+      "repos": {
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto",
+        "atto-saga-engine.atto": "tip/policies.atto"
+      }
+    },
+    {
+      "id": "class-extends-implements",
+      "area": "declarations",
+      "spec": "language/implements-receiver-conformance-v1.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/contracts.atto",
+        "atto-pingora-clone.atto": "src/limits.atto",
+        "atto-streaming-graph.atto": "src/operators.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-orleans-demo.atto": "src/grains.atto",
+        "atto-saga-engine.atto": "tip/policies.atto",
+        "atto-event-sourcing.atto": "tip/schema.atto",
+        "atto-stdio-cli-demo.atto": "src/capabilities.atto"
+      }
+    },
+    {
+      "id": "interface",
+      "area": "declarations",
+      "spec": "language/implements-receiver-conformance-v1.md",
+      "count": 4,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/directory.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-stdio-cli-demo.atto": "src/latest-idioms.atto"
+      }
+    },
+    {
+      "id": "trait",
+      "area": "declarations",
+      "spec": "grammar/grammar.ebnf trait_decl",
+      "count": 3,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/storage.atto",
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto",
+        "atto-stdio-cli-demo.atto": "src/latest-idioms.atto"
+      }
+    },
+    {
+      "id": "enum-adt",
+      "area": "declarations",
+      "spec": "spec/02-types-and-patterns.md",
+      "count": 7,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/policy.atto",
+        "atto-streaming-graph.atto": "src/adapters.atto",
+        "atto-kafka-clone.atto": "src/groups/coordinator.atto",
+        "atto-orleans-demo.atto": "src/gap-fill.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/cart.atto"
+      }
+    },
+    {
+      "id": "pattern-enum",
+      "area": "declarations",
+      "spec": "language/pattern-enums-v1.md",
+      "count": 3,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/policy.atto",
+        "atto-kafka-clone.atto": "src/broker.atto"
+      }
+    },
+    {
+      "id": "record-decl",
+      "area": "declarations",
+      "spec": "grammar/grammar.ebnf record_decl",
+      "count": 2,
+      "repos": {
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto",
+        "atto-streaming-graph.atto": "src/shapes.atto"
+      }
+    },
+    {
+      "id": "define-const",
+      "area": "declarations",
+      "spec": "language/compile-time-constants-v1.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/limits.atto",
+        "atto-streaming-graph.atto": "src/shapes.atto",
+        "atto-kafka-clone.atto": "src/broker.atto",
+        "atto-orleans-demo.atto": "src/silo.atto",
+        "atto-saga-engine.atto": "tip/policies.atto",
+        "atto-event-sourcing.atto": "tip/schema.atto",
+        "atto-stdio-cli-demo.atto": "src/capabilities.atto"
+      }
+    },
+    {
+      "id": "constructor-overload",
+      "area": "declarations",
+      "spec": "spec/27-aot-overloads-nested-and-binary-patterns.md",
+      "count": 6,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/ids.atto",
+        "atto-pingora-clone.atto": "src/gap-fill.atto",
+        "atto-streaming-graph.atto": "src/adapters.atto",
+        "atto-kafka-clone.atto": "src/partition/log.atto",
+        "atto-saga-engine.atto": "tip/policies.atto",
+        "atto-event-sourcing.atto": "tip/schema.atto"
+      }
+    },
+    {
+      "id": "constructor-chaining",
+      "area": "declarations",
+      "spec": "spec/27-aot-overloads-nested-and-binary-patterns.md",
+      "count": 4,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/storage.atto",
+        "atto-pingora-clone.atto": "src/gap-fill.atto",
+        "atto-streaming-graph.atto": "src/adapters.atto",
+        "atto-kafka-clone.atto": "src/partition/log.atto"
+      }
+    },
+    {
+      "id": "fnc-overload-arity",
+      "area": "declarations",
+      "spec": "spec/27-aot-overloads-nested-and-binary-patterns.md",
+      "count": 4,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/storage.atto",
+        "atto-pingora-clone.atto": "src/gap-fill.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-saga-engine.atto": "tip/policies.atto"
+      }
+    },
+    {
+      "id": "class-invariant",
+      "area": "declarations",
+      "spec": "language/design-by-contract-v1.md",
+      "count": 3,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/lock_queue.atto",
+        "atto-streaming-graph.atto": "src/graph_domain.atto",
+        "atto-kafka-clone.atto": "src/partition/log.atto"
+      }
+    },
+    {
+      "id": "protocol",
+      "area": "declarations",
+      "spec": "language/actor-protocol-typestate-v1.md",
+      "count": 3,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/lock_queue.atto",
+        "atto-kafka-clone.atto": "src/groups/coordinator.atto",
+        "atto-saga-engine.atto": "tip/saga.atto"
+      }
+    },
+    {
+      "id": "schema",
+      "area": "declarations",
+      "spec": "language/schema-contracts-migrations-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/storage.atto",
+        "atto-event-sourcing.atto": "tip/schema.atto"
+      }
+    },
+    {
+      "id": "layout",
+      "area": "declarations",
+      "spec": "language/define-layout-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-streaming-graph.atto": "src/graph_domain.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto"
+      }
+    },
+    {
+      "id": "capability",
+      "area": "declarations",
+      "spec": "language/capability-declarations-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/ids.atto",
+        "atto-stdio-cli-demo.atto": "src/capabilities.atto"
+      }
+    },
+    {
+      "id": "contract-block",
+      "area": "declarations",
+      "spec": "language/reusable-contracts-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/contracts.atto",
+        "atto-saga-engine.atto": "tip/policies.atto"
+      }
+    },
+    {
+      "id": "topic-decl",
+      "area": "declarations",
+      "spec": "architecture/distributed-architecture-declarations-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-streaming-graph.atto": "src/shapes.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto"
+      }
+    },
+    {
+      "id": "ontology-decl",
+      "area": "declarations",
+      "spec": "language/finite-ontology-concepts-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-orleans-demo.atto": "src/ontology.atto",
+        "atto-event-sourcing.atto": "tip/schema.atto"
+      }
+    },
+    {
+      "id": "keyword-decl",
+      "area": "declarations",
+      "spec": "language/extensible-declarations-full-aot-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-orleans-demo.atto": "src/ontology.atto",
+        "atto-saga-engine.atto": "tip/policies.atto"
+      }
+    },
+    {
+      "id": "marker-brand",
+      "area": "declarations",
+      "spec": "language/markers-brands-and-structural-identity-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-event-sourcing.atto": "tip/schema.atto"
+      }
+    },
+    {
+      "id": "state-container",
+      "area": "declarations",
+      "spec": "spec/state-containers-and-virtual-actors.md",
+      "count": 2,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/lock_queue.atto",
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto"
+      }
+    },
+    {
+      "id": "static-method",
+      "area": "declarations",
+      "spec": "grammar/grammar.ebnf member",
+      "count": 2,
+      "repos": {
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto",
+        "atto-stdio-cli-demo.atto": "src/latest-idioms.atto"
+      }
+    },
+    {
+      "id": "susp-effect",
+      "area": "callables",
+      "spec": "language/susp-effect-shorthand-v1.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/contracts.atto",
+        "atto-pingora-clone.atto": "guest/v0/main.atto",
+        "atto-streaming-graph.atto": "bench/workload.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-orleans-demo.atto": "src/grains.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/main.atto",
+        "atto-stdio-cli-demo.atto": "src/capabilities.atto"
+      }
+    },
+    {
+      "id": "generator",
+      "area": "callables",
+      "spec": "language/iterator-stream-lazy-v1.md",
+      "count": 3,
+      "repos": {
+        "atto-durable-objects.atto": "tests/scenarios/durable_tip_self_test.atto",
+        "atto-streaming-graph.atto": "bench/workload.atto",
+        "atto-stdio-cli-demo.atto": "src/latest-idioms.atto"
+      }
+    },
+    {
+      "id": "yield-delegate",
+      "area": "callables",
+      "spec": "language/iterator-stream-lazy-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-streaming-graph.atto": "src/adapters.atto",
+        "atto-stdio-cli-demo.atto": "src/latest-idioms.atto"
+      }
+    },
+    {
+      "id": "return-first-header",
+      "area": "callables",
+      "spec": "language/return-first-and-begin-callables-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-event-sourcing.atto": "tip/schema.atto"
+      }
+    },
+    {
+      "id": "colon-colon-body",
+      "area": "callables",
+      "spec": "language/callable-body-styles-v1.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/ids.atto",
+        "atto-pingora-clone.atto": "src/limits.atto",
+        "atto-streaming-graph.atto": "bench/workload.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-orleans-demo.atto": "src/identity.atto",
+        "atto-saga-engine.atto": "tip/policies.atto",
+        "atto-event-sourcing.atto": "tip/schema.atto",
+        "atto-stdio-cli-demo.atto": "src/capabilities.atto"
+      }
+    },
+    {
+      "id": "begin-body",
+      "area": "callables",
+      "spec": "language/return-first-and-begin-callables-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-pingora-clone.atto": "src/limits.atto",
+        "atto-saga-engine.atto": "tip/policies.atto"
+      }
+    },
+    {
+      "id": "mtd-receiver",
+      "area": "callables",
+      "spec": "language/callable-body-styles-v1.md",
+      "count": 7,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/gap-fill.atto",
+        "atto-streaming-graph.atto": "src/graph_domain.atto",
+        "atto-kafka-clone.atto": "src/protocol/records.atto",
+        "atto-orleans-demo.atto": "src/identity.atto",
+        "atto-saga-engine.atto": "tip/participants.atto",
+        "atto-event-sourcing.atto": "tip/stream.atto"
+      }
+    },
+    {
+      "id": "contract-requires",
+      "area": "callables",
+      "spec": "language/design-by-contract-v1.md",
+      "count": 5,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/policy.atto",
+        "atto-streaming-graph.atto": "src/adapters.atto",
+        "atto-kafka-clone.atto": "src/partition/log.atto",
+        "atto-orleans-demo.atto": "src/grains.atto"
+      }
+    },
+    {
+      "id": "contract-ensures",
+      "area": "callables",
+      "spec": "language/design-by-contract-v1.md",
+      "count": 4,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-streaming-graph.atto": "src/graph_domain.atto",
+        "atto-kafka-clone.atto": "src/controller/raft.atto",
+        "atto-orleans-demo.atto": "src/gap-fill.atto"
+      }
+    },
+    {
+      "id": "raises-clause",
+      "area": "callables",
+      "spec": "language/checked-throws-annotation-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/contracts.atto",
+        "atto-stdio-cli-demo.atto": "src/latest-idioms.atto"
+      }
+    },
+    {
+      "id": "omittable-param",
+      "area": "callables",
+      "spec": "spec/27-optional-and-named-arguments.md",
+      "count": 2,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/lock_queue.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto"
+      }
+    },
+    {
+      "id": "using-capability-param",
+      "area": "callables",
+      "spec": "language/capability-declarations-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/ids.atto",
+        "atto-stdio-cli-demo.atto": "src/capabilities.atto"
+      }
+    },
+    {
+      "id": "mut-param",
+      "area": "callables",
+      "spec": "language/implicit-argument-borrow-v1.md",
+      "count": 3,
+      "repos": {
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto",
+        "atto-streaming-graph.atto": "src/adapters.atto",
+        "atto-kafka-clone.atto": "src/broker.atto"
+      }
+    },
+    {
+      "id": "rebind-param",
+      "area": "callables",
+      "spec": "language/implicit-argument-borrow-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-streaming-graph.atto": "src/shapes.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto"
+      }
+    },
+    {
+      "id": "named-args",
+      "area": "callables",
+      "spec": "spec/27-optional-and-named-arguments.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/contracts.atto",
+        "atto-pingora-clone.atto": "src/gap-fill.atto",
+        "atto-streaming-graph.atto": "bench/workload.atto",
+        "atto-kafka-clone.atto": "src/broker.atto",
+        "atto-orleans-demo.atto": "src/main.atto",
+        "atto-saga-engine.atto": "tip/main.atto",
+        "atto-event-sourcing.atto": "tip/cart.atto",
+        "atto-stdio-cli-demo.atto": "src/gap-fill.atto"
+      }
+    },
+    {
+      "id": "named-arg-pun",
+      "area": "callables",
+      "spec": "language/named-argument-punning-v1.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/directory.atto",
+        "atto-pingora-clone.atto": "src/pool.atto",
+        "atto-streaming-graph.atto": "src/shapes.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-orleans-demo.atto": "src/grains.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/main.atto",
+        "atto-stdio-cli-demo.atto": "src/select-plan.atto"
+      }
+    },
+    {
+      "id": "lambda-expression",
+      "area": "callables",
+      "spec": "language/canonical-lambdas-and-closures-v1.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/limits.atto",
+        "atto-streaming-graph.atto": "src/shapes.atto",
+        "atto-kafka-clone.atto": "src/broker.atto",
+        "atto-orleans-demo.atto": "src/gap-fill.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/schema.atto",
+        "atto-stdio-cli-demo.atto": "src/capabilities.atto"
+      }
+    },
+    {
+      "id": "lambda-block",
+      "area": "callables",
+      "spec": "language/canonical-lambdas-and-closures-v1.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/contracts.atto",
+        "atto-pingora-clone.atto": "src/main.atto",
+        "atto-streaming-graph.atto": "src/main.atto",
+        "atto-kafka-clone.atto": "src/controller/raft.atto",
+        "atto-orleans-demo.atto": "src/grains.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/main.atto",
+        "atto-stdio-cli-demo.atto": "src/actor_pipeline.atto"
+      }
+    },
+    {
+      "id": "suspending-lambda",
+      "area": "callables",
+      "spec": "language/suspending-pipeline-stage-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-streaming-graph.atto": "src/main.atto",
+        "atto-stdio-cli-demo.atto": "src/functional.atto"
+      }
+    },
+    {
+      "id": "paren-free-do",
+      "area": "callables",
+      "spec": "language/callable-invocation-intrinsics-v1.md",
+      "count": 3,
+      "repos": {
+        "atto-orleans-demo.atto": "src/main.atto",
+        "atto-saga-engine.atto": "tip/main.atto",
+        "atto-event-sourcing.atto": "tip/main.atto"
+      }
+    },
+    {
+      "id": "callable-call-member",
+      "area": "callables",
+      "spec": "language/callable-invocation-intrinsics-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-orleans-demo.atto": "tests/scenarios/tuples.atto",
+        "atto-saga-engine.atto": "tip/policies.atto"
+      }
+    },
+    {
+      "id": "callable-apply",
+      "area": "callables",
+      "spec": "language/callable-invocation-intrinsics-v1.md",
+      "count": 3,
+      "repos": {
+        "atto-streaming-graph.atto": "bench/workload.atto",
+        "atto-orleans-demo.atto": "tests/scenarios/tuples.atto",
+        "atto-event-sourcing.atto": "tip/parity_test.atto"
+      }
+    },
+    {
+      "id": "callable-partial-hole",
+      "area": "callables",
+      "spec": "language/explicit-invocation-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-orleans-demo.atto": "tests/scenarios/tuples.atto",
+        "atto-saga-engine.atto": "tip/policies.atto"
+      }
+    },
+    {
+      "id": "callable-curry",
+      "area": "callables",
+      "spec": "language/explicit-invocation-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-saga-engine.atto": "tip/policies.atto",
+        "atto-event-sourcing.atto": "tip/schema.atto"
+      }
+    },
+    {
+      "id": "callable-signature-bang",
+      "area": "callables",
+      "spec": "language/explicit-invocation-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-orleans-demo.atto": "tests/scenarios/tuples.atto",
+        "atto-event-sourcing.atto": "tip/schema.atto"
+      }
+    },
+    {
+      "id": "callable-ref",
+      "area": "callables",
+      "spec": "language/explicit-invocation-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-saga-engine.atto": "tip/policies.atto",
+        "atto-event-sourcing.atto": "tip/schema.atto"
+      }
+    },
+    {
+      "id": "callable-compose",
+      "area": "callables",
+      "spec": "language/explicit-invocation-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-pingora-clone.atto": "src/limits.atto",
+        "atto-saga-engine.atto": "tip/policies.atto"
+      }
+    },
+    {
+      "id": "paren-free-plain-call",
+      "area": "callables",
+      "spec": "language/unparenthesized-invocation-v1.md",
+      "count": 6,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/limits.atto",
+        "atto-streaming-graph.atto": "src/shapes.atto",
+        "atto-orleans-demo.atto": "src/main.atto",
+        "atto-saga-engine.atto": "tip/policies.atto",
+        "atto-event-sourcing.atto": "tip/main.atto"
+      }
+    },
+    {
+      "id": "set-arrow-local",
+      "area": "mutation",
+      "spec": "spec/27-optional-and-named-arguments.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/main.atto",
+        "atto-streaming-graph.atto": "src/shapes.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-orleans-demo.atto": "tests/scenarios/features.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/main.atto",
+        "atto-stdio-cli-demo.atto": "src/latest-idioms.atto"
+      }
+    },
+    {
+      "id": "set-arrow-field",
+      "area": "mutation",
+      "spec": "decisions/2026-12-26-field-writes-name-receiver.md",
+      "count": 6,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/contracts.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-orleans-demo.atto": "src/gap-fill.atto",
+        "atto-saga-engine.atto": "tip/policies.atto",
+        "atto-event-sourcing.atto": "tip/schema.atto",
+        "atto-stdio-cli-demo.atto": "src/latest-idioms.atto"
+      }
+    },
+    {
+      "id": "set-compound",
+      "area": "mutation",
+      "spec": "language/math-mutation-named-shapes-v1.md",
+      "count": 5,
+      "repos": {
+        "atto-streaming-graph.atto": "src/shapes.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-orleans-demo.atto": "src/main.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/parity_test.atto"
+      }
+    },
+    {
+      "id": "set-increment",
+      "area": "mutation",
+      "spec": "language/math-mutation-named-shapes-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-pingora-clone.atto": "src/limits.atto",
+        "atto-streaming-graph.atto": "src/shapes.atto"
+      }
+    },
+    {
+      "id": "let-mut",
+      "area": "mutation",
+      "spec": "language/local-binding-mutability-v1.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "guest/v0/main.atto",
+        "atto-streaming-graph.atto": "src/shapes.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-orleans-demo.atto": "src/main.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "src/main.atto",
+        "atto-stdio-cli-demo.atto": "src/latest-idioms.atto"
+      }
+    },
+    {
+      "id": "val-binding",
+      "area": "mutation",
+      "spec": "language/local-binding-mutability-v1.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/contracts.atto",
+        "atto-pingora-clone.atto": "src/limits.atto",
+        "atto-streaming-graph.atto": "src/shapes.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-orleans-demo.atto": "src/ontology.atto",
+        "atto-saga-engine.atto": "tip/policies.atto",
+        "atto-event-sourcing.atto": "src/main.atto",
+        "atto-stdio-cli-demo.atto": "src/capabilities.atto"
+      }
+    },
+    {
+      "id": "const-local",
+      "area": "mutation",
+      "spec": "spec/27-implicit-const-and-const-mut.md",
+      "count": 3,
+      "repos": {
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto",
+        "atto-kafka-clone.atto": "tests/native/net_actor_reject.atto",
+        "atto-stdio-cli-demo.atto": "src/actor_pipeline.atto"
+      }
+    },
+    {
+      "id": "tuple-destructure",
+      "area": "mutation",
+      "spec": "language/tuple-destructuring-v1.md",
+      "count": 7,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/main.atto",
+        "atto-streaming-graph.atto": "src/operators.atto",
+        "atto-kafka-clone.atto": "src/broker.atto",
+        "atto-orleans-demo.atto": "src/grains.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/main.atto"
+      }
+    },
+    {
+      "id": "caret-return",
+      "area": "control",
+      "spec": "language/return-shorthand-and-sequences-v1.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/contracts.atto",
+        "atto-pingora-clone.atto": "src/limits.atto",
+        "atto-streaming-graph.atto": "src/shapes.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-orleans-demo.atto": "src/ontology.atto",
+        "atto-saga-engine.atto": "tip/policies.atto",
+        "atto-event-sourcing.atto": "tip/cart.atto",
+        "atto-stdio-cli-demo.atto": "src/capabilities.atto"
+      }
+    },
+    {
+      "id": "value-if",
+      "area": "control",
+      "spec": "spec/27-value-conditionals-and-do-if.md",
+      "count": 7,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/limits.atto",
+        "atto-streaming-graph.atto": "bench/workload.atto",
+        "atto-kafka-clone.atto": "src/controller/raft.atto",
+        "atto-orleans-demo.atto": "src/gap-fill.atto",
+        "atto-saga-engine.atto": "tip/parity_test.atto",
+        "atto-event-sourcing.atto": "tip/parity_test.atto"
+      }
+    },
+    {
+      "id": "imperative-if-do",
+      "area": "control",
+      "spec": "spec/27-value-conditionals-and-do-if.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/contracts.atto",
+        "atto-pingora-clone.atto": "guest/v0/main.atto",
+        "atto-streaming-graph.atto": "src/shapes.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-orleans-demo.atto": "src/grains.atto",
+        "atto-saga-engine.atto": "tip/participants.atto",
+        "atto-event-sourcing.atto": "src/main.atto",
+        "atto-stdio-cli-demo.atto": "src/actor_pipeline.atto"
+      }
+    },
+    {
+      "id": "elif",
+      "area": "control",
+      "spec": "spec/27-value-conditionals-and-do-if.md",
+      "count": 2,
+      "repos": {
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto",
+        "atto-orleans-demo.atto": "tests/scenarios/features.atto"
+      }
+    },
+    {
+      "id": "unless",
+      "area": "control",
+      "spec": "spec/ifnot-unless.md",
+      "count": 7,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/policy.atto",
+        "atto-streaming-graph.atto": "bench/workload.atto",
+        "atto-kafka-clone.atto": "src/controller/raft.atto",
+        "atto-orleans-demo.atto": "src/main.atto",
+        "atto-saga-engine.atto": "tip/main.atto",
+        "atto-event-sourcing.atto": "tip/main.atto"
+      }
+    },
+    {
+      "id": "guard",
+      "area": "control",
+      "spec": "spec/29-guard.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/limits.atto",
+        "atto-streaming-graph.atto": "bench/workload.atto",
+        "atto-kafka-clone.atto": "src/broker.atto",
+        "atto-orleans-demo.atto": "src/grains.atto",
+        "atto-saga-engine.atto": "tip/policies.atto",
+        "atto-event-sourcing.atto": "tip/stream.atto",
+        "atto-stdio-cli-demo.atto": "src/latest-idioms.atto"
+      }
+    },
+    {
+      "id": "while-do-done",
+      "area": "control",
+      "spec": "spec/27-loops-and-iteration.md",
+      "count": 6,
+      "repos": {
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto",
+        "atto-streaming-graph.atto": "bench/workload.atto",
+        "atto-kafka-clone.atto": "src/broker.atto",
+        "atto-saga-engine.atto": "src/main.atto",
+        "atto-event-sourcing.atto": "src/main.atto",
+        "atto-stdio-cli-demo.atto": "src/latest-idioms.atto"
+      }
+    },
+    {
+      "id": "for-in-do",
+      "area": "control",
+      "spec": "spec/27-loops-and-iteration.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/main.atto",
+        "atto-streaming-graph.atto": "src/shapes.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-orleans-demo.atto": "src/main.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/parity_test.atto",
+        "atto-stdio-cli-demo.atto": "src/batched.atto"
+      }
+    },
+    {
+      "id": "for-range",
+      "area": "control",
+      "spec": "spec/23-range-iteration-and-value-blocks.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "tests/scenarios/durable_tip_self_test.atto",
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto",
+        "atto-streaming-graph.atto": "formal/invariants.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-orleans-demo.atto": "src/main.atto",
+        "atto-saga-engine.atto": "tip/parity_test.atto",
+        "atto-event-sourcing.atto": "tip/parity_test.atto",
+        "atto-stdio-cli-demo.atto": "src/batched.atto"
+      }
+    },
+    {
+      "id": "loop",
+      "area": "control",
+      "spec": "spec/27-loops-and-iteration.md",
+      "count": 7,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "guest/v0/main.atto",
+        "atto-streaming-graph.atto": "src/adapters.atto",
+        "atto-kafka-clone.atto": "guest/kafka_partition_stdio.atto",
+        "atto-orleans-demo.atto": "tests/scenarios/features.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-stdio-cli-demo.atto": "src/actors.atto"
+      }
+    },
+    {
+      "id": "for-await",
+      "area": "control",
+      "spec": "language/iterator-stream-lazy-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-streaming-graph.atto": "src/operators.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto"
+      }
+    },
+    {
+      "id": "match-over-typed",
+      "area": "control",
+      "spec": "language/typed-match-switch-arms-v1.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/gap-fill.atto",
+        "atto-streaming-graph.atto": "bench/workload.atto",
+        "atto-kafka-clone.atto": "src/broker.atto",
+        "atto-orleans-demo.atto": "src/grains.atto",
+        "atto-saga-engine.atto": "tip/policies.atto",
+        "atto-event-sourcing.atto": "tip/schema.atto",
+        "atto-stdio-cli-demo.atto": "src/capabilities.atto"
+      }
+    },
+    {
+      "id": "do-match-void",
+      "area": "control",
+      "spec": "language/typed-match-switch-arms-v1.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/main.atto",
+        "atto-streaming-graph.atto": "bench/workload.atto",
+        "atto-kafka-clone.atto": "src/controller/raft.atto",
+        "atto-orleans-demo.atto": "src/grains.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/parity_test.atto",
+        "atto-stdio-cli-demo.atto": "src/actors.atto"
+      }
+    },
+    {
+      "id": "match-arm-type",
+      "area": "control",
+      "spec": "language/typed-match-switch-arms-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-durable-objects.atto": "tests/scenarios/durable_tip_self_test.atto",
+        "atto-event-sourcing.atto": "tip/schema.atto"
+      }
+    },
+    {
+      "id": "match-guard-when",
+      "area": "control",
+      "spec": "language/typed-match-switch-arms-v1.md",
+      "count": 6,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/policy.atto",
+        "atto-streaming-graph.atto": "src/main.atto",
+        "atto-kafka-clone.atto": "src/groups/coordinator.atto",
+        "atto-orleans-demo.atto": "src/grains.atto",
+        "atto-event-sourcing.atto": "tip/cart.atto"
+      }
+    },
+    {
+      "id": "switch-case-default",
+      "area": "control",
+      "spec": "language/typed-match-switch-arms-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/policy.atto"
+      }
+    },
+    {
+      "id": "is-narrowing-arm",
+      "area": "control",
+      "spec": "language/type-tests-casts-and-using-v1.md",
+      "count": 7,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/directory.atto",
+        "atto-pingora-clone.atto": "src/main.atto",
+        "atto-streaming-graph.atto": "src/operators.atto",
+        "atto-kafka-clone.atto": "src/controller/raft.atto",
+        "atto-orleans-demo.atto": "src/grains.atto",
+        "atto-event-sourcing.atto": "tip/stream.atto",
+        "atto-stdio-cli-demo.atto": "src/services.atto"
+      }
+    },
+    {
+      "id": "pipeline-subject-match",
+      "area": "control",
+      "spec": "language/pipeline-control-subject-patterns-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/main.atto"
+      }
+    },
+    {
+      "id": "pipe-operator",
+      "area": "control",
+      "spec": "language/pipeline-control-subject-patterns-v1.md",
+      "count": 6,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/main.atto",
+        "atto-streaming-graph.atto": "src/oracle.atto",
+        "atto-kafka-clone.atto": "src/partition/log.atto",
+        "atto-orleans-demo.atto": "tests/scenarios/features.atto",
+        "atto-stdio-cli-demo.atto": "src/functional.atto"
+      }
+    },
+    {
+      "id": "seq-block",
+      "area": "control",
+      "spec": "language/return-shorthand-and-sequences-v1.md",
+      "count": 4,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/policy.atto",
+        "atto-kafka-clone.atto": "src/groups/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/schema.atto"
+      }
+    },
+    {
+      "id": "maybe-else",
+      "area": "control",
+      "spec": "language/maybe-else-defer-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-kafka-clone.atto": "src/partition/follower.atto"
+      }
+    },
+    {
+      "id": "defer",
+      "area": "control",
+      "spec": "decisions/2026-12-22-drop-cleanup-ordering.md",
+      "count": 7,
+      "repos": {
+        "atto-durable-objects.atto": "src/main.atto",
+        "atto-pingora-clone.atto": "src/pool.atto",
+        "atto-streaming-graph.atto": "src/main.atto",
+        "atto-kafka-clone.atto": "src/main.atto",
+        "atto-orleans-demo.atto": "src/main.atto",
+        "atto-event-sourcing.atto": "tip/main.atto",
+        "atto-stdio-cli-demo.atto": "src/latest-idioms.atto"
+      }
+    },
+    {
+      "id": "try-catch-finally",
+      "area": "control",
+      "spec": "language/imperative-try-blocks-v1.md",
+      "count": 3,
+      "repos": {
+        "atto-pingora-clone.atto": "guest/v0/main.atto",
+        "atto-orleans-demo.atto": "tests/scenarios/features.atto",
+        "atto-stdio-cli-demo.atto": "src/latest-idioms.atto"
+      }
+    },
+    {
+      "id": "throw-bang",
+      "area": "control",
+      "spec": "spec/07-errors-and-failure.md",
+      "count": 5,
+      "repos": {
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto",
+        "atto-orleans-demo.atto": "src/main.atto",
+        "atto-saga-engine.atto": "tip/policies.atto",
+        "atto-event-sourcing.atto": "tip/main.atto",
+        "atto-stdio-cli-demo.atto": "src/common.atto"
+      }
+    },
+    {
+      "id": "raise-bang",
+      "area": "control",
+      "spec": "spec/07-errors-and-failure.md",
+      "count": 5,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/contracts.atto",
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto",
+        "atto-streaming-graph.atto": "src/operators.atto",
+        "atto-orleans-demo.atto": "tests/scenarios/features.atto",
+        "atto-stdio-cli-demo.atto": "src/latest-idioms.atto"
+      }
+    },
+    {
+      "id": "trap-bang",
+      "area": "control",
+      "spec": "language/trap-result-v1.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/main.atto",
+        "atto-pingora-clone.atto": "src/main.atto",
+        "atto-streaming-graph.atto": "src/main.atto",
+        "atto-kafka-clone.atto": "src/controller/raft.atto",
+        "atto-orleans-demo.atto": "src/main.atto",
+        "atto-saga-engine.atto": "tip/parity_test.atto",
+        "atto-event-sourcing.atto": "tip/parity_test.atto",
+        "atto-stdio-cli-demo.atto": "src/actor_pipeline.atto"
+      }
+    },
+    {
+      "id": "question-propagation",
+      "area": "control",
+      "spec": "spec/07-errors-and-failure.md",
+      "count": 6,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/ids.atto",
+        "atto-pingora-clone.atto": "src/policy.atto",
+        "atto-kafka-clone.atto": "src/groups/coordinator.atto",
+        "atto-orleans-demo.atto": "src/grains.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/stream.atto"
+      }
+    },
+    {
+      "id": "recover",
+      "area": "control",
+      "spec": "language/defer-recover-unwind-v1.md",
+      "count": 3,
+      "repos": {
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto",
+        "atto-orleans-demo.atto": "tests/scenarios/features.atto",
+        "atto-stdio-cli-demo.atto": "src/latest-idioms.atto"
+      }
+    },
+    {
+      "id": "with-timeout",
+      "area": "control",
+      "spec": "language/scoped-resource-timeout-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/main.atto"
+      }
+    },
+    {
+      "id": "using-const-alias",
+      "area": "control",
+      "spec": "owner rule R2 (decisions/2026-12-26-grammar-tip-sync.md)",
+      "count": 3,
+      "repos": {
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto",
+        "atto-orleans-demo.atto": "tests/scenarios/features.atto",
+        "atto-stdio-cli-demo.atto": "src/actors.atto"
+      }
+    },
+    {
+      "id": "using-mut-alias",
+      "area": "control",
+      "spec": "owner rule R2 (decisions/2026-12-26-grammar-tip-sync.md)",
+      "count": 7,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/main.atto",
+        "atto-streaming-graph.atto": "bench/workload.atto",
+        "atto-kafka-clone.atto": "src/broker.atto",
+        "atto-orleans-demo.atto": "src/main.atto",
+        "atto-saga-engine.atto": "tip/main.atto",
+        "atto-event-sourcing.atto": "tip/main.atto"
+      }
+    },
+    {
+      "id": "with-copy-update",
+      "area": "expressions",
+      "spec": "language/with-copy-update-v1.md",
+      "count": 6,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/directory.atto",
+        "atto-pingora-clone.atto": "src/policy.atto",
+        "atto-streaming-graph.atto": "src/shapes.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-orleans-demo.atto": "src/silo.atto",
+        "atto-event-sourcing.atto": "tip/stream.atto"
+      }
+    },
+    {
+      "id": "map-literal-entry",
+      "area": "expressions",
+      "spec": "language/inline-collection-literals-v1.md",
+      "count": 5,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/directory.atto",
+        "atto-pingora-clone.atto": "src/policy.atto",
+        "atto-kafka-clone.atto": "src/groups/coordinator.atto",
+        "atto-orleans-demo.atto": "src/silo.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto"
+      }
+    },
+    {
+      "id": "brace-bar-record",
+      "area": "expressions",
+      "spec": "language/unit-tuple-record-v3.md",
+      "count": 2,
+      "repos": {
+        "atto-durable-objects.atto": "tests/scenarios/durable_tip_self_test.atto",
+        "atto-pingora-clone.atto": "src/policy.atto"
+      }
+    },
+    {
+      "id": "list-spread",
+      "area": "expressions",
+      "spec": "language/collection-slice-spread-v1.md",
+      "count": 5,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/lock_queue.atto",
+        "atto-streaming-graph.atto": "src/shapes.atto",
+        "atto-orleans-demo.atto": "src/silo.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/stream.atto"
+      }
+    },
+    {
+      "id": "tuple-literal",
+      "area": "expressions",
+      "spec": "language/unit-tuple-record-v3.md",
+      "count": 2,
+      "repos": {
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto",
+        "atto-orleans-demo.atto": "tests/scenarios/tuples.atto"
+      }
+    },
+    {
+      "id": "duration-literal",
+      "area": "expressions",
+      "spec": "language/timers-and-sleep-v1.md",
+      "count": 6,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/main.atto",
+        "atto-streaming-graph.atto": "src/main.atto",
+        "atto-kafka-clone.atto": "src/controller/raft.atto",
+        "atto-orleans-demo.atto": "src/silo.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto"
+      }
+    },
+    {
+      "id": "symbol-literal",
+      "area": "expressions",
+      "spec": "grammar/grammar.ebnf symbol_literal",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/directory.atto",
+        "atto-pingora-clone.atto": "src/main.atto",
+        "atto-streaming-graph.atto": "src/operators.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-orleans-demo.atto": "src/silo.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/schema.atto",
+        "atto-stdio-cli-demo.atto": "src/rx.atto"
+      }
+    },
+    {
+      "id": "string-interpolation",
+      "area": "expressions",
+      "spec": "grammar/grammar.ebnf interpolation",
+      "count": 7,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/gap-fill.atto",
+        "atto-streaming-graph.atto": "bench/workload.atto",
+        "atto-kafka-clone.atto": "src/main.atto",
+        "atto-orleans-demo.atto": "src/identity.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/parity_test.atto"
+      }
+    },
+    {
+      "id": "template-literal",
+      "area": "expressions",
+      "spec": "language/checked-template-literals-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/directory.atto",
+        "atto-event-sourcing.atto": "tip/schema.atto"
+      }
+    },
+    {
+      "id": "regex-bang",
+      "area": "expressions",
+      "spec": "language/regex-bang-patterns-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-pingora-clone.atto": "src/policy.atto",
+        "atto-stdio-cli-demo.atto": "src/capabilities.atto"
+      }
+    },
+    {
+      "id": "word-comparisons",
+      "area": "expressions",
+      "spec": "grammar/grammar.ebnf comparison",
+      "count": 7,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/contracts.atto",
+        "atto-pingora-clone.atto": "src/limits.atto",
+        "atto-streaming-graph.atto": "src/shapes.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-orleans-demo.atto": "src/gap-fill.atto",
+        "atto-saga-engine.atto": "tip/policies.atto",
+        "atto-event-sourcing.atto": "tip/cart.atto"
+      }
+    },
+    {
+      "id": "eq-operator",
+      "area": "expressions",
+      "spec": "proposals/equality-value-vs-identity.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "guest/durable_counter.atto",
+        "atto-pingora-clone.atto": "src/limits.atto",
+        "atto-streaming-graph.atto": "src/shapes.atto",
+        "atto-kafka-clone.atto": "src/broker.atto",
+        "atto-orleans-demo.atto": "src/grains.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/cart.atto",
+        "atto-stdio-cli-demo.atto": "src/actor_pipeline.atto"
+      }
+    },
+    {
+      "id": "boolean-words",
+      "area": "expressions",
+      "spec": "owner decision (and/or/xor)",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/limits.atto",
+        "atto-streaming-graph.atto": "src/shapes.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-orleans-demo.atto": "src/gap-fill.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/cart.atto",
+        "atto-stdio-cli-demo.atto": "src/actor_pipeline.atto"
+      }
+    },
+    {
+      "id": "bool-builtins",
+      "area": "expressions",
+      "spec": "owner decision (And/Or/Xor)",
+      "count": 2,
+      "repos": {
+        "atto-orleans-demo.atto": "tests/scenarios/globals.atto",
+        "atto-saga-engine.atto": "tip/policies.atto"
+      }
+    },
+    {
+      "id": "bitwise-shift",
+      "area": "expressions",
+      "spec": "language/bitwise-and-stream-operators-v1.md",
+      "count": 4,
+      "repos": {
+        "atto-kafka-clone.atto": "src/broker.atto",
+        "atto-orleans-demo.atto": "src/main.atto",
+        "atto-saga-engine.atto": "tip/policies.atto",
+        "atto-stdio-cli-demo.atto": "src/services.atto"
+      }
+    },
+    {
+      "id": "unicode-identifiers",
+      "area": "expressions",
+      "spec": "spec/16-lexical-and-grammar-reference.md",
+      "count": 2,
+      "repos": {
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto",
+        "atto-orleans-demo.atto": "src/ontology.atto"
+      }
+    },
+    {
+      "id": "nested-block-comment",
+      "area": "expressions",
+      "spec": "spec/16-lexical-and-grammar-reference.md",
+      "count": 2,
+      "repos": {
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto",
+        "atto-kafka-clone.atto": "src/main.atto"
+      }
+    },
+    {
+      "id": "is-type-test",
+      "area": "expressions",
+      "spec": "language/type-tests-casts-and-using-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto",
+        "atto-orleans-demo.atto": "tests/scenarios/features.atto"
+      }
+    },
+    {
+      "id": "null-coalesce",
+      "area": "expressions",
+      "spec": "spec/27-optional-and-named-arguments.md",
+      "count": 3,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/lock_queue.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-orleans-demo.atto": "src/ontology.atto"
+      }
+    },
+    {
+      "id": "lazy-iterator-collect",
+      "area": "expressions",
+      "spec": "language/iterator-stream-lazy-v1.md",
+      "count": 6,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/limits.atto",
+        "atto-streaming-graph.atto": "bench/workload.atto",
+        "atto-kafka-clone.atto": "src/protocol/records.atto",
+        "atto-orleans-demo.atto": "src/silo.atto",
+        "atto-event-sourcing.atto": "tip/schema.atto"
+      }
+    },
+    {
+      "id": "list-head-tail-pattern",
+      "area": "patterns",
+      "spec": "spec/27-aot-overloads-nested-and-binary-patterns.md",
+      "count": 3,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/lock_queue.atto",
+        "atto-streaming-graph.atto": "src/graph_domain.atto",
+        "atto-kafka-clone.atto": "src/protocol/records.atto"
+      }
+    },
+    {
+      "id": "record-pattern",
+      "area": "patterns",
+      "spec": "spec/27-aot-overloads-nested-and-binary-patterns.md",
+      "count": 2,
+      "repos": {
+        "atto-pingora-clone.atto": "src/policy.atto",
+        "atto-streaming-graph.atto": "docs/evidence.atto"
+      }
+    },
+    {
+      "id": "adt-discard-pattern",
+      "area": "patterns",
+      "spec": "language/adt-payload-discard-patterns-v1.md",
+      "count": 5,
+      "repos": {
+        "atto-durable-objects.atto": "src/main.atto",
+        "atto-pingora-clone.atto": "src/main.atto",
+        "atto-kafka-clone.atto": "src/broker.atto",
+        "atto-orleans-demo.atto": "src/store.atto",
+        "atto-event-sourcing.atto": "tip/stream.atto"
+      }
+    },
+    {
+      "id": "range-pattern",
+      "area": "patterns",
+      "spec": "language/pattern-enums-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/policy.atto"
+      }
+    },
+    {
+      "id": "binary-packet-pattern",
+      "area": "patterns",
+      "spec": "spec/27-aot-overloads-nested-and-binary-patterns.md",
+      "count": 3,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/wire.atto",
+        "atto-pingora-clone.atto": "src/wire.atto",
+        "atto-kafka-clone.atto": "src/protocol/records.atto"
+      }
+    },
+    {
+      "id": "bytes-sequence-pattern",
+      "area": "patterns",
+      "spec": "spec/27-aot-overloads-nested-and-binary-patterns.md",
+      "count": 2,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/wire.atto",
+        "atto-pingora-clone.atto": "src/wire.atto"
+      }
+    },
+    {
+      "id": "bits-segment",
+      "area": "patterns",
+      "spec": "spec/27-aot-overloads-nested-and-binary-patterns.md",
+      "count": 2,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/wire.atto",
+        "atto-pingora-clone.atto": "src/wire.atto"
+      }
+    },
+    {
+      "id": "endian-segment",
+      "area": "patterns",
+      "spec": "spec/27-aot-overloads-nested-and-binary-patterns.md",
+      "count": 3,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/wire.atto",
+        "atto-pingora-clone.atto": "src/wire.atto",
+        "atto-kafka-clone.atto": "src/protocol/records.atto"
+      }
+    },
+    {
+      "id": "pattern-typed-arm",
+      "area": "patterns",
+      "spec": "language/first-class-pattern-values-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-pingora-clone.atto": "src/policy.atto",
+        "atto-stdio-cli-demo.atto": "src/capabilities.atto"
+      }
+    },
+    {
+      "id": "take-callsite",
+      "area": "ownership",
+      "spec": "language/ownership-vocabulary-v1.md",
+      "count": 7,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/pool.atto",
+        "atto-streaming-graph.atto": "src/adapters.atto",
+        "atto-kafka-clone.atto": "src/broker.atto",
+        "atto-orleans-demo.atto": "src/silo.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-stdio-cli-demo.atto": "src/actor_pipeline.atto"
+      }
+    },
+    {
+      "id": "share-callsite",
+      "area": "ownership",
+      "spec": "language/ownership-vocabulary-v1.md",
+      "count": 4,
+      "repos": {
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto",
+        "atto-streaming-graph.atto": "src/operators.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-orleans-demo.atto": "tests/scenarios/features.atto"
+      }
+    },
+    {
+      "id": "copy-callsite",
+      "area": "ownership",
+      "spec": "language/ownership-vocabulary-v1.md",
+      "count": 4,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/wire.atto",
+        "atto-pingora-clone.atto": "src/wire.atto",
+        "atto-kafka-clone.atto": "src/broker.atto",
+        "atto-orleans-demo.atto": "tests/scenarios/features.atto"
+      }
+    },
+    {
+      "id": "copy-deep",
+      "area": "ownership",
+      "spec": "language/ownership-vocabulary-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/contracts.atto",
+        "atto-streaming-graph.atto": "src/shapes.atto"
+      }
+    },
+    {
+      "id": "drop-bang",
+      "area": "ownership",
+      "spec": "decisions/2026-12-22-drop-cleanup-ordering.md",
+      "count": 3,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/lock_queue.atto",
+        "atto-pingora-clone.atto": "src/pool.atto",
+        "atto-orleans-demo.atto": "tests/scenarios/features.atto"
+      }
+    },
+    {
+      "id": "mut-callsite-loan",
+      "area": "ownership",
+      "spec": "language/implicit-argument-borrow-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-pingora-clone.atto": "src/main.atto",
+        "atto-streaming-graph.atto": "src/main.atto"
+      }
+    },
+    {
+      "id": "ownership-bang-intrinsics",
+      "area": "ownership",
+      "spec": "language/ownership-vocabulary-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-streaming-graph.atto": "src/shapes.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto"
+      }
+    },
+    {
+      "id": "lifetime-relation",
+      "area": "ownership",
+      "spec": "spec/27-inferred-lifetimes.md",
+      "count": 2,
+      "repos": {
+        "atto-streaming-graph.atto": "src/shapes.atto",
+        "atto-stdio-cli-demo.atto": "src/capabilities.atto"
+      }
+    },
+    {
+      "id": "macro-expand",
+      "area": "ownership",
+      "spec": "language/macro-invocation-expand-bang-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/contracts.atto",
+        "atto-stdio-cli-demo.atto": "src/capabilities.atto"
+      }
+    },
+    {
+      "id": "type-query",
+      "area": "ownership",
+      "spec": "language/return-type-queries-and-inference-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-stdio-cli-demo.atto": "src/capabilities.atto"
+      }
+    },
+    {
+      "id": "define-actor",
+      "area": "actors",
+      "spec": "spec/05-actors-and-state.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/contracts.atto",
+        "atto-pingora-clone.atto": "src/limits.atto",
+        "atto-streaming-graph.atto": "src/operators.atto",
+        "atto-kafka-clone.atto": "guest/kafka_partition_stdio.atto",
+        "atto-orleans-demo.atto": "src/grains.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/stream.atto",
+        "atto-stdio-cli-demo.atto": "src/capabilities.atto"
+      }
+    },
+    {
+      "id": "serial-actor",
+      "area": "actors",
+      "spec": "spec/05-actors-and-state.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto",
+        "atto-streaming-graph.atto": "src/operators.atto",
+        "atto-kafka-clone.atto": "src/controller/raft.atto",
+        "atto-orleans-demo.atto": "src/grains.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/stream.atto",
+        "atto-stdio-cli-demo.atto": "src/actor_pipeline.atto"
+      }
+    },
+    {
+      "id": "durable-actor",
+      "area": "actors",
+      "spec": "language/actor-persistence-v1.md",
+      "count": 4,
+      "repos": {
+        "atto-durable-objects.atto": "guest/durable_counter_actor.atto",
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/stream.atto"
+      }
+    },
+    {
+      "id": "persistent-actor",
+      "area": "actors",
+      "spec": "language/actor-persistence-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/contracts.atto",
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto"
+      }
+    },
+    {
+      "id": "virtual-actor",
+      "area": "actors",
+      "spec": "spec/20-virtual-actors-directory-inspection.md",
+      "count": 2,
+      "repos": {
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto",
+        "atto-orleans-demo.atto": "src/grains.atto"
+      }
+    },
+    {
+      "id": "execution-class-actor",
+      "area": "actors",
+      "spec": "language/actor-execution-classes-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-pingora-clone.atto": "src/limits.atto",
+        "atto-stdio-cli-demo.atto": "src/capabilities.atto"
+      }
+    },
+    {
+      "id": "supervisor",
+      "area": "actors",
+      "spec": "spec/13-supervisor-hierarchies.md",
+      "count": 5,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/directory.atto",
+        "atto-pingora-clone.atto": "src/main.atto",
+        "atto-streaming-graph.atto": "src/operators.atto",
+        "atto-kafka-clone.atto": "src/broker.atto",
+        "atto-orleans-demo.atto": "src/silo.atto"
+      }
+    },
+    {
+      "id": "actor-receives-emits",
+      "area": "actors",
+      "spec": "language/declared-actor-pipe-signatures-v1.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/limits.atto",
+        "atto-streaming-graph.atto": "src/operators.atto",
+        "atto-kafka-clone.atto": "src/controller/raft.atto",
+        "atto-orleans-demo.atto": "src/grains.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/stream.atto",
+        "atto-stdio-cli-demo.atto": "src/capabilities.atto"
+      }
+    },
+    {
+      "id": "actor-mail-union",
+      "area": "actors",
+      "spec": "decisions/2026-12-22-actor-hop-fences.md",
+      "count": 7,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/directory.atto",
+        "atto-pingora-clone.atto": "src/main.atto",
+        "atto-streaming-graph.atto": "src/operators.atto",
+        "atto-kafka-clone.atto": "src/controller/raft.atto",
+        "atto-orleans-demo.atto": "src/grains.atto",
+        "atto-event-sourcing.atto": "tip/stream.atto",
+        "atto-stdio-cli-demo.atto": "src/services.atto"
+      }
+    },
+    {
+      "id": "handle-state",
+      "area": "actors",
+      "spec": "decisions/2026-12-22-actor-hop-fences.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/contracts.atto",
+        "atto-pingora-clone.atto": "src/main.atto",
+        "atto-streaming-graph.atto": "src/operators.atto",
+        "atto-kafka-clone.atto": "src/controller/raft.atto",
+        "atto-orleans-demo.atto": "src/grains.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/stream.atto",
+        "atto-stdio-cli-demo.atto": "src/actor_pipeline.atto"
+      }
+    },
+    {
+      "id": "state-block",
+      "area": "actors",
+      "spec": "spec/05-actors-and-state.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/contracts.atto",
+        "atto-pingora-clone.atto": "src/main.atto",
+        "atto-streaming-graph.atto": "src/operators.atto",
+        "atto-kafka-clone.atto": "src/controller/raft.atto",
+        "atto-orleans-demo.atto": "src/grains.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/stream.atto",
+        "atto-stdio-cli-demo.atto": "src/actor_pipeline.atto"
+      }
+    },
+    {
+      "id": "init-block-take-init",
+      "area": "actors",
+      "spec": "language/actor-spawn-options-v1.md",
+      "count": 5,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-streaming-graph.atto": "src/operators.atto",
+        "atto-kafka-clone.atto": "src/broker.atto",
+        "atto-orleans-demo.atto": "src/grains.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto"
+      }
+    },
+    {
+      "id": "spawn-with-options",
+      "area": "actors",
+      "spec": "language/actor-spawn-options-v1.md",
+      "count": 6,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/directory.atto",
+        "atto-pingora-clone.atto": "src/main.atto",
+        "atto-streaming-graph.atto": "src/operators.atto",
+        "atto-kafka-clone.atto": "src/broker.atto",
+        "atto-orleans-demo.atto": "src/silo.atto",
+        "atto-saga-engine.atto": "tip/main.atto"
+      }
+    },
+    {
+      "id": "unary-request-reply",
+      "area": "actors",
+      "spec": "language/actor-job-envelope-v1.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/limits.atto",
+        "atto-streaming-graph.atto": "src/operators.atto",
+        "atto-kafka-clone.atto": "src/controller/raft.atto",
+        "atto-orleans-demo.atto": "src/grains.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/stream.atto",
+        "atto-stdio-cli-demo.atto": "src/capabilities.atto"
+      }
+    },
+    {
+      "id": "respond-with",
+      "area": "actors",
+      "spec": "language/actor-job-envelope-v1.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/limits.atto",
+        "atto-streaming-graph.atto": "src/operators.atto",
+        "atto-kafka-clone.atto": "src/controller/raft.atto",
+        "atto-orleans-demo.atto": "src/grains.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/stream.atto",
+        "atto-stdio-cli-demo.atto": "src/capabilities.atto"
+      }
+    },
+    {
+      "id": "detached-reply",
+      "area": "actors",
+      "spec": "language/actor-job-envelope-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-kafka-clone.atto": "src/partition/leader.atto",
+        "atto-orleans-demo.atto": "src/silo.atto"
+      }
+    },
+    {
+      "id": "send-to",
+      "area": "actors",
+      "spec": "spec/05-actors-and-state.md",
+      "count": 4,
+      "repos": {
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto",
+        "atto-streaming-graph.atto": "src/operators.atto",
+        "atto-kafka-clone.atto": "src/broker.atto",
+        "atto-orleans-demo.atto": "tests/scenarios/features.atto"
+      }
+    },
+    {
+      "id": "emit",
+      "area": "actors",
+      "spec": "language/declared-actor-pipe-signatures-v1.md",
+      "count": 4,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-streaming-graph.atto": "src/operators.atto",
+        "atto-event-sourcing.atto": "tip/stream.atto",
+        "atto-stdio-cli-demo.atto": "src/actor_pipeline.atto"
+      }
+    },
+    {
+      "id": "actor-pipe-graph",
+      "area": "actors",
+      "spec": "language/actor-pipe-port-contracts-v1.md",
+      "count": 3,
+      "repos": {
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto",
+        "atto-streaming-graph.atto": "src/main.atto",
+        "atto-stdio-cli-demo.atto": "src/actor_pipeline.atto"
+      }
+    },
+    {
+      "id": "lifecycle-bang",
+      "area": "actors",
+      "spec": "language/actor-lifecycle-bang-v1.md",
+      "count": 5,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-streaming-graph.atto": "src/main.atto",
+        "atto-kafka-clone.atto": "src/main.atto",
+        "atto-orleans-demo.atto": "src/grains.atto",
+        "atto-event-sourcing.atto": "tip/main.atto"
+      }
+    },
+    {
+      "id": "virtual-actor-get",
+      "area": "actors",
+      "spec": "spec/20-virtual-actors-directory-inspection.md",
+      "count": 2,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/directory.atto",
+        "atto-pingora-clone.atto": "tests/scenarios/features.atto"
+      }
+    },
+    {
+      "id": "pubsub-topic",
+      "area": "actors",
+      "spec": "language/actor-pubsub-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-streaming-graph.atto": "src/shapes.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto"
+      }
+    },
+    {
+      "id": "task-typed",
+      "area": "actors",
+      "spec": "language/typed-task-payload-sync-v1.md",
+      "count": 4,
+      "repos": {
+        "atto-streaming-graph.atto": "src/main.atto",
+        "atto-kafka-clone.atto": "src/broker.atto",
+        "atto-orleans-demo.atto": "src/main.atto",
+        "atto-stdio-cli-demo.atto": "src/tasks.atto"
+      }
+    },
+    {
+      "id": "do-nb",
+      "area": "actors",
+      "spec": "decisions/2026-12-22-suspension.md",
+      "count": 3,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/directory.atto",
+        "atto-streaming-graph.atto": "src/operators.atto",
+        "atto-kafka-clone.atto": "src/controller/raft.atto"
+      }
+    },
+    {
+      "id": "await",
+      "area": "actors",
+      "spec": "decisions/2026-12-22-suspension.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "guest/v0/main.atto",
+        "atto-streaming-graph.atto": "src/adapters.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto",
+        "atto-orleans-demo.atto": "src/grains.atto",
+        "atto-saga-engine.atto": "tip/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/main.atto",
+        "atto-stdio-cli-demo.atto": "src/capabilities.atto"
+      }
+    },
+    {
+      "id": "select-arm-policies",
+      "area": "actors",
+      "spec": "language/select-arm-policies-v1.md",
+      "count": 3,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/directory.atto",
+        "atto-pingora-clone.atto": "src/pool.atto",
+        "atto-streaming-graph.atto": "src/adapters.atto"
+      }
+    },
+    {
+      "id": "counted-select",
+      "area": "actors",
+      "spec": "language/counted-select-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-streaming-graph.atto": "src/adapters.atto",
+        "atto-kafka-clone.atto": "src/admin/topics.atto"
+      }
+    },
+    {
+      "id": "channel-io-direction",
+      "area": "actors",
+      "spec": "language/io-direction-shorthand-v1.md",
+      "count": 7,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/directory.atto",
+        "atto-pingora-clone.atto": "src/gap-fill.atto",
+        "atto-streaming-graph.atto": "bench/workload.atto",
+        "atto-kafka-clone.atto": "src/broker.atto",
+        "atto-orleans-demo.atto": "src/main.atto",
+        "atto-saga-engine.atto": "tip/main.atto",
+        "atto-event-sourcing.atto": "tip/main.atto"
+      }
+    },
+    {
+      "id": "channel-immediate-probe",
+      "area": "actors",
+      "spec": "spec/27-channel-immediate-probes.md",
+      "count": 2,
+      "repos": {
+        "atto-pingora-clone.atto": "src/pool.atto",
+        "atto-streaming-graph.atto": "src/adapters.atto"
+      }
+    },
+    {
+      "id": "postfix-channel-read",
+      "area": "actors",
+      "spec": "language/postfix-channel-read-expression-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-durable-objects.atto": "src/main.atto",
+        "atto-kafka-clone.atto": "src/broker.atto"
+      }
+    },
+    {
+      "id": "telemetry-span",
+      "area": "actors",
+      "spec": "spec/27-telemetry-source-identity-and-tracing.md",
+      "count": 8,
+      "repos": {
+        "atto-durable-objects.atto": "src/durable/counter.atto",
+        "atto-pingora-clone.atto": "src/main.atto",
+        "atto-streaming-graph.atto": "bench/workload.atto",
+        "atto-kafka-clone.atto": "src/broker.atto",
+        "atto-orleans-demo.atto": "src/main.atto",
+        "atto-saga-engine.atto": "tip/main.atto",
+        "atto-event-sourcing.atto": "tip/main.atto",
+        "atto-stdio-cli-demo.atto": "src/gap-fill.atto"
+      }
+    },
+    {
+      "id": "permissions-attribute",
+      "area": "actors",
+      "spec": "language/host-permissions-v1.md",
+      "count": 3,
+      "repos": {
+        "atto-durable-objects.atto": "src/main.atto",
+        "atto-pingora-clone.atto": "src/main.atto",
+        "atto-kafka-clone.atto": "src/main.atto"
+      }
+    },
+    {
+      "id": "event-sourcing-decide-apply",
+      "area": "actors",
+      "spec": "architecture/event-sourced-actors-v1.md",
+      "count": 2,
+      "repos": {
+        "atto-kafka-clone.atto": "src/transactions/coordinator.atto",
+        "atto-event-sourcing.atto": "tip/cart.atto"
+      }
+    }
+  ]
+}

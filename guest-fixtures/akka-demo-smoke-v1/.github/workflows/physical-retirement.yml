@@ -1,0 +1,27 @@
+name: Bounded physical retirement model
+on:
+  pull_request:
+    paths:
+      - 'formal/physical-retirement.mjs'
+      - '.github/workflows/physical-retirement.yml'
+permissions:
+  contents: read
+jobs:
+  model:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Execute exact bounded model
+        env:
+          EXPECTED: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          git rev-parse 'HEAD^{tree}'
+          sha256sum formal/physical-retirement.mjs
+          node --version
+          node formal/physical-retirement.mjs

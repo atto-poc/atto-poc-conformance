@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test evidence.test.mjs models.test.mjs
+      - run: node --test evidence.test.mjs models.test.mjs workload-runner.test.mjs
   formal:
     runs-on: ubuntu-latest
     timeout-minutes: 5

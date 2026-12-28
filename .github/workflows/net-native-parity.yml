@@ -10,7 +10,19 @@ jobs:
   net-native:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - fixture: net-balance
+            expected: '100'
+          - fixture: net-counter-boundary
+            expected: '2147483584'
+          - fixture: net-ledger-boundary
+            expected: '2147483647'
     env:
+      FIXTURE: ${{ matrix.fixture }}
+      EXPECTED_RESULT: ${{ matrix.expected }}
       COMPILER_SHA: 83f6f802ec950db02c9a4bf946f512c78f73e62e
       GUEST_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
@@ -32,11 +44,11 @@ jobs:
           test "$(git -C poc rev-parse HEAD)" = "$GUEST_SHA"
           echo "compiler_tree=$(git -C compiler rev-parse 'HEAD^{tree}')"
           echo "poc_tree=$(git -C poc rev-parse 'HEAD^{tree}')"
-          sha256sum poc/parity/net-balance.atto
+          sha256sum "poc/parity/$FIXTURE.atto"
           dotnet --info
       - name: Publish actual compiler and application NativeAOT
         working-directory: compiler
-        run: bash scripts/publish-linux.sh ../poc/parity/net-balance.atto artifacts/poc-parity
+        run: bash scripts/publish-linux.sh "../poc/parity/$FIXTURE.atto" artifacts/poc-parity
       - name: Execute native application and negative compiler check
         shell: bash
         run: |
@@ -47,7 +59,7 @@ jobs:
           bash verification/assert-linux-native-release.sh "$bin"
           bash verification/assert-linux-native-release.sh "$guest"
           timeout 30 "$guest" > "$RUNNER_TEMP/net.stdout"
-          printf '%s\n' 100 > "$RUNNER_TEMP/net.expected"
+          printf '%s\n' "$EXPECTED_RESULT" > "$RUNNER_TEMP/net.expected"
           diff -u "$RUNNER_TEMP/net.expected" "$RUNNER_TEMP/net.stdout"
           sha256sum "$bin" "$guest" "$RUNNER_TEMP/net.stdout"
           printf '%s\n' 'pub fnc main(): int { return missing_symbol; }' > "$RUNNER_TEMP/negative.atto"
@@ -56,4 +68,4 @@ jobs:
           test "$rc" = 1
           test -s "$RUNNER_TEMP/negative.stderr"
           test ! -e "$RUNNER_TEMP/negative.dll"
-          echo 'PASS .NET NativeAOT scalar balance and negative admission'
+          printf 'PASS .NET NativeAOT %s expected=%s and negative admission\n' "$FIXTURE" "$EXPECTED_RESULT"

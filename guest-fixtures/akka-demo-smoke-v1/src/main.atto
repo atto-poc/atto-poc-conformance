@@ -1,0 +1,68 @@
+// Serialized owner-local supervision reference; no actual actor scheduling.
+define class Worker as
+  let int generation = 1;
+  let int restarts = 0;
+  let int alive = 1;
+  let int pending = 0;
+  let int lastRequest = 0;
+  let int accepted = 0;
+  let int completed = 0;
+  let int dropped = 0;
+  pub fnc epoch(): int { return self.generation; }
+  pub fnc running(): int { return self.alive; }
+  pub fnc outstanding(): int { return self.pending; }
+  pub fnc successes(): int { return self.completed; }
+  pub fnc losses(): int { return self.dropped; }
+  pub fnc balanced(): bool {
+    if self.pending == 0; do return self.accepted == self.completed+self.dropped; fi
+    return self.accepted == self.completed+self.dropped+1;
+  }
+  pub submit(mut self Worker)(int token,int request): bool {
+    if self.alive == 0 || token != self.generation || self.pending != 0 || request <= self.lastRequest || request > 100; do return false; fi
+    self.lastRequest = request;
+    self.pending = request;
+    self.accepted = self.accepted+1;
+    return true;
+  }
+  pub finish(mut self Worker)(int token,int request): bool {
+    if self.alive == 0 || token != self.generation || self.pending == 0 || request != self.pending; do return false; fi
+    self.pending = 0;
+    self.completed = self.completed+1;
+    return true;
+  }
+  pub fail_worker(mut self Worker)(int token): bool {
+    if self.alive == 0 || token != self.generation; do return false; fi
+    if self.pending != 0; do
+      self.pending = 0;
+      self.dropped = self.dropped+1;
+    fi
+    if self.restarts == 2; do
+      self.alive = 0;
+    else
+      self.restarts = self.restarts+1;
+      self.generation = self.generation+1;
+    fi
+    return true;
+  }
+end
+fnc check(bool ok,String scenario): void {
+  if !ok; do rt fail(scenario); fi
+}
+pub fnc main(): void {
+  let mut left = new Worker();
+  let mut middle = new Worker();
+  let mut right = new Worker();
+  check(left.submit(1,1) && middle.submit(1,1) && right.submit(1,1), "initial requests");
+  check(!middle.submit(1,2) && middle.outstanding() == 1, "bounded admission");
+  check(middle.fail_worker(1) && middle.epoch() == 2 && middle.losses() == 1, "first restart");
+  check(!middle.finish(1,1) && !middle.fail_worker(1) && !middle.submit(1,2), "stale generation");
+  check(left.finish(1,1) && right.finish(1,1), "healthy siblings finish");
+  check(middle.submit(2,2) && middle.finish(2,2), "new generation");
+  check(!middle.finish(2,2) && !middle.submit(2,2), "duplicate request and completion");
+  check(middle.submit(2,3) && middle.fail_worker(2) && middle.epoch() == 3, "second restart");
+  check(middle.submit(3,4) && middle.fail_worker(3) && middle.running() == 0, "budget exhausted");
+  check(!middle.submit(3,5) && !middle.finish(3,4) && !middle.fail_worker(3), "terminal rejection");
+  check(left.successes() == 1 && right.successes() == 1 && left.epoch() == 1 && right.epoch() == 1, "sibling isolation");
+  check(middle.losses() == 3 && middle.successes() == 1 && middle.balanced() && left.balanced() && right.balanced(), "request conservation");
+  stdio.stdout.println("PASS akka-supervisor");
+}
