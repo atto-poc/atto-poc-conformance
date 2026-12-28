@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {verifyBoundaryCorpus} from "./bounded-counter-ledger-oracle.mjs";
 import {readFileSync,writeFileSync,mkdtempSync,rmSync} from "node:fs";
 import {join,resolve} from "node:path";
 import {tmpdir} from "node:os";
@@ -26,6 +27,7 @@ for(const r of extension){
   }
   corpus.push([r.expression,r.expected]);
 }
+corpus.push(...verifyBoundaryCorpus(JSON.parse(readFileSync(new URL("./bounded-counter-ledger-arithmetic.json",import.meta.url),"utf8"))));
 const dir=mkdtempSync(join(tmpdir(),"atto-arithmetic-"));
 const invoke=(cmd,args)=>{const r=spawnSync(cmd,args,{encoding:"utf8",timeout:30000,maxBuffer:1048576});assert.equal(r.error,undefined);return r;};
 function success(cmd,args){const r=invoke(cmd,args);assert.equal(r.status,0,r.stderr);return r.stdout;}

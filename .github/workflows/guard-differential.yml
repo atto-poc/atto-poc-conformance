@@ -1,0 +1,42 @@
+name: Deterministic signed guard differential
+on:
+  pull_request:
+    paths:
+      - 'parity/guard-differential.mjs'
+      - '.github/workflows/guard-differential.yml'
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - backend: forge
+            pin: c44e9931e0e07c95899f17ffed9a256a68c85b65
+          - backend: cranelift
+            pin: ec27ee707d2830b51613a48c27679c45f1b79aa7
+          - backend: js
+            pin: c7505d90dc3c2f8da14c01adf19fe4aaef8c78c0
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - env:
+          BACKEND: ${{ matrix.backend }}
+          PIN: ${{ matrix.pin }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          git init compiler
+          GIT_TERMINAL_PROMPT=0 git -C compiler fetch --depth=1 "https://github.com/atto-lang/atto-source.$BACKEND.git" "$PIN"
+          git -C compiler checkout --detach FETCH_HEAD
+          test "$(git -C compiler rev-parse HEAD)" = "$PIN"
+          case "$BACKEND" in
+            forge) cmake -S compiler -B compiler/build -DCMAKE_BUILD_TYPE=Release; cmake --build compiler/build --target forge_scalar --parallel 2 ;;
+            cranelift) cargo build --manifest-path compiler/Cargo.toml --locked --release --bin orescranelift ;;
+          esac
+          node parity/guard-differential.mjs "$BACKEND" "$PWD/compiler"

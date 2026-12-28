@@ -1,0 +1,32 @@
+// Bounded counter/ledger scalar projection. Real guest result must be 42.
+pub fnc increment_lane(int a): int {
+  if a >= 33554431 then return a; fi
+  return a + 1;
+}
+pub fnc join_lane(int a, int b): int {
+  if b < 0 then return a; fi
+  if b > 33554431 then return a; fi
+  if b > a then return b; fi
+  return a;
+}
+pub fnc main(): int {
+  if increment_lane(33554430) != 33554431 then return 1; fi
+  if increment_lane(33554431) != 33554431 then return 2; fi
+  if join_lane(33554430,33554431) != 33554431 then return 3; fi
+  if join_lane(33554431,33554432) != 33554431 then return 4; fi
+  if join_lane(33554431,-1) != 33554431 then return 5; fi
+  if join_lane(33554431,0) != 33554431 then return 6; fi
+  if 1*33554430 != 33554430 then return 7; fi
+  if 1*33554431 != 33554431 then return 8; fi
+  if 2*33554430 != 67108860 then return 9; fi
+  if 2*33554431 != 67108862 then return 10; fi
+  if 63*33554430 != 2113929090 then return 11; fi
+  if 63*33554431 != 2113929153 then return 12; fi
+  if 64*33554430 != 2147483520 then return 13; fi
+  if 64*33554431 != 2147483584 then return 14; fi
+  if (2147483647-2147483647)+(0+2147483647) != 2147483647 then return 15; fi
+  if (2147483646-2147483646)+(1+2147483646) != 2147483647 then return 16; fi
+  if (1-1)+(2147483646+1) != 2147483647 then return 17; fi
+  if (1073741824-1073741824)+(1073741823+1073741824) != 2147483647 then return 18; fi
+  return 42;
+}

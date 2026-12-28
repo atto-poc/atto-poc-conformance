@@ -1,4 +1,4 @@
-name: Nineteen unchanged Rust-Wasm application probes
+name: Nineteen unchanged project-v1 Rust-Wasm application probes
 on:
   pull_request:
     paths:
@@ -13,8 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      COMPILER_SHA: 2ac74249689f1129dc4e9b932a39b21b848d3ab8
-      COMPILER_TREE: 1af03dad888cd661f5f39af68401b222b4b3447e
+      COMPILER_SHA: 64f5d7cc8b372539266a62ee03f6cc04b8946994
       EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -63,11 +62,12 @@ jobs:
           GIT_TERMINAL_PROMPT=0 git -C "$compiler" fetch --depth=1 https://github.com/atto-lang/atto-source.rs.git "$COMPILER_SHA"
           git -C "$compiler" checkout --detach FETCH_HEAD
           test "$(git -C "$compiler" rev-parse HEAD)" = "$COMPILER_SHA"
-          test "$(git -C "$compiler" rev-parse 'HEAD^{tree}')" = "$COMPILER_TREE"
+          git -C "$compiler" rev-parse 'HEAD^{tree}'
+          test "$(git hash-object "$compiler/src/package_resolver.rs")" = b06012e47b1ae66cc0a3cf7d253cc1cd27092b8e
           rustc --version
           cargo --version
           node --version
-          (cd "$compiler"; cargo build --locked --release --bin attoc)
+          (cd "$compiler"; cargo build --locked --offline --release --bin attoc)
           sha256sum "$compiler/target/release/attoc"
       - name: Probe unchanged sources and execute admitted Wasm guests
         shell: bash
