@@ -1,0 +1,50 @@
+define class Flag as
+  let int revision = 0;
+  let int percentage = 0;
+  let bool enabled = false;
+
+  // Clients provide an already assigned, stable rollout bucket.
+  pub fnc allows(int bucket): bool {
+    return self.enabled && bucket >= 0 && bucket < self.percentage;
+  }
+
+  pub fnc update(int version, bool active, int rollout): bool {
+    if version <= self.revision || rollout < 0 || rollout > 100; do
+      return false;
+    fi
+    self.enabled = active;
+    self.percentage = rollout;
+    self.revision = version;
+    return true;
+  }
+
+  pub fnc version(): int {
+    return self.revision;
+  }
+end
+
+fnc exercise(): void {
+  let mut Flag client = new Flag();
+  let mut Flag other = new Flag();
+  check(!client.allows(0), "safe default");
+  check(client.update(1, true, 30), "initial rollout");
+  check(client.allows(0) && client.allows(29) && !client.allows(30), "strict bucket boundary");
+  check(!client.allows(-1) && !client.allows(100), "invalid buckets");
+  check(!client.update(2, true, 101) && client.version() == 1, "invalid rollout leaves revision intact");
+  check(client.update(3, true, 70), "apply later snapshot");
+  check(!client.update(2, false, 0) && !client.update(3, false, 0), "ignore stale and duplicate snapshots");
+  check(other.update(3, true, 70), "second client joins from current snapshot");
+  check(client.allows(69) && other.allows(69) && !other.allows(70), "clients agree at the same revision");
+  check(client.update(4, false, 70) && !client.allows(0), "disabled revision overrides rollout");
+}
+
+fnc check(bool condition, String scenario): void {
+  if !condition; do
+    rt fail(scenario);
+  fi
+}
+
+pub fnc main(): void {
+  exercise();
+  stdio.stdout.println("PASS feature-flags");
+}

@@ -1,0 +1,335 @@
+// Fixed DAG: x -> a; y -> b; a,b -> c. Bounded input, serialized updates.
+define class Cache as
+  let int x = 0;
+  let int y = 0;
+  let int a = 1;
+  let int b = 2;
+  let int c = 3;
+  let int work = 0;
+  pub fnc update(int nx,int ny): bool {
+    if nx < -1000 || nx > 1000 || ny < -1000 || ny > 1000; do return false; fi
+    val dx = nx != self.x;
+    val dy = ny != self.y;
+    self.work = 0;
+    if dx; do
+      self.x = nx;
+      self.a = nx*2+1;
+      self.work = self.work+1;
+    fi
+    if dy; do
+      self.y = ny;
+      self.b = ny*3+2;
+      self.work = self.work+1;
+    fi
+    if dx || dy; do
+      self.c = self.a+self.b;
+      self.work = self.work+1;
+    fi
+    return true;
+  }
+  pub fnc result(): int { return self.c; }
+  pub fnc recomputations(): int { return self.work; }
+  pub fnc consistent(): bool {
+    return self.a == self.x*2+1 && self.b == self.y*3+2 && self.c == self.a+self.b;
+  }
+end
+fnc check(bool condition,String scenario): void {
+  if !condition; do rt fail(scenario); fi
+}
+fnc exercise(): void {
+  let int x = -2;
+  let int cases = 0;
+  while x <= 2; do
+    let int y = -2;
+    while y <= 2; do
+      let int nx = -2;
+      while nx <= 2; do
+        let int ny = -2;
+        while ny <= 2; do
+          let mut Cache cache = new Cache();
+          check(cache.update(x,y) && cache.consistent(), "seed");
+          check(cache.update(nx,ny), "valid update");
+          check(cache.consistent() && cache.result() == nx*2+ny*3+3, "full recomputation equivalence");
+          let int expected = 0;
+          if x != nx; do expected = expected+1; fi
+          if y != ny; do expected = expected+1; fi
+          if expected > 0; do expected = expected+1; fi
+          check(cache.recomputations() == expected, "precise invalidation");
+          check(!cache.update(nx,1001) && cache.result() == nx*2+ny*3+3 && cache.recomputations() == expected, "invalid request atomic");
+          check(cache.update(nx,ny) && cache.recomputations() == 0 && cache.consistent(), "no-op reuse");
+          cases = cases+1;
+          ny = ny+1;
+        done
+        nx = nx+1;
+      done
+      y = y+1;
+    done
+    x = x+1;
+  done
+  check(cases == 625, "enumeration");
+}
+// Four-node dependency graph. Candidate edge must preserve acyclicity.
+// An edge points from prerequisite to dependent; graph edits are serialized.
+define class DependencyGraph as
+  let mut Array<int> edges = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
+  let mut Array<int> cachedBases = [0,0,0,0];
+  let mut Array<int> cachedValues = [0,0,0,0];
+  let bool cacheValid = true;
+  let int cacheWork = 0;
+  pub fnc has(int srcNode,int dstNode): bool {
+    if srcNode < 0 || srcNode >= 4 || dstNode < 0 || dstNode >= 4; do return false; fi
+    return self.edges.get(srcNode*4+dstNode) == 1;
+  }
+  pub fnc reaches(int srcNode,int dstNode): bool {
+    if srcNode < 0 || srcNode >= 4 || dstNode < 0 || dstNode >= 4; do return false; fi
+    if srcNode == dstNode; do return true; fi
+    if self.has(srcNode,dstNode); do return true; fi
+    let int i = 0;
+    while i < 4; do
+      if self.has(srcNode,i) && self.has(i,dstNode); do return true; fi
+      let int j = 0;
+      while j < 4; do
+        if self.has(srcNode,i) && self.has(i,j) && self.has(j,dstNode); do return true; fi
+        j = j+1;
+      done
+      i = i+1;
+    done
+    return false;
+  }
+  pub connect(mut self DependencyGraph)(int srcNode,int dstNode): bool {
+    if srcNode < 0 || srcNode >= 4 || dstNode < 0 || dstNode >= 4; do return false; fi
+    if self.reaches(dstNode,srcNode); do return false; fi
+    if !self.has(srcNode,dstNode); do
+      self.edges.set(srcNode*4+dstNode,1);
+      self.cacheValid = false;
+    fi
+    return true;
+  }
+  // Deterministic Kahn traversal: smallest ready node first.
+  // Return -1 for invalid positions or inconsistent cyclic graph.
+  pub fnc topological_at(int position): int {
+    if position < 0 || position >= 4; do return -1; fi
+    let bool emitted0 = false;
+    let bool emitted1 = false;
+    let bool emitted2 = false;
+    let bool emitted3 = false;
+    let int step = 0;
+    while step < 4; do
+      let int chosen = -1;
+      let int node = 0;
+      while node < 4; do
+        if !((node == 0 && emitted0) || (node == 1 && emitted1) || (node == 2 && emitted2) || (node == 3 && emitted3)); do
+          let bool ready = true;
+          let int pred = 0;
+          while pred < 4; do
+            val donePred = (pred == 0 && emitted0) || (pred == 1 && emitted1) || (pred == 2 && emitted2) || (pred == 3 && emitted3);
+            if self.has(pred,node) && !donePred; do ready = false; fi
+            pred = pred+1;
+          done
+          if ready && chosen == -1; do chosen = node; fi
+        fi
+        node = node+1;
+      done
+      if chosen == -1; do return -1; fi
+      if step == position; do return chosen; fi
+      if chosen == 0; do emitted0 = true; fi
+      if chosen == 1; do emitted1 = true; fi
+      if chosen == 2; do emitted2 = true; fi
+      if chosen == 3; do emitted3 = true; fi
+      step = step+1;
+    done
+    return -1;
+  }
+  // Mark changed input and all transitive dependents. Edge direction is prerequisite -> consumer.
+  pub fnc dirty(int changed,int node): bool {
+    return self.reaches(changed,node);
+  }
+  pub fnc dirty_count(int changed): int {
+    if changed < 0 || changed >= 4; do return -1; fi
+    let int count = 0;
+    let int node = 0;
+    while node < 4; do
+      if self.dirty(changed,node); do count = count+1; fi
+      node = node+1;
+    done
+    return count;
+  }
+  // A node value is its base plus the values of its immediate prerequisites.
+  // Bounds: four nodes, bases in [-100,100]. No live graph edits during evaluation.
+  pub fnc evaluate(Array<int> bases): Array<int> {
+    let mut Array<int> result = [0,0,0,0];
+    let int step = 0;
+    while step < 4; do
+      val node = self.topological_at(step);
+      let int value = bases.get(node);
+      let int pred = 0;
+      while pred < 4; do
+        if self.has(pred,node); do value = value+result.get(pred); fi
+        pred = pred+1;
+      done
+      result.set(node,value);
+      step = step+1;
+    done
+    return result;
+  }
+  // Reference selective-recomputation projection, not persistent caching:
+  // first computes a fresh old snapshot; precondition: only changed base differs.
+  // Caller supplies four bounded bases and serializes all graph edits.
+  pub fnc reevaluate(Array<int> oldBases,Array<int> newBases,int changed): Array<int> {
+    let mut Array<int> result = self.evaluate(oldBases);
+    let int step = 0;
+    while step < 4; do
+      val node = self.topological_at(step);
+      if self.dirty(changed,node); do
+        let int value = newBases.get(node);
+        let int pred = 0;
+        while pred < 4; do
+          if self.has(pred,node); do value = value+result.get(pred); fi
+          pred = pred+1;
+        done
+        result.set(node,value);
+      fi
+      step = step+1;
+    done
+    return result;
+  }
+  // Owned, serialized cache. Real graph edits invalidate it. No caller array loans.
+  pub update_base(mut self DependencyGraph)(int changed,int value): bool {
+    if changed < 0 || changed >= 4 || value < -100 || value > 100; do return false; fi
+    let bool rebuild = !self.cacheValid;
+    let bool altered = self.cachedBases.get(changed) != value;
+    self.cacheWork = 0;
+    if !rebuild && !altered; do return true; fi
+    self.cachedBases.set(changed,value);
+    let int step = 0;
+    while step < 4; do
+      val node = self.topological_at(step);
+      if rebuild || (altered && self.dirty(changed,node)); do
+        let int total = self.cachedBases.get(node);
+        let int pred = 0;
+        while pred < 4; do
+          if self.has(pred,node); do total = total+self.cachedValues.get(pred); fi
+          pred = pred+1;
+        done
+        self.cachedValues.set(node,total);
+        self.cacheWork = self.cacheWork+1;
+      fi
+      step = step+1;
+    done
+    self.cacheValid = true;
+    return true;
+  }
+  pub fnc cached_at(int node): int {
+    if !self.cacheValid || node < 0 || node >= 4; do return -1000000; fi
+    return self.cachedValues.get(node);
+  }
+  pub fnc cache_work(): int { return self.cacheWork; }
+  pub disconnect(mut self DependencyGraph)(int srcNode,int dstNode): bool {
+    if srcNode < 0 || srcNode >= 4 || dstNode < 0 || dstNode >= 4; do return false; fi
+    if self.has(srcNode,dstNode); do
+      self.edges.set(srcNode*4+dstNode,0);
+      self.cacheValid = false;
+    fi
+    return true;
+  }
+end
+fnc exercise_graph(): void {
+  let mut DependencyGraph g = new DependencyGraph();
+  check(g.connect(0,1) && g.connect(1,2) && g.connect(2,3), "chain");
+  check(g.reaches(0,3) && !g.reaches(3,0), "three-hop closure");
+  check(g.topological_at(0) == 0 && g.topological_at(1) == 1 && g.topological_at(2) == 2 && g.topological_at(3) == 3, "chain order");
+  check(!g.connect(3,0) && !g.has(3,0), "cycle rejected atomically");
+  check(!g.connect(1,1) && !g.has(1,1), "self cycle rejected");
+  check(g.connect(0,1), "duplicate edge");
+  check(g.disconnect(1,2) && !g.reaches(0,3), "dependency removal");
+  check(g.connect(3,0) && g.reaches(2,1), "new acyclic ordering");
+  check(g.topological_at(0) == 2 && g.topological_at(1) == 3 && g.topological_at(2) == 0 && g.topological_at(3) == 1, "new topological order");
+  check(g.topological_at(-1) == -1 && g.topological_at(4) == -1, "invalid order index");
+  check(!g.connect(1,2) && !g.has(1,2), "cycle after reorder rejected");
+  check(!g.connect(-1,2) && !g.disconnect(0,4), "invalid indices");
+  let int a = 0;
+  let int cases = 0;
+  while a < 4; do
+    let int b = 0;
+    while b < 4; do
+      let mut DependencyGraph fresh = new DependencyGraph();
+      if a == b; do
+        check(!fresh.connect(a,b), "no self edge");
+      else
+        check(fresh.connect(a,b) && !fresh.connect(b,a), "two-edge cycle rejected");
+        check(fresh.disconnect(a,b) && fresh.connect(b,a), "reverse after remove");
+        let int rankA = -1;
+        let int rankB = -1;
+        let int k = 0;
+        while k < 4; do
+          val selected = fresh.topological_at(k);
+          if selected == a; do rankA = k; fi
+          if selected == b; do rankB = k; fi
+          k = k+1;
+        done
+        check(rankB >= 0 && rankB < rankA, "prerequisite scheduled first");
+      fi
+      cases = cases+1;
+      b = b+1;
+    done
+    a = a+1;
+  done
+  check(cases == 16, "pair enumeration");
+}
+
+fnc exercise_invalidation(): void {
+  let mut DependencyGraph g = new DependencyGraph();
+  check(g.connect(0,1) && g.connect(0,2) && g.connect(1,3) && g.connect(2,3), "diamond graph");
+  check(g.dirty_count(0) == 4 && g.dirty_count(1) == 2 && g.dirty_count(3) == 1, "transitive invalidation");
+  check(g.dirty_count(-1) == -1 && g.dirty_count(4) == -1, "invalid changed node");
+  let int changed = 0;
+  let int cases = 0;
+  while changed < 4; do
+    let int delta = -3;
+    while delta <= 3; do
+      let mut Array<int> oldBases = [1,2,3,4];
+      let mut Array<int> newBases = [1,2,3,4];
+      newBases.set(changed,newBases.get(changed)+delta);
+      let mut Array<int> oracleBases = [1,2,3,4];
+      oracleBases.set(changed,oracleBases.get(changed)+delta);
+      val expected = g.evaluate(oracleBases);
+      val actual = g.reevaluate(oldBases,newBases,changed);
+      let int node = 0;
+      while node < 4; do
+        check(actual.get(node) == expected.get(node), "selective equivalence");
+        node = node+1;
+      done
+      cases = cases+1;
+      delta = delta+1;
+    done
+    changed = changed+1;
+  done
+  check(cases == 28, "invalidation enumeration");
+  check(g.disconnect(1,3) && g.disconnect(2,3) && g.dirty_count(0) == 3 && !g.dirty(0,3), "removed dependency not invalidated");
+}
+
+fnc exercise_cache(): void {
+  let mut DependencyGraph g = new DependencyGraph();
+  check(g.cached_at(0) == 0 && g.cached_at(3) == 0, "initial cache");
+  check(g.connect(0,1) && g.connect(0,2) && g.connect(1,3) && g.connect(2,3), "cache diamond");
+  check(g.cached_at(0) == -1000000, "stale read rejected");
+  check(!g.update_base(0,101) && g.cached_at(0) == -1000000, "invalid update retains stale status");
+  check(g.update_base(0,2) && g.cache_work() == 4 && g.cached_at(3) == 4, "full rebuild");
+  check(g.update_base(1,3) && g.cache_work() == 2 && g.cached_at(3) == 7, "reuse unaffected branch");
+  check(g.update_base(2,-1) && g.cache_work() == 2 && g.cached_at(3) == 6, "negative input");
+  check(g.update_base(2,-1) && g.cache_work() == 0 && g.cached_at(3) == 6, "no-op reuse");
+  check(g.connect(0,1) && g.cached_at(3) == 6, "duplicate edit retains cache");
+  check(!g.connect(3,0) && g.cached_at(3) == 6, "rejected cycle retains cache");
+  check(g.disconnect(1,3) && g.cached_at(3) == -1000000, "edge removal invalidates");
+  check(g.update_base(2,-1) && g.cache_work() == 4 && g.cached_at(3) == 1, "rebuild after edit");
+  check(g.disconnect(1,3) && g.cached_at(3) == 1, "no-op removal retains cache");
+  check(!g.update_base(-1,0) && g.cached_at(3) == 1, "invalid index atomic");
+}
+
+pub fnc main(): void {
+  exercise();
+  exercise_graph();
+  exercise_invalidation();
+  exercise_cache();
+  stdio.stdout.println("PASS incremental-compute");
+}

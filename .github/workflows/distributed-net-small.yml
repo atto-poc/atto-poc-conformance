@@ -1,0 +1,70 @@
+name: NativeAOT distributed reduced scalar qualification
+on:
+  pull_request:
+    paths:
+      - 'parity/distributed-corpus/**'
+      - '.github/workflows/distributed-net-small.yml'
+permissions:
+  contents: read
+jobs:
+  net:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build pinned compiler and derive bounded cases
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          node parity/distributed-corpus/generate-net-probes.mjs
+          test "$(find probes -maxdepth 1 -name '*.atto' | wc -l)" = 7
+          test "$(find probes -maxdepth 1 -name '*.mut' | wc -l)" = 7
+          git init compiler
+          GIT_TERMINAL_PROMPT=0 git -C compiler fetch --depth=1 https://github.com/atto-lang/atto-source.net.git 622f5cdc2fce293d357d9a9a53b5c8ea824e3300
+          git -C compiler checkout --detach FETCH_HEAD
+          test "$(git -C compiler rev-parse HEAD)" = 622f5cdc2fce293d357d9a9a53b5c8ea824e3300
+          cd compiler
+          dotnet publish compiler/Ores.Net.Compiler/Ores.Net.Compiler.csproj -c Release -r linux-x64 -o artifacts/compiler/linux-x64 -warnaserror
+          bash verification/assert-linux-native-release.sh artifacts/compiler/linux-x64/oresnet
+      - name: Compile publish and execute every reduced probe and mutation
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          cd compiler
+          bin="$PWD/artifacts/compiler/linux-x64/oresnet"
+          gen="$PWD/artifacts/generated/linux-x64/OresGenerated.dll"
+          host=host/Ores.Net.NativeHost/Ores.Net.NativeHost.csproj
+          mkdir -p "$(dirname "$gen")"
+          for file in "$root"/probes/*.atto; do
+            for kind in baseline mutation; do
+              src="$file"
+              expected=42
+              if [[ "$kind" == mutation ]]; then
+                cp "${file%.atto}.mut" "$RUNNER_TEMP/mutation.atto"
+                src="$RUNNER_TEMP/mutation.atto"
+                expected="$(sed -n 's/.*then return \([12]\); fi$/\1/p' "$src" | tail -n1)"
+                [[ "$expected" == 1 || "$expected" == 2 ]]
+              fi
+              rm -f "$gen"
+              "$bin" compile "$src" --out "$gen"
+              test -s "$gen"
+              dotnet restore "$host" -r linux-x64 "-p:GeneratedAssembly=$gen" >/dev/null
+              dotnet clean "$host" -c Release -r linux-x64 "-p:GeneratedAssembly=$gen" >/dev/null
+              rm -rf artifacts/probe
+              dotnet publish "$host" -c Release -r linux-x64 -o artifacts/probe "-p:GeneratedAssembly=$gen" -warnaserror >/dev/null
+              bash verification/assert-linux-native-release.sh artifacts/probe/oreslang-app >/dev/null
+              got="$(artifacts/probe/oreslang-app)"
+              test "$got" = "$expected"
+              echo "PASS net $(basename "$file") $kind result=$got"
+            done
+          done
+          printf '%s\n' 'pub fnc main(): int { return missing_symbol; }' > "$RUNNER_TEMP/bad.atto"
+          rc=0; "$bin" compile "$RUNNER_TEMP/bad.atto" --out "$RUNNER_TEMP/bad.dll" >"$RUNNER_TEMP/bad.log" 2>&1 || rc=$?
+          test "$rc" -ne 0; test "$rc" -lt 126; test -s "$RUNNER_TEMP/bad.log"; test ! -e "$RUNNER_TEMP/bad.dll"
+          echo 'PASS net negative unbound source'

@@ -1,0 +1,81 @@
+// Fixed graph: A and B feed Sum; A feeds Double; both feed Total.
+define class Sheet as
+  let int left = 2;
+  let int right = 3;
+  let int pairSum = 5;
+  let int doubled = 4;
+  let int total = 9;
+  let int recalculated = 0;
+
+  pub fnc set_input(int cell, int value): bool {
+    let int nextLeft = self.left;
+    let int nextRight = self.right;
+    let int nextDoubled = self.doubled;
+    let int affected = 2;
+    if cell == 0; do
+      if self.left == value; do
+        self.recalculated = 0;
+        return true;
+      fi
+      nextLeft = value;
+      nextDoubled = value * 2;
+      affected = 3;
+    elif cell == 1; do
+      if self.right == value; do
+        self.recalculated = 0;
+        return true;
+      fi
+      nextRight = value;
+    else
+      return false;
+    fi
+    val nextSum = nextLeft + nextRight;
+    val nextTotal = nextSum + nextDoubled;
+    self.left = nextLeft;
+    self.right = nextRight;
+    self.doubled = nextDoubled;
+    self.pairSum = nextSum;
+    self.total = nextTotal;
+    self.recalculated = affected;
+    return true;
+  }
+
+  pub fnc sum(): int {
+    return self.pairSum;
+  }
+
+  pub fnc result(): int {
+    return self.total;
+  }
+
+  pub fnc reference(): int {
+    return (self.left + self.right) + self.left * 2;
+  }
+
+  pub fnc changed_formulas(): int {
+    return self.recalculated;
+  }
+end
+
+fnc exercise(): void {
+  let mut Sheet sheet = new Sheet();
+  check(sheet.result() == 9 && sheet.result() == sheet.reference(), "initial formula values");
+  check(sheet.set_input(1, 10), "edit second input");
+  check(sheet.result() == 16 && sheet.result() == sheet.reference(), "incremental result matches full recomputation");
+  check(sheet.changed_formulas() == 2 && sheet.sum() == 12, "independent formula stays cached");
+  check(sheet.set_input(0, 5), "edit shared input");
+  check(sheet.changed_formulas() == 3 && sheet.result() == 25 && sheet.result() == sheet.reference(), "recompute both branches");
+  check(sheet.set_input(0, 5) && sheet.changed_formulas() == 0, "unchanged input skips recalculation");
+  check(!sheet.set_input(2, 100) && sheet.result() == 25, "formula cells are read-only");
+}
+
+fnc check(bool condition, String scenario): void {
+  if !condition; do
+    rt fail(scenario);
+  fi
+}
+
+pub fnc main(): void {
+  exercise();
+  stdio.stdout.println("PASS spreadsheet");
+}

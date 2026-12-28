@@ -1,0 +1,75 @@
+define class TokenBucket as
+  let int capacity = 0;
+  let int available = 0;
+  let int lastTick = 0;
+
+  constructor(int size) {
+    if size <= 0; do
+      rt fail("capacity must be positive");
+    fi
+    self.capacity = size;
+    self.available = size;
+  }
+
+  // One token per tick. Bound the refill before adding it.
+  pub fnc allow(int now, int cost): bool {
+    if now < self.lastTick || cost <= 0 || cost > self.capacity; do
+      return false;
+    fi
+    val elapsed = now - self.lastTick;
+    val room = self.capacity - self.available;
+    if elapsed >= room; do
+      self.available = self.capacity;
+    else
+      self.available = self.available + elapsed;
+    fi
+    self.lastTick = now;
+    if cost > self.available; do
+      return false;
+    fi
+    self.available = self.available - cost;
+    return true;
+  }
+
+  pub fnc balance(): int {
+    return self.available;
+  }
+end
+
+fnc exercise(): void {
+  let mut TokenBucket quota = new TokenBucket(4);
+  check(!quota.allow(0, 0) && !quota.allow(0, 5), "invalid costs");
+  check(quota.allow(0, 3), "initial burst");
+  check(!quota.allow(0, 2) && quota.balance() == 1, "denial preserves available tokens");
+  check(quota.allow(1, 2) && quota.balance() == 0, "one tick refills one token");
+  check(!quota.allow(0, 1), "reject regressed clock");
+  check(!quota.allow(1, 1), "same tick adds no tokens");
+  check(quota.allow(100, 4) && quota.balance() == 0, "long idle refill caps at capacity");
+  check(!quota.allow(100, 1), "capped balance");
+}
+
+fnc check(bool condition, String scenario): void {
+  if !condition; do
+    rt fail(scenario);
+  fi
+}
+
+fnc exercise_partition(): void {
+  let mut TokenBucket left = new TokenBucket(3);
+  let mut TokenBucket right = new TokenBucket(3);
+  check(left.allow(0,3) && left.balance() == 0, "left initial budget");
+  check(right.balance() == 3 && right.allow(0,2), "independent right budget");
+  check(!left.allow(0,1) && right.balance() == 1, "left denial isolates right");
+  check(left.allow(2,2) && left.balance() == 0, "left refill");
+  check(!left.allow(1,1) && left.balance() == 0, "left clock regression");
+  check(right.allow(1,2) && right.balance() == 0, "right independent clock");
+  check(!right.allow(100,4) && right.balance() == 0, "invalid cost does not refill");
+  check(right.allow(2,1) && right.balance() == 0, "invalid request preserves clock");
+  check(left.allow(100,3) && !left.allow(100,1), "saturated refill");
+}
+
+pub fnc main(): void {
+  exercise();
+  exercise_partition();
+  stdio.stdout.println("PASS ratelimiter");
+}

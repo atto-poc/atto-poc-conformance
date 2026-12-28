@@ -1,0 +1,73 @@
+define class EventQueue as
+  let mut Array<int> timestamps = new Array<int>();
+  let mut Array<int> eventIds = new Array<int>();
+  let mut Array<int> pending = new Array<int>();
+  let int clock = 0;
+
+  pub schedule(mut self EventQueue)(int when, int eventId): bool {
+    if when < self.clock || eventId <= 0; do
+      return false;
+    fi
+    self.timestamps.add(when);
+    self.eventIds.add(eventId);
+    self.pending.add(1);
+    return true;
+  }
+
+  pub step(mut self EventQueue)(): int {
+    let int selected = -1;
+    let int earliest = 0;
+    let int slot = 0;
+    while slot < self.eventIds.size; do
+      val when = self.timestamps.get(slot);
+      if self.pending.get(slot) == 1 && (selected < 0 || when < earliest); do
+        selected = slot;
+        earliest = when;
+      fi
+      slot = slot + 1;
+    done
+    if selected < 0; do
+      return 0;
+    fi
+    self.pending.set(selected, 0);
+    self.clock = earliest;
+    return self.eventIds.get(selected);
+  }
+
+  pub fnc now(): int {
+    return self.clock;
+  }
+end
+
+fnc run_scenario(): int {
+  let mut EventQueue queue = new EventQueue();
+  check(queue.schedule(8, 1), "late arrival");
+  check(queue.schedule(3, 2) && queue.schedule(3, 3), "simultaneous arrivals");
+  val first = queue.step();
+  check(first == 2 && queue.now() == 3, "stable ordering at virtual tick 3");
+  check(!queue.schedule(2, 4), "cannot schedule in the past");
+  check(queue.schedule(queue.now(), 4), "schedule follow-up at current tick");
+  val second = queue.step();
+  val third = queue.step();
+  val fourth = queue.step();
+  check(second == 3 && third == 4 && fourth == 1, "process in time and insertion order");
+  check(queue.now() == 8 && queue.step() == 0, "final timestamp and empty queue");
+  return first * 1000 + second * 100 + third * 10 + fourth;
+}
+
+fnc exercise(): void {
+  val firstRun = run_scenario();
+  val secondRun = run_scenario();
+  check(firstRun == secondRun && firstRun == 2341, "deterministic event trace");
+}
+
+fnc check(bool condition, String scenario): void {
+  if !condition; do
+    rt fail(scenario);
+  fi
+}
+
+pub fnc main(): void {
+  exercise();
+  stdio.stdout.println("PASS discrete-event-simulation");
+}

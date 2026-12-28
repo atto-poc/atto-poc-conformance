@@ -1,0 +1,73 @@
+define class Seat as
+  let int holdId = 0;
+  let int nextId = 1;
+  let int expiresAt = 0;
+  let int clock = 0;
+  let bool confirmed = false;
+
+  // Every operation uses the same monotonic clock. The expiry boundary
+  // is inclusive, so the hold is already gone at exactly expiresAt.
+  fnc advance(int now): bool {
+    if now < self.clock; do
+      return false;
+    fi
+    self.clock = now;
+    if !self.confirmed && self.holdId != 0 && now >= self.expiresAt; do
+      self.holdId = 0;
+    fi
+    return true;
+  }
+
+  pub fnc hold(int now, int duration): int {
+    if !self.advance(now) || duration <= 0 || self.holdId != 0; do
+      return 0;
+    fi
+    val expiry = now + duration;
+    val token = self.nextId;
+    self.nextId = token + 1;
+    self.expiresAt = expiry;
+    self.holdId = token;
+    return token;
+  }
+
+  pub fnc confirm(int token, int now): bool {
+    if !self.advance(now) || token <= 0 || token != self.holdId; do
+      return false;
+    fi
+    self.confirmed = true;
+    return true;
+  }
+
+  pub fnc cancel(int token, int now): bool {
+    if !self.advance(now) || self.confirmed || token <= 0 || token != self.holdId; do
+      return false;
+    fi
+    self.holdId = 0;
+    return true;
+  }
+end
+
+fnc exercise(): void {
+  let mut Seat seat = new Seat();
+  val first = seat.hold(2, 5);
+  check(first > 0 && seat.hold(6, 1) == 0, "competing hold denied");
+  check(!seat.confirm(first, 7), "hold expires at its deadline");
+  val second = seat.hold(7, 5);
+  check(second > first && !seat.cancel(first, 8), "stale token cannot free new hold");
+  check(seat.cancel(second, 8), "owner can release hold");
+  val third = seat.hold(8, 2);
+  check(!seat.confirm(third, 7), "reject clock regression");
+  check(seat.confirm(third, 9) && seat.confirm(third, 9), "confirmation is idempotent");
+  check(!seat.cancel(third, 9) && seat.hold(20, 3) == 0, "confirmed seat remains unavailable");
+}
+
+fnc check(bool condition, String scenario): void {
+  if !condition; do
+    rt fail(scenario);
+  fi
+}
+
+pub fnc main(): void {
+  exercise();
+  stdio.stdout.println("PASS reservation-system");
+}

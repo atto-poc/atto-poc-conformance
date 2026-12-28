@@ -1,0 +1,93 @@
+define class Warehouse as
+  let mut Array<int> available = [10, 4];
+  let mut Array<int> held = [0, 0];
+  let mut Array<int> shipped = [0, 0];
+  let mut Array<int> ids = new Array<int>();
+  let mut Array<int> items = new Array<int>();
+  let mut Array<int> amounts = new Array<int>();
+  let mut Array<int> open = new Array<int>();
+
+  fnc find(int id): int {
+    let int index = 0;
+    while index < self.ids.size; do
+      if self.ids.get(index) == id; do
+        return index;
+      fi
+      index = index + 1;
+    done
+    return -1;
+  }
+
+  pub reserve(mut self Warehouse)(int id, int item, int amount): bool {
+    if id <= 0 || item < 0 || item >= self.available.size || amount <= 0 || self.find(id) >= 0; do
+      return false;
+    fi
+    val int stock = self.available.get(item);
+    if stock < amount; do
+      return false;
+    fi
+    self.available.set(item, stock - amount);
+    self.held.set(item, self.held.get(item) + amount);
+    self.ids.add(id);
+    self.items.add(item);
+    self.amounts.add(amount);
+    self.open.add(1);
+    return true;
+  }
+
+  pub settle(mut self Warehouse)(int id, bool ship): bool {
+    val int index = self.find(id);
+    if index < 0; do
+      return false;
+    fi
+    if self.open.get(index) == 0; do
+      return false;
+    fi
+    val int item = self.items.get(index);
+    val int amount = self.amounts.get(index);
+    if ship; do
+      self.shipped.set(item, self.shipped.get(item) + amount);
+    else
+      self.available.set(item, self.available.get(item) + amount);
+    fi
+    self.held.set(item, self.held.get(item) - amount);
+    self.open.set(index, 0);
+    return true;
+  }
+
+  pub fnc free_stock(int item): int {
+    return self.available.get(item);
+  }
+
+  pub fnc reserved_stock(int item): int {
+    return self.held.get(item);
+  }
+
+  pub fnc shipments(int item): int {
+    return self.shipped.get(item);
+  }
+end
+
+fnc exercise(): void {
+  let mut Warehouse stock = new Warehouse();
+  check(stock.reserve(1, 0, 6), "reserve six from first SKU");
+  check(!stock.reserve(2, 0, 5), "reject overselling");
+  check(stock.reserve(2, 1, 4), "second SKU has independent capacity");
+  check(!stock.reserve(1, 0, 1), "reject duplicate hold ID");
+  check(stock.settle(1, false) && stock.free_stock(0) == 10, "release restores sellable stock");
+  check(stock.reserve(3, 0, 8) && stock.settle(3, true), "ship an allocation");
+  check(!stock.settle(3, true) && !stock.settle(3, false), "closed allocations cannot settle again");
+  check(stock.free_stock(0) == 2 && stock.reserved_stock(0) == 0 && stock.shipments(0) == 8, "first SKU stock reconciles");
+  check(stock.free_stock(1) == 0 && stock.reserved_stock(1) == 4 && stock.shipments(1) == 0, "second SKU remains reserved");
+}
+
+fnc check(bool condition, String scenario): void {
+  if !condition; do
+    rt fail(scenario);
+  fi
+}
+
+pub fnc main(): void {
+  exercise();
+  stdio.stdout.println("PASS inventory-system");
+}
