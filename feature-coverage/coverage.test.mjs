@@ -40,3 +40,17 @@ test("stripping preserves line structure", () => {
   assert.equal(v.code.split("\n").length, source.split("\n").length);
   assert.equal(v.code.length, source.length);
 });
+
+test("lifetime coverage requires a generic binder and matching named use", () => {
+  const relation = compile(FEATURES.find(f => f.id === "lifetime-relation"));
+  for (const keyword of ["lt!", "lifetime!"]) {
+    const matches = source => relation.test(views(source).code);
+    assert.ok(matches(`fnc get<${keyword} region>(Borrow<T, lt = region> x): Borrow<T, lt=region> { return x; }`));
+    for (const gap of ["", " "]) {
+      assert.ok(!matches(`${keyword}${gap}(line, result);`));
+    }
+    assert.ok(!matches(`fnc f<T, ${keyword} a>(Borrow<T, lt=ab> x) {}`));
+    assert.ok(!matches(`fnc f<${keyword} a>() {} fnc g(Borrow<T, lt=a> y) {}`));
+    assert.ok(!matches(`fnc f<${keyword} a>() /* lt=a */ {}`));
+  }
+});

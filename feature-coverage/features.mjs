@@ -189,7 +189,7 @@ export const FEATURES = [
   {id: "drop-bang", area: "ownership", spec: "decisions/2026-12-22-drop-cleanup-ordering.md", pattern: String.raw`\bdrop!\s+\w`, example: "drop! ticket;"},
   {id: "mut-callsite-loan", area: "ownership", spec: "language/implicit-argument-borrow-v1.md", pattern: String.raw`[(,]\s*mut\s+[a-z_]\w*\s*[,)]`, example: "f(mut ledger, x)"},
   {id: "ownership-bang-intrinsics", area: "ownership", spec: "language/ownership-vocabulary-v1.md", pattern: String.raw`\b(deref|unref|freeze|pin|weak|move)!\s*[\w(]`, example: "freeze! cache"},
-  {id: "lifetime-relation", area: "ownership", spec: "spec/27-inferred-lifetimes.md", pattern: String.raw`\blt!\s*[\w(]`, example: "lt!(owner, result)"},
+  {id: "lifetime-relation", area: "ownership", spec: "spec/27-inferred-lifetimes.md", pattern: String.raw`[<,]\s*(?:lt|lifetime)!\s+([A-Za-z_]\w*)\s*(?=[,>])[^{};]*?\blt\s*=\s*\1\b`, example: "fnc identity<T, lt! a>(Borrow<T, lt=a> x): Borrow<T, lt=a> { return x; }"},
   {id: "macro-expand", area: "ownership", spec: "language/macro-invocation-expand-bang-v1.md", pattern: String.raw`\bexpand!\s`, example: "expand! dbg(x)"},
   {id: "type-query", area: "ownership", spec: "language/return-type-queries-and-inference-v1.md", pattern: String.raw`\btypeof!\s*[\w(]`, example: "typeof!(x)"},
 
