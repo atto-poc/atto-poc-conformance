@@ -10,6 +10,9 @@ on:
     paths:
       - 'feature-coverage/**'
       - '.github/workflows/feature-coverage.yml'
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -19,7 +22,43 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: atto-lang/atto-spec
+          path: atto-spec
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      # Every example matches, no negative matches, and every spec citation
+      # names a document (and grammar production) that exists on atto-spec main.
       - run: node --test feature-coverage/coverage.test.mjs
+        env:
+          ATTO_SPEC_DIR: atto-spec
+
+  # The gate itself, against the eight demo repositories' main branches. Not on
+  # pull requests: a demo repository's uses land through its own pull requests.
+  gate:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out the demo repositories
+        run: |
+          for repo in atto-durable-objects.atto atto-pingora-clone.atto atto-streaming-graph.atto \
+                      atto-kafka-clone.atto atto-orleans-demo.atto atto-saga-engine.atto \
+                      atto-event-sourcing.atto atto-stdio-cli-demo.atto; do
+            git clone --quiet --depth 1 "https://github.com/atto-poc/${repo}.git" "demos/${repo}"
+          done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Every feature is used by at least two repositories
+        run: |
+          node feature-coverage/coverage.mjs --min 2 --md coverage.md demos/*
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: feature-coverage-report
+          path: coverage.md
+          if-no-files-found: ignore

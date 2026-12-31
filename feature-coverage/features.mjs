@@ -13,6 +13,62 @@
 //   pattern  JavaScript regular expression source, matched per file
 //   example  a snippet the pattern MUST match (checked by coverage.test.mjs)
 
+// --- checks a regular expression cannot express ----------------------------------------
+// Each takes the selected view (and the untouched source) and returns the
+// offset of the first use, or -1.
+
+// A block comment opened inside another one. Only code counts: `/*` inside a
+// line comment or a string does not open anything.
+function nestedBlockComment(_view, source) {
+  let depth = 0;
+  for (let i = 0; i < source.length; i++) {
+    const two = source.slice(i, i + 2);
+    if (depth === 0 && two === "//") { while (i < source.length && source[i] !== "\n") i++; continue; }
+    if (depth === 0 && source[i] === '"') {
+      i++;
+      while (i < source.length && source[i] !== '"' && source[i] !== "\n") i += source[i] === "\\" ? 2 : 1;
+      continue;
+    }
+    if (two === "/*") { depth++; if (depth === 2) return i; i++; continue; }
+    if (depth > 0 && two === "*/") { depth--; i++; }
+  }
+  return -1;
+}
+
+// Count the formals of a parameter list, ignoring commas nested in (), <>, [].
+function arity(params) {
+  if (!params.trim()) return 0;
+  let n = 1, level = 0;
+  for (const c of params) {
+    if ("(<[".includes(c)) level++;
+    else if (")>]".includes(c)) level--;
+    else if (c === "," && level === 0) n++;
+  }
+  return n;
+}
+
+// Definitions (with a body, not `;`-terminated declarations) that `head`
+// matches, grouped by name and by the enclosing `define`. Returns the first
+// definition whose name already has a definition of another arity.
+function overloadByArity(view, head) {
+  const re = new RegExp(head + String.raw`\s*\(((?:[^()]|\([^()]*\))*)\)`, "g");
+  const seen = new Map();
+  for (let m; (m = re.exec(view));) {
+    const rest = view.slice(re.lastIndex, re.lastIndex + 400);
+    const end = rest.search(/[{;]|::|\bbegin\b/);
+    if (end < 0 || rest[end] === ";") continue;
+    const scope = view.slice(0, m.index).lastIndexOf("define ");
+    const name = m.length > 2 ? m[1] : "constructor";
+    const key = `${scope}:${name}`;
+    const n = arity(m[m.length - 1]);
+    if (!seen.has(key)) seen.set(key, new Set());
+    const arities = seen.get(key);
+    if (arities.size && !arities.has(n)) return m.index;
+    arities.add(n);
+  }
+  return -1;
+}
+
 export const FEATURES = [
   // --- imports and modules -----------------------------------------------------------
   {id: "import-namespace-default", area: "imports", spec: "language/static-imports-v2.md", pattern: String.raw`\bimport\s+[a-z_]\w*\s+from\s+[A-Za-z_+]`, example: "import stdio from std.io;"},
@@ -59,9 +115,9 @@ export const FEATURES = [
   {id: "pattern-enum", area: "declarations", spec: "language/pattern-enums-v1.md", pattern: String.raw`\b[A-Z]\w*\s*->\s*on\s+(<|>|<=|>=|_|\d)`, example: "  Negative -> on < 0"},
   {id: "record-decl", area: "declarations", spec: "grammar/grammar.ebnf record_decl", pattern: String.raw`\bdefine\s+(pub\s+)?record\s+\w+`, example: "define record Route as {"},
   {id: "define-const", area: "declarations", spec: "language/compile-time-constants-v1.md", pattern: String.raw`\bdefine\s+(pub\s+)?const\s+\w+`, example: "define pub const MAX: int = 3;"},
-  {id: "constructor-overload", area: "declarations", spec: "spec/27-aot-overloads-nested-and-binary-patterns.md", pattern: String.raw`constructor\([^)]*\)[\s\S]{0,400}?constructor\(`, example: "constructor(int a) {}\nconstructor() { self(1); }"},
+  {id: "constructor-overload", area: "declarations", spec: "spec/27-aot-overloads-nested-and-binary-patterns.md", check: (v) => overloadByArity(v, String.raw`\bconstructor`), example: "define class A as\n  constructor(int a) { }\n  constructor() { self(1); }\nend", negatives: ["define class A as constructor(int a) { } end\ndefine class B as constructor() { } end", "define class A as constructor(int a) { } constructor(int b) { } end"]},
   {id: "constructor-chaining", area: "declarations", spec: "spec/27-aot-overloads-nested-and-binary-patterns.md", pattern: String.raw`\bself\(`, example: "constructor() { self(1048576); }"},
-  {id: "fnc-overload-arity", area: "declarations", spec: "spec/27-aot-overloads-nested-and-binary-patterns.md", pattern: String.raw`\bfnc\s+(\w+)\s*\([^)]*\)[\s\S]*?\bfnc\s+\1\s*\(`, example: "fnc respond(int s) -> int {}\nfnc respond(int s, int b) -> int {}"},
+  {id: "fnc-overload-arity", area: "declarations", spec: "spec/27-aot-overloads-nested-and-binary-patterns.md", check: (v) => overloadByArity(v, String.raw`\bfnc\s+(\w+)`), example: "fnc respond(int s) -> int { ^ s; }\nfnc respond(int s, int b) -> int { ^ s; }", negatives: ["define interface Src as\n  susp fnc topics() -> List<T>;\nend\ndefine class S implements Src as\n  susp fnc topics() -> List<T> { ^ []; }\nend", "fnc f(Map<int, int> m) -> int { ^ 1; }\nfnc f(int a) -> int { ^ 1; }"]},
   {id: "class-invariant", area: "declarations", spec: "language/design-by-contract-v1.md", pattern: String.raw`(^|\n)\s*invariant\b`, example: "  invariant self.live gte 0;"},
   {id: "protocol", area: "declarations", spec: "language/actor-protocol-typestate-v1.md", pattern: String.raw`\bdefine\s+(pub\s+)?protocol\s+\w+`, example: "define pub protocol GroupProtocol as"},
   {id: "schema", area: "declarations", spec: "language/schema-contracts-migrations-v1.md", pattern: String.raw`\bdefine\s+(pub\s+)?schema\s+\w+`, example: "define pub schema DurableJournalDb"},
@@ -90,24 +146,24 @@ export const FEATURES = [
   {id: "using-capability-param", area: "callables", spec: "language/capability-declarations-v1.md", pattern: String.raw`[(,]\s*using\s+[\w.]+\s+[a-z_]\w*\s*[,)]`, example: "fnc f(using ids.TenantAuthority authority) -> int"},
   {id: "mut-param", area: "callables", spec: "language/implicit-argument-borrow-v1.md", pattern: String.raw`[(,]\s*mut\s+[A-Za-z_][\w.<>]*\s+[a-z_]\w*\s*[,)]`, example: "fnc f(mut Ledger ledger) -> void"},
   {id: "rebind-param", area: "callables", spec: "language/implicit-argument-borrow-v1.md", pattern: String.raw`[(,]\s*rebind\s+`, example: "fnc f(rebind mut Foo f) -> void"},
-  {id: "named-args", area: "callables", spec: "spec/27-optional-and-named-arguments.md", pattern: String.raw`\w\((\s*\w+\s*:\s*[^,)]+,)*\s*\w+\s*:\s*[^:)]`, example: "Edge(src: 1, dst: 2)"},
+  {id: "named-args", area: "callables", spec: "spec/27-optional-and-named-arguments.md", pattern: String.raw`\w\((\s*\w+\s*:\s*[^,)]+,)*\s*\w+\s*:\s*[^:)]`, skipLine: String.raw`^\s*(pub\s+)?((susp|suspends)\s+)?(fnc|mtd|constructor)\b`, example: "Edge(src: 1, dst: 2)", negatives: ["fnc load(path: Path, using storage: FileRead) -> Bytes {"]},
   {id: "named-arg-pun", area: "callables", spec: "language/named-argument-punning-v1.md", pattern: String.raw`[(,]\s*:[a-z_]\w*\s*[,)]`, example: "Checkout(:wait_at_most)"},
   {id: "lambda-expression", area: "callables", spec: "language/canonical-lambdas-and-closures-v1.md", pattern: String.raw`\|[^|\n]*\|\s*->\s*[^{\s]`, example: "|x| -> x * 2"},
   {id: "lambda-block", area: "callables", spec: "language/canonical-lambdas-and-closures-v1.md", pattern: String.raw`\|[^|\n]*\|\s*->\s*\{`, example: "|mut s| -> { s.x = 1; }"},
   {id: "suspending-lambda", area: "callables", spec: "language/suspending-pipeline-stage-v1.md", pattern: String.raw`\b(susp|suspends)\s+\|`, example: "susp |checkpoint| -> { }"},
   {id: "paren-free-do", area: "callables", spec: "language/callable-invocation-intrinsics-v1.md", pattern: String.raw`::do\s+[^\s!;]`, example: "check::do ok, \"why\";"},
   {id: "callable-call-member", area: "callables", spec: "language/callable-invocation-intrinsics-v1.md", pattern: String.raw`::call\b`, example: "(add::call 20, 22)"},
-  {id: "callable-apply", area: "callables", spec: "language/callable-invocation-intrinsics-v1.md", pattern: String.raw`(::|\.)apply\(`, example: "add::apply(tuple(20, 22))"},
+  {id: "callable-apply", area: "callables", spec: "language/callable-invocation-intrinsics-v1.md", pattern: String.raw`::apply\b|\.apply\(\s*(tuple\(|Tuple\.of\(|\.\(|\.\{)|\.apply\s+[a-z_]\w*\s*;`, example: "doubler.apply(tuple(21))", negatives: ["adjacency.apply(update)", "set state <- c.apply(state, event);"]},
   {id: "callable-partial-hole", area: "callables", spec: "language/explicit-invocation-v1.md", pattern: String.raw`::partial\s+::`, example: "add::partial ::, 22"},
   {id: "callable-curry", area: "callables", spec: "language/explicit-invocation-v1.md", pattern: String.raw`::curry\b`, example: "add::curry $, $;"},
   {id: "callable-signature-bang", area: "callables", spec: "language/explicit-invocation-v1.md", pattern: String.raw`::(signature|arity)!`, example: "add::signature!.arity"},
   {id: "callable-ref", area: "callables", spec: "language/explicit-invocation-v1.md", pattern: String.raw`::ref\b`, example: "const f = sub::ref;"},
   {id: "callable-compose", area: "callables", spec: "language/explicit-invocation-v1.md", pattern: String.raw`::(compose|and_then)\b`, example: "inc::compose twice;"},
-  {id: "paren-free-plain-call", area: "callables", spec: "language/unparenthesized-invocation-v1.md", pattern: String.raw`(^|\n)\s*[a-z_][\w.]*\s+[a-z_0-9"][^;=\n(]*,[^;\n]*;\s*(\n|$)`, example: "  foo 4, 5, 8;\n"},
+  {id: "paren-free-plain-call", area: "callables", spec: "language/unparenthesized-invocation-v1.md", pattern: String.raw`^[ \t]*(?!(?:let|val|const|var|return|set|send|throw!?|raise!?|panic!|import|export|define|await|yield|emit|case|on|is|if|while|for|do|done|end|fi|else|elif|unless|guard|using|defer|drop!|pub|susp|suspends|fnc|mtd|type|ns|namespace|match|switch|select|loop|break|continue|requires|ensures|invariant|state|init|receive|relation|concept|and|or|xor|not|writech|readch|primary|foreign|unique|index|table|column|int|i8|i16|i32|i64|u8|u16|u32|u64|usize|bool|string|float|double|decimal|char|byte)\b)[a-z_][\w.]*[ \t]+(?![=<>!+\-*/%|&^?:.]|as\b|in\b|is\b|of\b)[a-z_0-9"(][^;=\n]*,[^;\n]*;[ \t]*$`, example: "  foo 4, 5, 8;\n", negatives: ["  end\n", "  done\n", "  let storage.EventJournal<int, i64, Bytes> journal;\n", "  i64 a, b;\n", "  send x, y to z;\n", "  primary key (stream, seq);\n", "  writech ch, 42;\n", "    or match<bool> r over on A(_) -> true, on _ -> false end;\n", "    and up_to_date(a, b);\n"]},
 
   // --- bindings and mutation -------------------------------------------------------------------
   {id: "set-arrow-local", area: "mutation", spec: "spec/27-optional-and-named-arguments.md", pattern: String.raw`\bset\s+[a-z_]\w*\s*<-`, example: "set i <- i + 1;"},
-  {id: "set-arrow-field", area: "mutation", spec: "decisions/2026-12-26-field-writes-name-receiver.md", pattern: String.raw`\bset\s+self\.\w+\s*<-`, example: "set self.x <- v;"},
+  {id: "set-arrow-field", area: "mutation", spec: "decisions/2026-12-31-method-receivers-and-field-writes.md", pattern: String.raw`\bset\s+self\.\w+\s*<-`, example: "set self.x <- v;"},
   {id: "set-compound", area: "mutation", spec: "language/math-mutation-named-shapes-v1.md", pattern: String.raw`\bset\s+[\w.]+\s*[-+*/]=`, example: "set x += 2;"},
   {id: "set-increment", area: "mutation", spec: "language/math-mutation-named-shapes-v1.md", pattern: String.raw`\bset\s+(\+\+|--)?[\w.]+(\+\+|--)`, example: "set x++;"},
   {id: "let-mut", area: "mutation", spec: "language/local-binding-mutability-v1.md", pattern: String.raw`\blet\s+mut\b`, example: "let mut x = 1;"},
@@ -135,7 +191,7 @@ export const FEATURES = [
   {id: "is-narrowing-arm", area: "control", spec: "language/type-tests-casts-and-using-v1.md", pattern: String.raw`\bis\s+[\w.]+\s+as\s+\w+\s*->`, example: "is Append as request -> {"},
   {id: "pipeline-subject-match", area: "control", spec: "language/pipeline-control-subject-patterns-v1.md", pattern: String.raw`\|>\s*(match|switch|if)\s*\|`, example: "x |> match |s| over"},
   {id: "pipe-operator", area: "control", spec: "language/pipeline-control-subject-patterns-v1.md", pattern: String.raw`\|>`, example: "21 |> doubler"},
-  {id: "seq-block", area: "control", spec: "language/return-shorthand-and-sequences-v1.md", pattern: String.raw`\bseq\s*(\n|\w)`, example: "return seq\n  let a = 1,\n  a"},
+  {id: "seq-block", area: "control", spec: "language/return-shorthand-and-sequences-v1.md", pattern: String.raw`\bseq\b[ \t]*(\n|\{)`, example: "return seq\n  let a = 1,\n  a", negatives: ["set revision <- page.last().sequence;", "for (sequence, event) in xs do"]},
   {id: "maybe-else", area: "control", spec: "language/maybe-else-defer-v1.md", pattern: String.raw`\bmaybe\b[\s\S]*?\?=`, example: "maybe\n  Some(x) ?= y;\n  x\nelse"},
   {id: "defer", area: "control", spec: "decisions/2026-12-22-drop-cleanup-ordering.md", pattern: String.raw`\bdefer\b`, example: "defer || -> { close(); };"},
   {id: "try-catch-finally", area: "control", spec: "language/imperative-try-blocks-v1.md", pattern: String.raw`\bfinally\b`, example: "} finally {"},
@@ -145,8 +201,8 @@ export const FEATURES = [
   {id: "question-propagation", area: "control", spec: "spec/07-errors-and-failure.md", pattern: String.raw`\)\?\s*[;,)]`, example: "val x = f()?;"},
   {id: "recover", area: "control", spec: "language/defer-recover-unwind-v1.md", pattern: String.raw`\brecover\b`, example: "recover |err, c| -> { return 9; };"},
   {id: "with-timeout", area: "control", spec: "language/scoped-resource-timeout-v1.md", pattern: String.raw`\bwith\s+timeout\(`, example: "with timeout(2s) {"},
-  {id: "using-const-alias", area: "control", spec: "owner rule R2 (decisions/2026-12-26-grammar-tip-sync.md)", pattern: String.raw`\busing\b[^{]*\bas\s+@\w+`, example: "using conn as @stream {"},
-  {id: "using-mut-alias", area: "control", spec: "owner rule R2 (decisions/2026-12-26-grammar-tip-sync.md)", pattern: String.raw`\bas\s+mut\s+@\w+`, example: "using conn as mut @stream {"},
+  {id: "using-const-alias", area: "control", spec: "decisions/2026-12-26-grammar-tip-sync.md", pattern: String.raw`\busing\b[^{]*\bas\s+@\w+`, example: "using conn as @stream {"},
+  {id: "using-mut-alias", area: "control", spec: "decisions/2026-12-26-grammar-tip-sync.md", pattern: String.raw`\bas\s+mut\s+@\w+`, example: "using conn as mut @stream {"},
 
   // --- expressions and literals --------------------------------------------------------------------
   {id: "with-copy-update", area: "expressions", spec: "language/with-copy-update-v1.md", pattern: String.raw`\bwith\s*\{\s*[\w"]+\s*:`, example: "x with {age: 31}"},
@@ -161,11 +217,11 @@ export const FEATURES = [
   {id: "regex-bang", area: "expressions", spec: "language/regex-bang-patterns-v1.md", pattern: String.raw`\bregex!\s`, example: "regex! SAFE"},
   {id: "word-comparisons", area: "expressions", spec: "grammar/grammar.ebnf comparison", pattern: String.raw`\s(gte|lte|gt|lt|neq)\s`, example: "x gte 1"},
   {id: "eq-operator", area: "expressions", spec: "proposals/equality-value-vs-identity.md", pattern: String.raw`\s(eq)\s`, example: "a eq b"},
-  {id: "boolean-words", area: "expressions", spec: "owner decision (and/or/xor)", pattern: String.raw`\s(and|or|xor)\s`, example: "a and b"},
-  {id: "bool-builtins", area: "expressions", spec: "owner decision (And/Or/Xor)", pattern: String.raw`\b(And|Or|Xor)\(`, example: "And(true, false)"},
-  {id: "bitwise-shift", area: "expressions", spec: "language/bitwise-and-stream-operators-v1.md", pattern: String.raw`<<<|>>>|\bashr\b`, example: "1 <<< 3"},
+  {id: "boolean-words", area: "expressions", spec: "docs/CANONICAL_BOOLEAN_OPERATORS_V1.md", pattern: String.raw`\s(and|or|xor)\s`, example: "a and b"},
+  {id: "bool-builtins", area: "expressions", spec: "docs/CANONICAL_BOOLEAN_OPERATORS_V1.md", pattern: String.raw`\b(And|Or|Xor)\(`, example: "And(true, false)"},
+  {id: "bitwise-shift", area: "expressions", spec: "language/bitwise-and-stream-operators-v1.md", pattern: String.raw`[\w)\]][ \t]+(<<<|>>>|ashr)[ \t]+[\w(-]`, example: "1 <<< 3", negatives: ["collections.Deque<TaskFuture<Option<Bytes>>>.empty()", "UnaryRequest<Map<UUID, List<LogEntry>>> as"]},
   {id: "unicode-identifiers", area: "expressions", spec: "spec/16-lexical-and-grammar-reference.md", pattern: String.raw`\b(let|val)\s+(int\s+)?[α-ωΑ-Ω一-鿿]`, example: "let int α = 1;"},
-  {id: "nested-block-comment", area: "expressions", spec: "spec/16-lexical-and-grammar-reference.md", view: "source", pattern: String.raw`/\*[^*]*/\*`, example: "/* a /* b */ c */"},
+  {id: "nested-block-comment", area: "expressions", spec: "spec/16-lexical-and-grammar-reference.md", view: "source", check: nestedBlockComment, example: "/* a /* b */ c */", negatives: ["// guest/*.atto and tests/native/*.atto are executed", "val glob = \"src/*.atto /* x\";"]},
   {id: "is-type-test", area: "expressions", spec: "language/type-tests-casts-and-using-v1.md", pattern: String.raw`\bis\s+Some\b|\w\s+is\s+[A-Z]\w*\s*[;{)]`, example: "guard maybe is Some { }"},
   {id: "null-coalesce", area: "expressions", spec: "spec/27-optional-and-named-arguments.md", pattern: String.raw`\?\?`, example: "limits ?? DEFAULT"},
   {id: "lazy-iterator-collect", area: "expressions", spec: "language/iterator-stream-lazy-v1.md", pattern: String.raw`\.collect\(\s*max_items\s*=`, example: ".collect(max_items = 10)"},
@@ -187,7 +243,7 @@ export const FEATURES = [
   {id: "copy-callsite", area: "ownership", spec: "language/ownership-vocabulary-v1.md", pattern: String.raw`\bcopy!\s+[a-z_]`, example: "copy! src"},
   {id: "copy-deep", area: "ownership", spec: "language/ownership-vocabulary-v1.md", pattern: String.raw`\bcopy!!\s`, example: "copy!! x"},
   {id: "drop-bang", area: "ownership", spec: "decisions/2026-12-22-drop-cleanup-ordering.md", pattern: String.raw`\bdrop!\s+\w`, example: "drop! ticket;"},
-  {id: "mut-callsite-loan", area: "ownership", spec: "language/implicit-argument-borrow-v1.md", pattern: String.raw`[(,]\s*mut\s+[a-z_]\w*\s*[,)]`, example: "f(mut ledger, x)"},
+  {id: "borrow-callsite", area: "ownership", spec: "decisions/2026-12-31-ownership-operators-call-site-only.md", pattern: String.raw`[(,]\s*borrow!\s+(mut\s+)?[a-z_]\w*(?![\w.<>]*\s+[a-z_]\w*\s*[,)])`, skipLine: String.raw`^\s*(pub\s+)?((susp|suspends)\s+)?(fnc|mtd|constructor)\b`, example: "consume(borrow! value)", negatives: ["f(mut ledger, x)", "fnc f(borrow! T x)", "pub fnc group_logs(borrow! demo.LogWindow recent, borrow! Array<String> ids) -> Array<G> {", "fnc apply(borrow! mut Array<int> edges, int op) -> int {", "  borrow! demo.LogWindow recent,"]},
   {id: "ownership-bang-intrinsics", area: "ownership", spec: "language/ownership-vocabulary-v1.md", pattern: String.raw`\b(deref|unref|freeze|pin|weak|move)!\s*[\w(]`, example: "freeze! cache"},
   {id: "lifetime-relation", area: "ownership", spec: "spec/27-inferred-lifetimes.md", pattern: String.raw`[<,]\s*(?:lt|lifetime)!\s+([A-Za-z_]\w*)\s*(?=[,>])[^{};]*?\blt\s*=\s*\1\b`, example: "fnc identity<T, lt! a>(Borrow<T, lt=a> x): Borrow<T, lt=a> { return x; }"},
   {id: "macro-expand", area: "ownership", spec: "language/macro-invocation-expand-bang-v1.md", pattern: String.raw`\bexpand!\s`, example: "expand! dbg(x)"},
