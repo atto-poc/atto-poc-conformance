@@ -1,26 +1,54 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {FEATURES} from "./features.mjs";
-import {compile, views} from "./coverage.mjs";
+import {existsSync, readFileSync} from "node:fs";
+import {join} from "node:path";
+import {compile, locate, views} from "./coverage.mjs";
 
 test("feature ids are unique and every entry is complete", () => {
   const ids = new Set();
   for (const f of FEATURES) {
     assert.ok(!ids.has(f.id), `duplicate id ${f.id}`);
     ids.add(f.id);
-    for (const key of ["id", "area", "spec", "pattern", "example"]) assert.ok(f[key], `${f.id} lacks ${key}`);
+    for (const key of ["id", "area", "spec", "example"]) assert.ok(f[key], `${f.id} lacks ${key}`);
+    assert.ok(Boolean(f.pattern) !== Boolean(f.check), `${f.id} needs exactly one of pattern and check`);
+    assert.ok(!f.negatives || Array.isArray(f.negatives), `${f.id} negatives must be a list`);
     assert.ok(!f.view || ["raw", "code", "source"].includes(f.view), `${f.id} has unknown view ${f.view}`);
   }
 });
 
-test("every pattern matches its own example (through the same stripping)", () => {
+test("every feature finds its own example (through the same stripping)", () => {
+  const failures = FEATURES.filter((f) => locate(f, f.example) < 0).map((f) => f.id);
+  assert.deepEqual(failures, [], `features that miss their own example: ${failures.join(", ")}`);
+});
+
+test("no feature finds one of its negative examples", () => {
   const failures = [];
+  for (const f of FEATURES) for (const n of f.negatives ?? []) if (locate(f, n) >= 0) failures.push(`${f.id}: ${n}`);
+  assert.deepEqual(failures, [], `false positives:\n${failures.join("\n")}`);
+});
+
+test("interpolations are code and nested strings inside them stay strings", () => {
+  const source = 'val s = "a ${f("x)")} b";';
+  const v = views(source);
+  assert.equal(v.code.length, source.length);
+  // `f(` and `)` stay code; the strings around and inside are blanked.
+  assert.equal(v.code, 'val s = "  ${f("  ")}  ";');
+});
+
+// Set ATTO_SPEC_DIR to an atto-spec checkout to check every citation: the
+// document must exist, and a `grammar/grammar.ebnf name` citation must name a
+// production of that grammar.
+test("every spec citation exists", {skip: !process.env.ATTO_SPEC_DIR && "ATTO_SPEC_DIR is not set"}, () => {
+  const root = process.env.ATTO_SPEC_DIR;
+  const grammar = readFileSync(join(root, "grammar/grammar.ebnf"), "utf8");
+  const missing = [];
   for (const f of FEATURES) {
-    const v = views(f.example);
-    const target = f.view === "raw" ? v.raw : f.view === "source" ? f.example : v.code;
-    if (!compile(f).test(target)) failures.push(f.id);
+    const [path, production] = f.spec.split(/\s+/);
+    if (!existsSync(join(root, path))) missing.push(`${f.id}: ${path}`);
+    else if (production && !new RegExp(`^${production}\\s*=`, "m").test(grammar)) missing.push(`${f.id}: ${path} ${production}`);
   }
-  assert.deepEqual(failures, [], `patterns that do not match their own example: ${failures.join(", ")}`);
+  assert.deepEqual(missing, [], `missing citations:\n${missing.join("\n")}`);
 });
 
 test("patterns ignore comments and string contents", () => {

@@ -18,46 +18,81 @@ import {readFileSync, writeFileSync} from "node:fs";
 import {basename, join} from "node:path";
 import {FEATURES} from "./features.mjs";
 
-// Remove // and nested /* */ comments; optionally blank string contents.
-// Column-preserving so patterns that look at line starts still work.
+// Remove // and nested /* */ comments and blank string contents ("code"),
+// or keep strings ("raw"). Column- and length-preserving, so a match offset in
+// a view is the same offset in the source. A `${...}` interpolation inside a
+// string is code: it is kept in both views, and may hold nested strings.
 export function views(source) {
-  let out = "";
+  let code = "";
   let raw = "";
-  let i = 0;
-  let depth = 0;
-  while (i < source.length) {
+  let depth = 0;                 // block-comment nesting
+  const stack = [];              // "str" or {braces} for an open interpolation
+  const inString = () => stack.at(-1) === "str";
+  const emit = (c, keepRaw = c, keepCode = c) => { code += keepCode; raw += keepRaw; };
+  for (let i = 0; i < source.length;) {
+    const ch = source[i];
     const two = source.slice(i, i + 2);
+    if (inString()) {
+      if (ch === "\\" && i + 1 < source.length) { emit(two, two, "  "); i += 2; continue; }
+      if (two === "${") { stack.push({braces: 0}); emit(two); i += 2; continue; }
+      if (ch === '"') { stack.pop(); emit(ch); i++; continue; }
+      if (ch === "\n") { stack.pop(); emit(ch); i++; continue; }   // unterminated: stop at line end
+      emit(ch, ch, " "); i++; continue;
+    }
     if (depth === 0 && two === "//") {
-      while (i < source.length && source[i] !== "\n") { out += " "; raw += " "; i++; }
+      while (i < source.length && source[i] !== "\n") { emit(" "); i++; }
       continue;
     }
-    if (two === "/*") { depth++; out += "  "; raw += "  "; i += 2; continue; }
-    if (depth > 0 && two === "*/") { depth--; out += "  "; raw += "  "; i += 2; continue; }
-    if (depth > 0) { const c = source[i] === "\n" ? "\n" : " "; out += c; raw += c; i++; continue; }
-    if (source[i] === '"') {
-      let j = i + 1;
-      while (j < source.length && source[j] !== '"' && source[j] !== "\n") j += source[j] === "\\" ? 2 : 1;
-      const literal = source.slice(i, j + 1);
-      raw += literal;
-      out += '"' + " ".repeat(Math.max(0, literal.length - 2)) + (literal.endsWith('"') && literal.length > 1 ? '"' : "");
-      i = j + 1;
-      continue;
+    if (two === "/*") { depth++; emit("  "); i += 2; continue; }
+    if (depth > 0 && two === "*/") { depth--; emit("  "); i += 2; continue; }
+    if (depth > 0) { emit(ch === "\n" ? "\n" : " "); i++; continue; }
+    const top = stack.at(-1);
+    if (top && typeof top === "object") {
+      if (ch === "{") top.braces++;
+      if (ch === "}") {
+        if (top.braces === 0) { stack.pop(); emit(ch); i++; continue; }   // back into the string
+        top.braces--;
+      }
     }
-    out += source[i];
-    raw += source[i];
-    i++;
+    if (ch === '"') { stack.push("str"); emit(ch); i++; continue; }
+    emit(ch); i++;
   }
-  return {code: out, raw};
+  return {code, raw};
 }
 
-// Raw view keeps comments out but strings in; computed separately so block
-// comments containing quotes cannot leak.
+// Raw view keeps comments out but strings in.
 export function rawView(source) {
   return views(source).raw;
 }
 
 export function compile(feature) {
   return new RegExp(feature.pattern, "m");
+}
+
+// Where a feature first matches in one file: an offset in `text`, or -1.
+// A feature is a regular expression (`pattern`, optionally with `skipLine`, a
+// regular expression for lines whose matches do not count) or a `check`
+// function given the selected view and the untouched source.
+export function locate(feature, text, v = views(text)) {
+  const target = feature.view === "raw" ? v.raw : feature.view === "source" ? text : v.code;
+  if (feature.check) return feature.check(target, text);
+  const re = new RegExp(feature.pattern, "gm");
+  const skip = feature.skipLine ? new RegExp(feature.skipLine) : null;
+  for (let m; (m = re.exec(target));) {
+    // Report the first significant character, not leading separators.
+    const lead = m[0].length - m[0].replace(/^[\s(,]+/, "").length;
+    const at = m.index + lead;
+    if (skip) {
+      const lineStart = target.lastIndexOf("\n", at - 1) + 1;
+      const lineEnd = target.indexOf("\n", at);
+      if (skip.test(target.slice(lineStart, lineEnd === -1 ? undefined : lineEnd))) {
+        if (m[0].length === 0) re.lastIndex++;
+        continue;
+      }
+    }
+    return at;
+  }
+  return -1;
 }
 
 function trackedAtto(dir) {
@@ -67,21 +102,36 @@ function trackedAtto(dir) {
   return out.split("\n").filter(Boolean).map((f) => join(dir, f));
 }
 
+// Files under these folders are fixtures, not application code. Their uses
+// count for the gate; the report also shows how many repos use a feature
+// outside them.
+const FIXTURE = /(^|\/)(tests?|verification|scenarios)\//;
+
 export function scan(dirs) {
-  const compiled = FEATURES.map((f) => ({...f, re: compile(f), repos: new Map()}));
+  const results = FEATURES.map((f) => ({...f, repos: new Map(), appRepos: new Set()}));
   for (const dir of dirs) {
     const repo = basename(dir.replace(/\/+$/, ""));
     for (const file of trackedAtto(dir)) {
       const text = readFileSync(file, "utf8");
       const v = views(text);
-      for (const f of compiled) {
-        if (f.repos.has(repo)) continue;
-        const target = f.view === "raw" ? v.raw : f.view === "source" ? text : v.code;
-        if (f.re.test(target)) f.repos.set(repo, file.slice(dir.length + 1));
+      const lines = text.split("\n");
+      const rel = file.slice(dir.length + 1);
+      const fixture = FIXTURE.test(rel);
+      for (const f of results) {
+        if (f.repos.has(repo) && (fixture || f.appRepos.has(repo))) continue;
+        const at = locate(f, text, v);
+        if (at < 0) continue;
+        // Record the file and line of the first use, so every count can be
+        // audited by hand.
+        if (!fixture) f.appRepos.add(repo);
+        if (f.repos.has(repo) && !FIXTURE.test(f.repos.get(repo).file)) continue;
+        const line = text.slice(0, at).split("\n").length;
+        // Prefer an application use as the recorded site.
+        f.repos.set(repo, {file: rel, line, text: lines[line - 1].trim()});
       }
     }
   }
-  return compiled;
+  return results;
 }
 
 function main(argv) {
@@ -101,16 +151,26 @@ function main(argv) {
   }
   const results = scan(dirs);
   const below = results.filter((f) => f.repos.size < min);
+  const short = (n) => n.replace(/^atto-/, "").replace(/\.atto$/, "");
   const rows = results.map((f) => ({id: f.id, area: f.area, spec: f.spec, count: f.repos.size,
-    repos: Object.fromEntries(f.repos)}));
-  if (jsonOut) writeFileSync(jsonOut, JSON.stringify({min, repos: dirs.map((d) => basename(d)), features: rows}, null, 2) + "\n");
+    app_count: f.appRepos.size, repos: Object.fromEntries(f.repos)}));
+  if (jsonOut) writeFileSync(jsonOut, JSON.stringify({min, repos: dirs.map((d) => basename(d.replace(/\/+$/, ""))), features: rows}, null, 2) + "\n");
   if (mdOut) {
     const names = dirs.map((d) => basename(d.replace(/\/+$/, "")));
+    const fixtureOnly = rows.filter((r) => r.count >= min && r.app_count < min);
     let md = `# Feature coverage\n\nRule: every feature is used by at least ${min} of these ${names.length} repositories.\n\n`;
     md += `Repositories: ${names.map((n) => "`" + n + "`").join(", ")}\n\n`;
     md += `Result: **${results.length - below.length} / ${results.length} features covered**${below.length ? `; below threshold: ${below.map((f) => "`" + f.id + "`").join(", ")}` : ""}.\n\n`;
-    md += "| Feature | Area | Repos | Used in | Spec |\n| --- | --- | --- | --- | --- |\n";
-    for (const r of rows) md += `| \`${r.id}\` | ${r.area} | ${r.count} | ${Object.keys(r.repos).map((n) => n.replace(/^atto-/, "").replace(/\.atto$/, "")).join(", ") || "—"} | \`${r.spec}\` |\n`;
+    md += `Comments and string contents do not count. "App repos" counts repos that use the feature outside \`tests/\`, \`verification/\` and \`scenarios/\` fixtures. ${fixtureOnly.length} covered features reach ${min} only through fixtures: ${fixtureOnly.map((r) => "`" + r.id + "`").join(", ") || "none"}.\n\n`;
+    md += "| Feature | Area | Repos | App repos | Spec |\n| --- | --- | --- | --- | --- |\n";
+    for (const r of rows) md += `| [\`${r.id}\`](#${r.id}) | ${r.area} | ${r.count} | ${r.app_count} | \`${r.spec}\` |\n`;
+    md += "\n## Where each feature is used\n\nThe first use in each repository, preferring application code.\n";
+    for (const r of rows) {
+      md += `\n### ${r.id}\n\n`;
+      const sites = Object.entries(r.repos);
+      if (!sites.length) md += "No use.\n";
+      for (const [repo, site] of sites) md += `- ${short(repo)}: \`${site.file}:${site.line}\` \`${site.text.replace(/`/g, "'").slice(0, 100)}\`\n`;
+    }
     writeFileSync(mdOut, md);
   }
   console.log(`ATTO_FEATURE_COVERAGE features=${results.length} covered=${results.length - below.length} min=${min} repos=${dirs.length}`);
