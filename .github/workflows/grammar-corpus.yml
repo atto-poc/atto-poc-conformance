@@ -1,0 +1,64 @@
+name: grammar-corpus
+
+on:
+  pull_request:
+    paths:
+      - 'grammar-corpus/**'
+      - '.github/workflows/grammar-corpus.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'grammar-corpus/**'
+      - '.github/workflows/grammar-corpus.yml'
+  schedule:
+    - cron: '41 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  self-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: atto-lang/atto-spec
+          path: atto-spec
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test grammar-corpus/corpus.test.mjs
+        env:
+          ATTO_SPEC_DIR: atto-spec
+
+  # atto-spec main's grammar must accept every demo file outside a CI-compiled
+  # lane. Not on pull requests: the demo repositories change through their own.
+  corpus:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out atto-spec and the demo repositories
+        run: |
+          git clone --quiet --depth 1 https://github.com/atto-lang/atto-spec.git atto-spec
+          echo "ATTO_SPEC_HEAD=$(git -C atto-spec rev-parse HEAD)"
+          for repo in atto-durable-objects.atto atto-pingora-clone.atto atto-streaming-graph.atto \
+                      atto-kafka-clone.atto atto-orleans-demo.atto atto-saga-engine.atto \
+                      atto-event-sourcing.atto atto-stdio-cli-demo.atto; do
+            git clone --quiet --depth 1 "https://github.com/atto-poc/${repo}.git" "demos/${repo}"
+            echo "${repo}=$(git -C demos/${repo} rev-parse HEAD)"
+          done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: The grammar accepts the demo repositories
+        run: node grammar-corpus/corpus.mjs --spec atto-spec --md corpus.md demos/*
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: grammar-corpus-report
+          path: corpus.md
+          if-no-files-found: ignore
