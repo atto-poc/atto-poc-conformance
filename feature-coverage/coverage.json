@@ -74,7 +74,7 @@
         },
         "atto-pingora-clone.atto": {
           "file": "src/main.atto",
-          "line": 24,
+          "line": 26,
           "text": "import ns text from std.text;"
         },
         "atto-kafka-clone.atto": {
@@ -98,8 +98,8 @@
       "id": "import-project-root",
       "area": "imports",
       "spec": "language/static-imports-v2.md",
-      "count": 7,
-      "app_count": 7,
+      "count": 8,
+      "app_count": 8,
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/contracts.atto",
@@ -135,6 +135,11 @@
           "file": "tip/main.atto",
           "line": 7,
           "text": "import c from +tip/cart;"
+        },
+        "atto-stdio-cli-demo.atto": {
+          "file": "src/latest-idioms.atto",
+          "line": 8,
+          "text": "import caps from +src/capabilities;"
         }
       }
     },
@@ -143,17 +148,17 @@
       "area": "imports",
       "spec": "spec/09-modules-and-aot.md",
       "count": 3,
-      "app_count": 2,
+      "app_count": 3,
       "repos": {
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
           "line": 19,
-          "text": "define pub module admin as"
+          "text": "define pub module kafka.admin as"
         },
         "atto-orleans-demo.atto": {
-          "file": "tests/scenarios/features.atto",
-          "line": 51,
-          "text": "define module GrainModule as"
+          "file": "src/ontology.atto",
+          "line": 27,
+          "text": "define pub module orleans.catalogue as"
         },
         "atto-stdio-cli-demo.atto": {
           "file": "src/batch_data.atto",
@@ -171,7 +176,7 @@
       "repos": {
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 104,
+          "line": 134,
           "text": "@Override"
         },
         "atto-saga-engine.atto": {
@@ -277,12 +282,12 @@
         },
         "atto-pingora-clone.atto": {
           "file": "src/main.atto",
-          "line": 27,
+          "line": 19,
           "text": "#![permissions(net.listen(\"127.0.0.1:18080\"), net.connect(\"127.0.0.1:18081\"))]"
         },
         "atto-kafka-clone.atto": {
           "file": "src/main.atto",
-          "line": 14,
+          "line": 10,
           "text": "#![permissions(net.listen(\"127.0.0.1:19092\"))]"
         },
         "atto-saga-engine.atto": {
@@ -363,7 +368,7 @@
       "repos": {
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 104,
+          "line": 134,
           "text": "@Override"
         },
         "atto-saga-engine.atto": {
@@ -475,7 +480,7 @@
         },
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 60,
+          "line": 90,
           "text": "define pub struct Assignment<const usize B, const usize P> as"
         }
       }
@@ -489,12 +494,12 @@
       "repos": {
         "atto-pingora-clone.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 173,
+          "line": 176,
           "text": "val int? maybe2 = 5;"
         },
         "atto-orleans-demo.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 130,
+          "line": 132,
           "text": "val int? maybe2 = 5;"
         }
       }
@@ -508,12 +513,12 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/contracts.atto",
-          "line": 56,
+          "line": 57,
           "text": "pub susp fnc load_state(ids.DurableObjectId stream) -> Result<Option<storage.Snapshot<AlarmIndexState>>, storage.StorageError> {"
         },
         "atto-pingora-clone.atto": {
           "file": "src/policy.atto",
-          "line": 139,
+          "line": 152,
           "text": "pub fnc media_of(List<string> content_types) -> Result<Media, string> {"
         },
         "atto-streaming-graph.atto": {
@@ -644,7 +649,7 @@
       "repos": {
         "atto-pingora-clone.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 196,
+          "line": 96,
           "text": "type Positive = i32 where self > 0;"
         },
         "atto-kafka-clone.atto": {
@@ -731,7 +736,7 @@
         },
         "atto-pingora-clone.atto": {
           "file": "src/policy.atto",
-          "line": 252,
+          "line": 265,
           "text": "pub fnc expiry_decision(i64 now, i64 opened, i64 last_idle, i64 age_limit, i64 idle_limit) -> Expiry {"
         },
         "atto-streaming-graph.atto": {
@@ -760,12 +765,12 @@
       "repos": {
         "atto-pingora-clone.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 147,
+          "line": 150,
           "text": "val float rate = 1.5;"
         },
         "atto-orleans-demo.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 119,
+          "line": 121,
           "text": "val float rate = 1.5;"
         }
       }
@@ -779,7 +784,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/contracts.atto",
-          "line": 46,
+          "line": 47,
           "text": "define pub struct AlarmIndexState as"
         },
         "atto-pingora-clone.atto": {
@@ -919,7 +924,7 @@
         },
         "atto-pingora-clone.atto": {
           "file": "src/limits.atto",
-          "line": 57,
+          "line": 64,
           "text": "define pub class FilterHeaders implements actors.UnaryRequest<List<(string, string)>> as"
         },
         "atto-streaming-graph.atto": {
@@ -929,7 +934,7 @@
         },
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 100,
+          "line": 130,
           "text": "define pub class StaticMetadata implements MetadataSource as"
         },
         "atto-orleans-demo.atto": {
@@ -968,7 +973,7 @@
         },
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 96,
+          "line": 126,
           "text": "define pub interface MetadataSource as"
         },
         "atto-saga-engine.atto": {
@@ -978,7 +983,7 @@
         },
         "atto-stdio-cli-demo.atto": {
           "file": "src/latest-idioms.atto",
-          "line": 113,
+          "line": 121,
           "text": "define pub interface Schedulable as"
         }
       }
@@ -1002,7 +1007,7 @@
         },
         "atto-stdio-cli-demo.atto": {
           "file": "src/latest-idioms.atto",
-          "line": 117,
+          "line": 125,
           "text": "define pub trait Audited as"
         }
       }
@@ -1021,7 +1026,7 @@
         },
         "atto-pingora-clone.atto": {
           "file": "src/policy.atto",
-          "line": 133,
+          "line": 146,
           "text": "define pub enum Media as"
         },
         "atto-streaming-graph.atto": {
@@ -1065,7 +1070,7 @@
         },
         "atto-pingora-clone.atto": {
           "file": "src/policy.atto",
-          "line": 125,
+          "line": 138,
           "text": "Informational -> on 100..=199"
         },
         "atto-kafka-clone.atto": {
@@ -1117,9 +1122,9 @@
           "text": "define pub const UPDATES: int = 1000;"
         },
         "atto-kafka-clone.atto": {
-          "file": "src/broker.atto",
-          "line": 27,
-          "text": "define pub const TOPIC: string = \"atto\";"
+          "file": "src/admin/topics.atto",
+          "line": 58,
+          "text": "define pub const RETRIABLE: Pattern[] = [on 6, on 7];"
         },
         "atto-orleans-demo.atto": {
           "file": "src/silo.atto",
@@ -1215,7 +1220,7 @@
         },
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 53,
+          "line": 83,
           "text": "pub fnc topic_config(string name) -> TopicConfig {"
         }
       }
@@ -1301,7 +1306,7 @@
         },
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 79,
+          "line": 109,
           "text": "define pub layout OffsetIndexColumns for IndexEntry as"
         }
       }
@@ -1453,7 +1458,7 @@
         },
         "atto-stdio-cli-demo.atto": {
           "file": "src/latest-idioms.atto",
-          "line": 136,
+          "line": 144,
           "text": "pub static fnc nightly(): SyncJob {"
         }
       }
@@ -1467,7 +1472,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/contracts.atto",
-          "line": 56,
+          "line": 57,
           "text": "pub susp fnc load_state(ids.DurableObjectId stream) -> Result<Option<storage.Snapshot<AlarmIndexState>>, storage.StorageError> {"
         },
         "atto-pingora-clone.atto": {
@@ -1482,7 +1487,7 @@
         },
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 97,
+          "line": 127,
           "text": "susp fnc topics() -> List<TopicConfig>;"
         },
         "atto-orleans-demo.atto": {
@@ -1526,7 +1531,7 @@
         },
         "atto-stdio-cli-demo.atto": {
           "file": "src/latest-idioms.atto",
-          "line": 55,
+          "line": 63,
           "text": "fnc *gen countdown(int n): Generator<int> {"
         }
       }
@@ -1545,7 +1550,7 @@
         },
         "atto-stdio-cli-demo.atto": {
           "file": "src/latest-idioms.atto",
-          "line": 65,
+          "line": 73,
           "text": "yield* countdown(n);"
         }
       }
@@ -1593,8 +1598,8 @@
         },
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 142,
-          "text": "pub fnc config_type_name() -> string :: typeof!(topic_config(\"t\", PartitionCount(1))).name end"
+          "line": 54,
+          "text": "pub fnc key_bytes(byval OrderPlaced order) -> int :: order.order_id.length + 8 end"
         },
         "atto-orleans-demo.atto": {
           "file": "src/identity.atto",
@@ -1646,7 +1651,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 145,
+          "line": 147,
           "text": "mtd (self: CounterRequest) request_digest() -> string {"
         },
         "atto-pingora-clone.atto": {
@@ -1695,7 +1700,7 @@
         },
         "atto-pingora-clone.atto": {
           "file": "src/policy.atto",
-          "line": 201,
+          "line": 214,
           "text": "requires consecutive_failures gte 0 and threshold gte 1;"
         },
         "atto-streaming-graph.atto": {
@@ -1753,12 +1758,12 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/contracts.atto",
-          "line": 34,
+          "line": 35,
           "text": "pub fnc next_epoch(ids.Epoch current, ids.Epoch proposed) -> ids.Epoch raises(EpochRegression) {"
         },
         "atto-stdio-cli-demo.atto": {
           "file": "src/latest-idioms.atto",
-          "line": 82,
+          "line": 90,
           "text": "fnc escalate(int window): int raises(Error) {"
         }
       }
@@ -1777,7 +1782,7 @@
         },
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 47,
+          "line": 77,
           "text": "pub fnc topic_config(string name, PartitionCount partitions, RetentionMs retention_ms?) -> TopicConfig {"
         }
       }
@@ -1810,7 +1815,7 @@
       "repos": {
         "atto-pingora-clone.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 103,
+          "line": 106,
           "text": "fnc bump(mut int n): int { n = n + 1; return n; }"
         },
         "atto-streaming-graph.atto": {
@@ -1834,12 +1839,12 @@
       "repos": {
         "atto-streaming-graph.atto": {
           "file": "src/shapes.atto",
-          "line": 80,
+          "line": 108,
           "text": "pub fnc push(rebind Window window, CheckpointSummary next) -> Window {"
         },
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 87,
+          "line": 117,
           "text": "pub fnc rebalance(rebind TopicConfig config, int brokers) -> TopicConfig {"
         }
       }
@@ -1853,7 +1858,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/contracts.atto",
-          "line": 52,
+          "line": 53,
           "text": "let AlarmIndexState index: AlarmIndexState(due_by_name: {});"
         },
         "atto-pingora-clone.atto": {
@@ -1917,7 +1922,7 @@
         },
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 48,
+          "line": 78,
           "text": "^ TopicConfig(:name, :partitions, retention_ms: retention_ms ?? RetentionMs(604800000));"
         },
         "atto-orleans-demo.atto": {
@@ -1951,7 +1956,7 @@
         },
         "atto-pingora-clone.atto": {
           "file": "src/limits.atto",
-          "line": 70,
+          "line": 79,
           "text": ".filter(|(name, _)| -> name eq \"Content-Type\" or name eq \"Cache-Control\")"
         },
         "atto-streaming-graph.atto": {
@@ -1995,8 +2000,8 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/contracts.atto",
-          "line": 64,
-          "text": "self.handle_state(critical-write |mut s| -> { set s.last_saved <- Some(detached); });"
+          "line": 65,
+          "text": "self.handle_state(critical-write |mut s| -> { s.last_saved = Some(detached); });"
         },
         "atto-pingora-clone.atto": {
           "file": "src/main.atto",
@@ -2220,12 +2225,12 @@
       "repos": {
         "atto-pingora-clone.atto": {
           "file": "src/limits.atto",
-          "line": 74,
+          "line": 83,
           "text": "note_filtered mail.value.headers.length, kept.length;"
         },
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 132,
+          "line": 162,
           "text": "note_change config.name, published;"
         }
       }
@@ -2239,7 +2244,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 194,
+          "line": 196,
           "text": "set head <- storage.verify_chain(startup.id, head, page).or_raise();"
         },
         "atto-pingora-clone.atto": {
@@ -2254,12 +2259,12 @@
         },
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 89,
+          "line": 119,
           "text": "set config <- config with {partitions: PartitionCount(brokers)};"
         },
         "atto-orleans-demo.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 146,
+          "line": 148,
           "text": "set grade <- 0;"
         },
         "atto-saga-engine.atto": {
@@ -2283,17 +2288,27 @@
       "id": "set-arrow-field",
       "area": "mutation",
       "spec": "decisions/2026-12-31-method-receivers-and-field-writes.md",
-      "count": 6,
-      "app_count": 6,
+      "count": 8,
+      "app_count": 8,
       "repos": {
         "atto-durable-objects.atto": {
           "file": "guest/durable_counter_actor.atto",
           "line": 31,
           "text": "set self.count <- self.count + delta;"
         },
+        "atto-pingora-clone.atto": {
+          "file": "src/gap-fill.atto",
+          "line": 58,
+          "text": "constructor(int remaining) { set self.remaining <- remaining; }"
+        },
+        "atto-streaming-graph.atto": {
+          "file": "bench/workload.atto",
+          "line": 31,
+          "text": "set self.state <- (self.state * 1103515245 + 12345) % 2147483647;"
+        },
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 102,
+          "line": 132,
           "text": "constructor(List<TopicConfig> known) { set self.known <- known; }"
         },
         "atto-orleans-demo.atto": {
@@ -2322,17 +2337,22 @@
       "id": "set-compound",
       "area": "mutation",
       "spec": "language/math-mutation-named-shapes-v1.md",
-      "count": 5,
-      "app_count": 5,
+      "count": 6,
+      "app_count": 6,
       "repos": {
+        "atto-pingora-clone.atto": {
+          "file": "src/main.atto",
+          "line": 163,
+          "text": "set s.readmissions += 1;"
+        },
         "atto-streaming-graph.atto": {
-          "file": "src/shapes.atto",
-          "line": 46,
-          "text": "set total += w;"
+          "file": "src/adapters.atto",
+          "line": 36,
+          "text": "pub fnc note_producer_park() -> void { set self.producer_parks += 1; }"
         },
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 129,
+          "line": 159,
           "text": "set published += 1;"
         },
         "atto-orleans-demo.atto": {
@@ -2380,7 +2400,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 186,
+          "line": 188,
           "text": "let mut count = base;"
         },
         "atto-pingora-clone.atto": {
@@ -2415,7 +2435,7 @@
         },
         "atto-stdio-cli-demo.atto": {
           "file": "src/latest-idioms.atto",
-          "line": 56,
+          "line": 64,
           "text": "let mut int i = n;"
         }
       }
@@ -2478,7 +2498,7 @@
       "repos": {
         "atto-pingora-clone.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 131,
+          "line": 134,
           "text": "const int limit = 10;"
         },
         "atto-kafka-clone.atto": {
@@ -2507,7 +2527,7 @@
         },
         "atto-streaming-graph.atto": {
           "file": "src/operators.atto",
-          "line": 224,
+          "line": 225,
           "text": "val (prefix, duplicates) = await log.request(LogPrefix(:at));"
         },
         "atto-kafka-clone.atto": {
@@ -2541,7 +2561,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/contracts.atto",
-          "line": 38,
+          "line": 39,
           "text": "^ proposed;"
         },
         "atto-pingora-clone.atto": {
@@ -2556,8 +2576,8 @@
         },
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 48,
-          "text": "^ TopicConfig(:name, :partitions, retention_ms: retention_ms ?? RetentionMs(604800000));"
+          "line": 49,
+          "text": "^ make {name: name, partitions: PartitionCount(1), retention_ms: RetentionMs(86400000)};"
         },
         "atto-orleans-demo.atto": {
           "file": "src/gap-fill.atto",
@@ -2590,8 +2610,8 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 92,
-          "text": "^ if after / MILESTONE_EVERY gt before / MILESTONE_EVERY"
+          "line": 94,
+          "text": "^ if Integer.div_trunc(after, MILESTONE_EVERY) gt Integer.div_trunc(before, MILESTONE_EVERY)"
         },
         "atto-pingora-clone.atto": {
           "file": "src/gap-fill.atto",
@@ -2693,7 +2713,7 @@
         },
         "atto-orleans-demo.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 34,
+          "line": 36,
           "text": "elif mail.value.kind == 2 do"
         },
         "atto-stdio-cli-demo.atto": {
@@ -2712,18 +2732,18 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 103,
+          "line": 105,
           "text": "unless committed |> match |c| over on CountBand.InDomain -> true, on _ -> false end {"
         },
         "atto-pingora-clone.atto": {
           "file": "src/policy.atto",
-          "line": 288,
+          "line": 301,
           "text": "unless ok { ^ code; }"
         },
         "atto-streaming-graph.atto": {
           "file": "bench/workload.atto",
           "line": 106,
-          "text": "unless report.fresh_updates eq UPDATES and report.checkpoints eq UPDATES / CHECKPOINT_EVERY {"
+          "text": "unless report.fresh_updates eq UPDATES and report.checkpoints eq Integer.div_trunc(UPDATES, CHECKPOINT_EVERY) {"
         },
         "atto-kafka-clone.atto": {
           "file": "src/controller/raft.atto",
@@ -2791,7 +2811,7 @@
         },
         "atto-stdio-cli-demo.atto": {
           "file": "src/latest-idioms.atto",
-          "line": 35,
+          "line": 43,
           "text": "guard window >= 1 {"
         }
       }
@@ -2805,7 +2825,7 @@
       "repos": {
         "atto-pingora-clone.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 221,
+          "line": 223,
           "text": "while k < 3 do"
         },
         "atto-streaming-graph.atto": {
@@ -2844,7 +2864,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 272,
+          "line": 274,
           "text": "for event in events do emit(event); done"
         },
         "atto-pingora-clone.atto": {
@@ -2859,7 +2879,7 @@
         },
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 66,
+          "line": 96,
           "text": "for p in 0..P do"
         },
         "atto-orleans-demo.atto": {
@@ -2879,7 +2899,7 @@
         },
         "atto-stdio-cli-demo.atto": {
           "file": "src/latest-idioms.atto",
-          "line": 71,
+          "line": 79,
           "text": "for value in countdown_with_replay(n) do"
         }
       }
@@ -2898,7 +2918,7 @@
         },
         "atto-pingora-clone.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 216,
+          "line": 218,
           "text": "for j in 0..3 do"
         },
         "atto-streaming-graph.atto": {
@@ -2908,7 +2928,7 @@
         },
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 66,
+          "line": 96,
           "text": "for p in 0..P do"
         },
         "atto-orleans-demo.atto": {
@@ -2937,7 +2957,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 191,
+          "line": 193,
           "text": "loop {"
         },
         "atto-pingora-clone.atto": {
@@ -2957,7 +2977,7 @@
         },
         "atto-orleans-demo.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 155,
+          "line": 157,
           "text": "loop {"
         },
         "atto-saga-engine.atto": {
@@ -2981,12 +3001,12 @@
       "repos": {
         "atto-streaming-graph.atto": {
           "file": "src/operators.atto",
-          "line": 281,
+          "line": 285,
           "text": "for await const checkpoint of sink.tee().async_iter() {"
         },
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 127,
+          "line": 157,
           "text": "for await const config of stream.async_iter() {"
         }
       }
@@ -3014,9 +3034,9 @@
           "text": "do match<void> adjacency.apply(update) over"
         },
         "atto-kafka-clone.atto": {
-          "file": "src/broker.atto",
-          "line": 49,
-          "text": "^ match<i16> error over"
+          "file": "src/admin/topics.atto",
+          "line": 61,
+          "text": "match<bool> code.to_int() over"
         },
         "atto-orleans-demo.atto": {
           "file": "src/grains.atto",
@@ -3049,7 +3069,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 226,
+          "line": 228,
           "text": "do match<void> await journal.receipt(id, request.operation) over"
         },
         "atto-pingora-clone.atto": {
@@ -3084,7 +3104,7 @@
         },
         "atto-stdio-cli-demo.atto": {
           "file": "src/latest-idioms.atto",
-          "line": 21,
+          "line": 29,
           "text": "do match<void> command over"
         }
       }
@@ -3122,7 +3142,7 @@
         },
         "atto-pingora-clone.atto": {
           "file": "src/policy.atto",
-          "line": 171,
+          "line": 184,
           "text": "on StatusClass.Final when ADMITTED_FINALS.contains(head.status) -> Ok((head.status, media)),"
         },
         "atto-streaming-graph.atto": {
@@ -3156,12 +3176,12 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 106,
+          "line": 108,
           "text": "val Option<CounterCommand> command = switch<Option<CounterCommand>> (op, delta) over"
         },
         "atto-pingora-clone.atto": {
           "file": "src/policy.atto",
-          "line": 106,
+          "line": 119,
           "text": "switch<Verdict> head over"
         }
       }
@@ -3253,7 +3273,7 @@
         },
         "atto-orleans-demo.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 123,
+          "line": 125,
           "text": "val int piped = 21 |> |int x| -> x * 2;"
         },
         "atto-stdio-cli-demo.atto": {
@@ -3272,7 +3292,7 @@
       "repos": {
         "atto-pingora-clone.atto": {
           "file": "src/policy.atto",
-          "line": 102,
+          "line": 115,
           "text": "return seq"
         },
         "atto-kafka-clone.atto": {
@@ -3291,7 +3311,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 112,
+          "line": 114,
           "text": "^ maybe"
         },
         "atto-kafka-clone.atto": {
@@ -3316,7 +3336,7 @@
         "atto-pingora-clone.atto": {
           "file": "src/pool.atto",
           "line": 174,
-          "text": "defer || -> { self.handle_state(critical-write |mut s| -> { s.waiting -= 1; }); };"
+          "text": "defer || -> { self.handle_state(critical-write |mut s| -> { set s.waiting -= 1; }); };"
         },
         "atto-kafka-clone.atto": {
           "file": "src/main.atto",
@@ -3335,7 +3355,7 @@
         },
         "atto-stdio-cli-demo.atto": {
           "file": "src/latest-idioms.atto",
-          "line": 45,
+          "line": 53,
           "text": "defer || -> { stdio.println(\"defer: close trace span\"); };"
         }
       }
@@ -3349,17 +3369,17 @@
       "repos": {
         "atto-pingora-clone.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 247,
+          "line": 249,
           "text": "} finally {"
         },
         "atto-orleans-demo.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 175,
+          "line": 177,
           "text": "} finally {"
         },
         "atto-stdio-cli-demo.atto": {
           "file": "src/latest-idioms.atto",
-          "line": 104,
+          "line": 112,
           "text": "} finally {"
         }
       }
@@ -3373,7 +3393,7 @@
       "repos": {
         "atto-pingora-clone.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 95,
+          "line": 98,
           "text": "if !ok do throw! new Error(scenario); fi"
         },
         "atto-streaming-graph.atto": {
@@ -3398,7 +3418,7 @@
         },
         "atto-stdio-cli-demo.atto": {
           "file": "src/latest-idioms.atto",
-          "line": 36,
+          "line": 44,
           "text": "throw! new Error(\"window must be at least 1\");"
         }
       }
@@ -3412,12 +3432,12 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/contracts.atto",
-          "line": 36,
+          "line": 37,
           "text": "raise! new EpochRegression(proposed);"
         },
         "atto-pingora-clone.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 286,
+          "line": 288,
           "text": "raise! new Error(\"unreachable\");"
         },
         "atto-streaming-graph.atto": {
@@ -3427,12 +3447,12 @@
         },
         "atto-orleans-demo.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 190,
+          "line": 192,
           "text": "raise! new Error(\"unreachable\");"
         },
         "atto-stdio-cli-demo.atto": {
           "file": "src/latest-idioms.atto",
-          "line": 84,
+          "line": 92,
           "text": "raise new Error(\"zero window escalates\");"
         }
       }
@@ -3500,7 +3520,7 @@
         },
         "atto-pingora-clone.atto": {
           "file": "src/policy.atto",
-          "line": 169,
+          "line": 182,
           "text": "val media = media_of(head.content_types)?;"
         },
         "atto-kafka-clone.atto": {
@@ -3534,17 +3554,17 @@
       "repos": {
         "atto-pingora-clone.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 240,
+          "line": 242,
           "text": "recover |err, cursor| -> { return 99; };"
         },
         "atto-orleans-demo.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 168,
+          "line": 170,
           "text": "recover |err, cursor| -> { return 99; };"
         },
         "atto-stdio-cli-demo.atto": {
           "file": "src/latest-idioms.atto",
-          "line": 90,
+          "line": 98,
           "text": "recover (|string context| -> |err, c| -> {"
         }
       }
@@ -3558,7 +3578,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 190,
+          "line": 192,
           "text": "with timeout(5s) {"
         },
         "atto-pingora-clone.atto": {
@@ -3577,12 +3597,12 @@
       "repos": {
         "atto-pingora-clone.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 259,
+          "line": 261,
           "text": "using await load(1) as @scope {"
         },
         "atto-orleans-demo.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 86,
+          "line": 88,
           "text": "using await load(1) as @scope {"
         }
       }
@@ -3596,7 +3616,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 189,
+          "line": 191,
           "text": "using telemetry.span(\"durable.counter.recover\") as mut @span {"
         },
         "atto-pingora-clone.atto": {
@@ -3650,17 +3670,17 @@
         },
         "atto-pingora-clone.atto": {
           "file": "src/policy.atto",
-          "line": 275,
+          "line": 288,
           "text": "(!reusable(Some(all_true with {body_drained: false})), 6),"
         },
         "atto-streaming-graph.atto": {
           "file": "src/shapes.atto",
-          "line": 82,
+          "line": 110,
           "text": "set window <- window with {items: window.items.slice(1, window.items.length)};"
         },
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 89,
+          "line": 119,
           "text": "set config <- config with {partitions: PartitionCount(brokers)};"
         },
         "atto-orleans-demo.atto": {
@@ -3723,7 +3743,7 @@
         },
         "atto-pingora-clone.atto": {
           "file": "src/policy.atto",
-          "line": 180,
+          "line": 193,
           "text": "define pub const BASE_HEADERS: Record = {|"
         }
       }
@@ -3742,7 +3762,7 @@
         },
         "atto-streaming-graph.atto": {
           "file": "src/shapes.atto",
-          "line": 84,
+          "line": 112,
           "text": "set window <- window with {items: [...window.items, next]};"
         },
         "atto-orleans-demo.atto": {
@@ -3771,7 +3791,7 @@
       "repos": {
         "atto-pingora-clone.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 161,
+          "line": 164,
           "text": "val (int, string) pair = (1, \"one\");"
         },
         "atto-orleans-demo.atto": {
@@ -3795,7 +3815,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 190,
+          "line": 192,
           "text": "with timeout(5s) {"
         },
         "atto-pingora-clone.atto": {
@@ -3839,8 +3859,8 @@
         },
         "atto-streaming-graph.atto": {
           "file": "src/operators.atto",
-          "line": 260,
-          "text": "val log = await self.spawn_actor(EdgeLog(), restart: #permanent);"
+          "line": 262,
+          "text": "val log = await self.spawn_actor(EdgeLog(), restart: #permanent) with {"
         },
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
@@ -3878,7 +3898,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 148,
+          "line": 150,
           "text": "on CounterCommand.Increment(delta) -> \"counter.increment.v1|${delta}\""
         },
         "atto-pingora-clone.atto": {
@@ -3893,7 +3913,7 @@
         },
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 138,
+          "line": 168,
           "text": "stdio.out << \"topic ${name}: change ${seq}\";"
         },
         "atto-orleans-demo.atto": {
@@ -3975,7 +3995,7 @@
         },
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 88,
+          "line": 118,
           "text": "if config.partitions.value lt brokers do"
         },
         "atto-orleans-demo.atto": {
@@ -4140,12 +4160,12 @@
       "repos": {
         "atto-pingora-clone.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 157,
+          "line": 160,
           "text": "let int α = 1;"
         },
         "atto-orleans-demo.atto": {
           "file": "src/ontology.atto",
-          "line": 28,
+          "line": 34,
           "text": "let int α = 5;                      // base cost of a cold activation"
         }
       }
@@ -4178,12 +4198,12 @@
       "repos": {
         "atto-pingora-clone.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 238,
+          "line": 240,
           "text": "guard maybe is Some { return; }"
         },
         "atto-orleans-demo.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 166,
+          "line": 168,
           "text": "guard maybe is Some { return; }                    // a guard block must leave the scope"
         }
       }
@@ -4202,12 +4222,12 @@
         },
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 48,
+          "line": 78,
           "text": "^ TopicConfig(:name, :partitions, retention_ms: retention_ms ?? RetentionMs(604800000));"
         },
         "atto-orleans-demo.atto": {
           "file": "src/ontology.atto",
-          "line": 31,
+          "line": 37,
           "text": "val heap = heap_megabytes ?? 1;"
         }
       }
@@ -4221,12 +4241,12 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 197,
+          "line": 199,
           "text": ".collect(max_items = 64)).or_raise();"
         },
         "atto-pingora-clone.atto": {
           "file": "src/limits.atto",
-          "line": 71,
+          "line": 80,
           "text": ".collect(max_items = 16);"
         },
         "atto-streaming-graph.atto": {
@@ -4284,7 +4304,7 @@
       "repos": {
         "atto-pingora-clone.atto": {
           "file": "src/policy.atto",
-          "line": 107,
+          "line": 120,
           "text": "case {method: m} when m neq \"GET\" -> new Refuse(405, \"method not supported\", Some((\"Allow\", \"GET\"))),"
         },
         "atto-streaming-graph.atto": {
@@ -4319,7 +4339,7 @@
         "atto-orleans-demo.atto": {
           "file": "src/store.atto",
           "line": 69,
-          "text": "on Err() -> { s.fenced += 1; }"
+          "text": "on Err() -> { set s.fenced += 1; }"
         },
         "atto-event-sourcing.atto": {
           "file": "tip/stream.atto",
@@ -4342,7 +4362,7 @@
         },
         "atto-pingora-clone.atto": {
           "file": "src/policy.atto",
-          "line": 125,
+          "line": 138,
           "text": "Informational -> on 100..=199"
         }
       }
@@ -4442,7 +4462,7 @@
       "repos": {
         "atto-pingora-clone.atto": {
           "file": "src/policy.atto",
-          "line": 112,
+          "line": 125,
           "text": "SAFE_PATH -> match<Verdict> ROUTES.get(t) over"
         },
         "atto-stdio-cli-demo.atto": {
@@ -4461,7 +4481,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 206,
+          "line": 208,
           "text": "s.journal = take! startup.journal;"
         },
         "atto-pingora-clone.atto": {
@@ -4487,7 +4507,7 @@
         "atto-saga-engine.atto": {
           "file": "tip/coordinator.atto",
           "line": 114,
-          "text": "st.journal = take! startup.journal;"
+          "text": "set st.journal <- take! startup.journal;"
         },
         "atto-stdio-cli-demo.atto": {
           "file": "src/actor_pipeline.atto",
@@ -4505,22 +4525,22 @@
       "repos": {
         "atto-pingora-clone.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 277,
+          "line": 279,
           "text": "val int shared = share! xs.get(2);"
         },
         "atto-streaming-graph.atto": {
           "file": "src/operators.atto",
-          "line": 282,
+          "line": 286,
           "text": "topic.try_publish(share! checkpoint).or_throw();"
         },
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 128,
+          "line": 158,
           "text": "topic.try_publish(share! config).or_throw();"
         },
         "atto-orleans-demo.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 185,
+          "line": 187,
           "text": "val int shared = share! xs.get(2);"
         }
       }
@@ -4549,7 +4569,7 @@
         },
         "atto-orleans-demo.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 187,
+          "line": 189,
           "text": "val int copied = copy! xs.get(0);"
         }
       }
@@ -4563,12 +4583,12 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/contracts.atto",
-          "line": 63,
+          "line": 64,
           "text": "val detached = copy!! snapshot.state;"
         },
         "atto-streaming-graph.atto": {
           "file": "src/shapes.atto",
-          "line": 68,
+          "line": 96,
           "text": "topic.try_publish(copy!! summary).or_throw();"
         }
       }
@@ -4592,7 +4612,7 @@
         },
         "atto-orleans-demo.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 164,
+          "line": 166,
           "text": "drop! temp;"
         }
       }
@@ -4630,12 +4650,12 @@
       "repos": {
         "atto-streaming-graph.atto": {
           "file": "src/shapes.atto",
-          "line": 103,
+          "line": 131,
           "text": "^ pin! tile;"
         },
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 107,
+          "line": 137,
           "text": "^ freeze! self.known;"
         }
       }
@@ -4673,7 +4693,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/contracts.atto",
-          "line": 74,
+          "line": 75,
           "text": "^ expand! dbg(next_epoch(current, proposed));"
         },
         "atto-stdio-cli-demo.atto": {
@@ -4692,7 +4712,7 @@
       "repos": {
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 142,
+          "line": 172,
           "text": "pub fnc config_type_name() -> string :: typeof!(topic_config(\"t\", PartitionCount(1))).name end"
         },
         "atto-stdio-cli-demo.atto": {
@@ -4760,7 +4780,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 159,
+          "line": 161,
           "text": "define pub serial durable actor Counter receives CounterRequest emits CounterEvent as"
         },
         "atto-pingora-clone.atto": {
@@ -4838,7 +4858,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/contracts.atto",
-          "line": 50,
+          "line": 51,
           "text": "define pub persistent actor AlarmIndexActor implements storage.ActorPersistence<AlarmIndexState> as"
         },
         "atto-pingora-clone.atto": {
@@ -4876,8 +4896,8 @@
       "repos": {
         "atto-pingora-clone.atto": {
           "file": "src/limits.atto",
-          "line": 66,
-          "text": "define pub isolated actor HeaderFilter receives FilterHeaders as"
+          "line": 88,
+          "text": "define pub untrusted actor PluginFilter receives FilterHeaders as"
         },
         "atto-stdio-cli-demo.atto": {
           "file": "src/capabilities.atto",
@@ -4905,7 +4925,7 @@
         },
         "atto-streaming-graph.atto": {
           "file": "src/operators.atto",
-          "line": 257,
+          "line": 258,
           "text": "define pub supervisor GraphPipeline receives Start as"
         },
         "atto-kafka-clone.atto": {
@@ -4929,13 +4949,13 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 159,
+          "line": 161,
           "text": "define pub serial durable actor Counter receives CounterRequest emits CounterEvent as"
         },
         "atto-pingora-clone.atto": {
           "file": "src/limits.atto",
-          "line": 66,
-          "text": "define pub isolated actor HeaderFilter receives FilterHeaders as"
+          "line": 75,
+          "text": "define pub isolated unary actor HeaderFilter receives FilterHeaders as"
         },
         "atto-streaming-graph.atto": {
           "file": "src/main.atto",
@@ -5022,8 +5042,8 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/contracts.atto",
-          "line": 64,
-          "text": "self.handle_state(critical-write |mut s| -> { set s.last_saved <- Some(detached); });"
+          "line": 65,
+          "text": "self.handle_state(critical-write |mut s| -> { s.last_saved = Some(detached); });"
         },
         "atto-pingora-clone.atto": {
           "file": "src/main.atto",
@@ -5071,7 +5091,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/contracts.atto",
-          "line": 51,
+          "line": 52,
           "text": "state {"
         },
         "atto-pingora-clone.atto": {
@@ -5120,12 +5140,12 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 180,
+          "line": 182,
           "text": "val startup = self.take_init();"
         },
         "atto-streaming-graph.atto": {
           "file": "src/operators.atto",
-          "line": 121,
+          "line": 122,
           "text": "val startup = self.take_init();"
         },
         "atto-kafka-clone.atto": {
@@ -5164,7 +5184,7 @@
         },
         "atto-streaming-graph.atto": {
           "file": "src/operators.atto",
-          "line": 265,
+          "line": 269,
           "text": "shards.push(await spawn VertexShard() with {"
         },
         "atto-kafka-clone.atto": {
@@ -5198,12 +5218,12 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 139,
+          "line": 141,
           "text": "define pub class CounterRequest implements actors.UnaryRequest<Result<CounterReply, CounterFailure>> as"
         },
         "atto-pingora-clone.atto": {
           "file": "src/limits.atto",
-          "line": 57,
+          "line": 64,
           "text": "define pub class FilterHeaders implements actors.UnaryRequest<List<(string, string)>> as"
         },
         "atto-streaming-graph.atto": {
@@ -5247,12 +5267,12 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 221,
+          "line": 223,
           "text": "mail.respond_with(Err(CounterFailure.NotReady)).or_throw();"
         },
         "atto-pingora-clone.atto": {
           "file": "src/limits.atto",
-          "line": 75,
+          "line": 84,
           "text": "mail.respond_with(kept).or_throw();"
         },
         "atto-streaming-graph.atto": {
@@ -5315,12 +5335,12 @@
       "repos": {
         "atto-pingora-clone.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 202,
+          "line": 204,
           "text": "send 1 to upstream;"
         },
         "atto-streaming-graph.atto": {
           "file": "src/operators.atto",
-          "line": 130,
+          "line": 131,
           "text": "send mail.value to shards[index];"
         },
         "atto-kafka-clone.atto": {
@@ -5330,7 +5350,7 @@
         },
         "atto-orleans-demo.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 90,
+          "line": 92,
           "text": "send 7 to echo;"
         }
       }
@@ -5344,7 +5364,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 272,
+          "line": 274,
           "text": "for event in events do emit(event); done"
         },
         "atto-streaming-graph.atto": {
@@ -5373,12 +5393,12 @@
       "repos": {
         "atto-pingora-clone.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 167,
+          "line": 170,
           "text": "val int piped2 = 7 pipe doubler;"
         },
         "atto-streaming-graph.atto": {
           "file": "src/operators.atto",
-          "line": 274,
+          "line": 278,
           "text": "log pipe router;"
         },
         "atto-stdio-cli-demo.atto": {
@@ -5397,12 +5417,12 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 278,
+          "line": 280,
           "text": "terminate! self;   // language/actor-lifecycle-bang-v1.md"
         },
         "atto-streaming-graph.atto": {
           "file": "src/operators.atto",
-          "line": 245,
+          "line": 246,
           "text": "if all_drained do terminate! self; fi"
         },
         "atto-kafka-clone.atto": {
@@ -5436,7 +5456,7 @@
         },
         "atto-pingora-clone.atto": {
           "file": "tests/scenarios/features.atto",
-          "line": 201,
+          "line": 203,
           "text": "val ActorRef<Upstream> upstream = VirtualActor.get<Upstream>(namespace: \"proxy\", key: \"origin-1\");"
         }
       }
@@ -5450,12 +5470,12 @@
       "repos": {
         "atto-streaming-graph.atto": {
           "file": "src/operators.atto",
-          "line": 279,
+          "line": 283,
           "text": "val topic = actors.group(\"graph\").topic<Checkpoint>(\"checkpoints\");"
         },
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 122,
+          "line": 152,
           "text": "val topic = actors.group(\"kafka.admin\").topic<TopicConfig>(\"topic.changes\");"
         }
       }
@@ -5503,7 +5523,7 @@
         },
         "atto-streaming-graph.atto": {
           "file": "src/operators.atto",
-          "line": 280,
+          "line": 284,
           "text": "do nb task {"
         },
         "atto-kafka-clone.atto": {
@@ -5522,7 +5542,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 181,
+          "line": 183,
           "text": "val (base, base_rev, base_head) = match<(int, ids.Revision, string)> await startup.journal.latest_snapshot(startup.id) over"
         },
         "atto-pingora-clone.atto": {
@@ -5600,7 +5620,7 @@
         },
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 115,
+          "line": 145,
           "text": "val Future<Array<TopicConfig>> batch = select<TopicConfig>(4) over"
         }
       }
@@ -5629,7 +5649,7 @@
         },
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
-          "line": 138,
+          "line": 168,
           "text": "stdio.out << \"topic ${name}: change ${seq}\";"
         },
         "atto-orleans-demo.atto": {
@@ -5696,7 +5716,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 189,
+          "line": 191,
           "text": "using telemetry.span(\"durable.counter.recover\") as mut @span {"
         },
         "atto-pingora-clone.atto": {
@@ -5750,12 +5770,12 @@
         },
         "atto-pingora-clone.atto": {
           "file": "src/main.atto",
-          "line": 27,
+          "line": 19,
           "text": "#![permissions(net.listen(\"127.0.0.1:18080\"), net.connect(\"127.0.0.1:18081\"))]"
         },
         "atto-kafka-clone.atto": {
           "file": "src/main.atto",
-          "line": 14,
+          "line": 10,
           "text": "#![permissions(net.listen(\"127.0.0.1:19092\"))]"
         }
       }
@@ -5776,6 +5796,374 @@
           "file": "tip/cart.atto",
           "line": 54,
           "text": "pub fnc decide(CartState state, CartCommand command) -> Result<CartEvent, Rejection> ::"
+        }
+      }
+    },
+    {
+      "id": "tuple-element-select",
+      "area": "expressions",
+      "spec": "decisions/2026-12-31-open-surface-forms.md",
+      "count": 4,
+      "app_count": 3,
+      "repos": {
+        "atto-pingora-clone.atto": {
+          "file": "src/pool.atto",
+          "line": 251,
+          "text": "^ Ok(outcome.or_throw().0);"
+        },
+        "atto-streaming-graph.atto": {
+          "file": "src/shapes.atto",
+          "line": 90,
+          "text": "^ key.0.value.to_u64() * 31 + key.1.value.to_u64();"
+        },
+        "atto-kafka-clone.atto": {
+          "file": "src/controller/raft.atto",
+          "line": 60,
+          "text": "ensures |result| -> result.0.current_term.value gte state.current_term.value;"
+        },
+        "atto-orleans-demo.atto": {
+          "file": "tests/scenarios/tuples.atto",
+          "line": 17,
+          "text": "check(a.0 == 20 && a.1 == 22, \"tuple() with .0/.1\");"
+        }
+      }
+    },
+    {
+      "id": "dotted-builtin-import",
+      "area": "imports",
+      "spec": "decisions/2026-12-31-open-surface-forms.md",
+      "count": 3,
+      "app_count": 3,
+      "repos": {
+        "atto-durable-objects.atto": {
+          "file": "src/durable/directory.atto",
+          "line": 21,
+          "text": "import sqlite from std.db.sqlite;"
+        },
+        "atto-kafka-clone.atto": {
+          "file": "src/main.atto",
+          "line": 13,
+          "text": "import signals from std.process.signals;"
+        },
+        "atto-stdio-cli-demo.atto": {
+          "file": "src/batch_data.atto",
+          "line": 2,
+          "text": "import namespace sqlite from std.db.sqlite;"
+        }
+      }
+    },
+    {
+      "id": "using-capability-arg",
+      "area": "callables",
+      "spec": "decisions/2026-12-31-open-surface-forms.md",
+      "count": 2,
+      "app_count": 2,
+      "repos": {
+        "atto-durable-objects.atto": {
+          "file": "src/durable/ids.atto",
+          "line": 149,
+          "text": "^ id_from_name(using authority, object_namespace, name_text);"
+        },
+        "atto-stdio-cli-demo.atto": {
+          "file": "src/latest-idioms.atto",
+          "line": 14,
+          "text": "^ await caps.first_line(using tail, \"./logs/app.log\");"
+        }
+      }
+    },
+    {
+      "id": "state-container-state-block",
+      "area": "declarations",
+      "spec": "decisions/2026-12-31-open-surface-forms.md",
+      "count": 2,
+      "app_count": 1,
+      "repos": {
+        "atto-durable-objects.atto": {
+          "file": "src/durable/lock_queue.atto",
+          "line": 104,
+          "text": "define pub state container TenantLockQueues implements TenantQueueProtocol as"
+        },
+        "atto-pingora-clone.atto": {
+          "file": "tests/scenarios/features.atto",
+          "line": 28,
+          "text": "define state container Pool as"
+        }
+      }
+    },
+    {
+      "id": "supervisor-spawn-options",
+      "area": "actors",
+      "spec": "decisions/2026-12-31-open-surface-forms.md",
+      "count": 2,
+      "app_count": 2,
+      "repos": {
+        "atto-streaming-graph.atto": {
+          "file": "src/operators.atto",
+          "line": 262,
+          "text": "val log = await self.spawn_actor(EdgeLog(), restart: #permanent) with {"
+        },
+        "atto-kafka-clone.atto": {
+          "file": "src/broker.atto",
+          "line": 65,
+          "text": "val partition = await self.spawn_actor(leader.PartitionLeader(), restart: #permanent) with {"
+        }
+      }
+    },
+    {
+      "id": "unary-actor",
+      "area": "actors",
+      "spec": "decisions/2026-12-31-open-surface-forms.md",
+      "count": 2,
+      "app_count": 1,
+      "repos": {
+        "atto-pingora-clone.atto": {
+          "file": "src/limits.atto",
+          "line": 75,
+          "text": "define pub isolated unary actor HeaderFilter receives FilterHeaders as"
+        },
+        "atto-stdio-cli-demo.atto": {
+          "file": "verification/structured_lookup_tasks.atto",
+          "line": 8,
+          "text": "define unary actor LookupService receives LookupRequest sends int as"
+        }
+      }
+    },
+    {
+      "id": "written-receiver",
+      "area": "callables",
+      "spec": "decisions/2026-12-31-method-receivers-and-field-writes.md",
+      "count": 2,
+      "app_count": 2,
+      "repos": {
+        "atto-pingora-clone.atto": {
+          "file": "src/limits.atto",
+          "line": 52,
+          "text": "pub release(mut this)() -> void {"
+        },
+        "atto-stdio-cli-demo.atto": {
+          "file": "src/batch_data.atto",
+          "line": 26,
+          "text": "pub append(mut self)(String line, String level) -> Result<bool, String> {"
+        }
+      }
+    },
+    {
+      "id": "pattern-value",
+      "area": "patterns",
+      "spec": "language/first-class-pattern-values-v1.md",
+      "count": 2,
+      "app_count": 2,
+      "repos": {
+        "atto-pingora-clone.atto": {
+          "file": "src/policy.atto",
+          "line": 103,
+          "text": "define pub const CACHEABLE: Pattern[] = [on 200, on 203, on 301];"
+        },
+        "atto-kafka-clone.atto": {
+          "file": "src/admin/topics.atto",
+          "line": 58,
+          "text": "define pub const RETRIABLE: Pattern[] = [on 6, on 7];"
+        }
+      }
+    },
+    {
+      "id": "assert-module",
+      "area": "testing",
+      "spec": "language/standard-assert-module-v1.md",
+      "count": 6,
+      "app_count": 3,
+      "repos": {
+        "atto-durable-objects.atto": {
+          "file": "tests/scenarios/durable_tip_self_test.atto",
+          "line": 71,
+          "text": "assert.equal(from_snapshot, live);"
+        },
+        "atto-streaming-graph.atto": {
+          "file": "formal/invariants.atto",
+          "line": 89,
+          "text": "assert.true(I4_INGRESS_BOUNDED);"
+        },
+        "atto-kafka-clone.atto": {
+          "file": "tests/scenarios/kafka_tip_self_test.atto",
+          "line": 27,
+          "text": "assert.equal(batch.header.records_count, 1);"
+        },
+        "atto-orleans-demo.atto": {
+          "file": "tests/scenarios/globals.atto",
+          "line": 32,
+          "text": "assert.true(true);"
+        },
+        "atto-saga-engine.atto": {
+          "file": "tip/parity_test.atto",
+          "line": 51,
+          "text": "assert.equal::do s.phase_code(tip), executed;"
+        },
+        "atto-event-sourcing.atto": {
+          "file": "tip/parity_test.atto",
+          "line": 37,
+          "text": "assert.equal::do accepted, next.is_ok();"
+        }
+      }
+    },
+    {
+      "id": "bundle-alias",
+      "area": "types",
+      "spec": "language/parametric-bundles-inference-v1.md",
+      "count": 2,
+      "app_count": 2,
+      "repos": {
+        "atto-streaming-graph.atto": {
+          "file": "src/shapes.atto",
+          "line": 68,
+          "text": "type SummaryBatch = <type=CheckpointSummary, size=4>;"
+        },
+        "atto-kafka-clone.atto": {
+          "file": "src/admin/topics.atto",
+          "line": 70,
+          "text": "type Placement = <type=int, size=3>;             // broker ids of three replicas"
+        }
+      }
+    },
+    {
+      "id": "bundle-derive",
+      "area": "types",
+      "spec": "language/parametric-bundles-inference-v1.md",
+      "count": 2,
+      "app_count": 2,
+      "repos": {
+        "atto-streaming-graph.atto": {
+          "file": "src/shapes.atto",
+          "line": 69,
+          "text": "type SummaryPair = SummaryBatch with {size=2};"
+        },
+        "atto-kafka-clone.atto": {
+          "file": "src/admin/topics.atto",
+          "line": 71,
+          "text": "type LeaderOnly = Placement with {size=1};"
+        }
+      }
+    },
+    {
+      "id": "infer-binder",
+      "area": "types",
+      "spec": "language/parametric-bundles-inference-v1.md",
+      "count": 2,
+      "app_count": 1,
+      "repos": {
+        "atto-streaming-graph.atto": {
+          "file": "src/shapes.atto",
+          "line": 82,
+          "text": "const Array<infer B from SummaryBatch> seeded = ["
+        },
+        "atto-orleans-demo.atto": {
+          "file": "tests/scenarios/tuples.atto",
+          "line": 20,
+          "text": "val Tuple<infer T> c = .(1, true);"
+        }
+      }
+    },
+    {
+      "id": "bundle-specialized-literal",
+      "area": "expressions",
+      "spec": "language/parametric-bundles-inference-v1.md",
+      "count": 2,
+      "app_count": 2,
+      "repos": {
+        "atto-streaming-graph.atto": {
+          "file": "src/shapes.atto",
+          "line": 77,
+          "text": "] with SummaryPair;"
+        },
+        "atto-kafka-clone.atto": {
+          "file": "src/admin/topics.atto",
+          "line": 73,
+          "text": "pub fnc default_placement() -> Array<Placement> :: [0, 1, 2] as Placement end"
+        }
+      }
+    },
+    {
+      "id": "contextual-construct",
+      "area": "expressions",
+      "spec": "language/parametric-bundles-inference-v1.md",
+      "count": 2,
+      "app_count": 2,
+      "repos": {
+        "atto-streaming-graph.atto": {
+          "file": "src/shapes.atto",
+          "line": 75,
+          "text": "make {revision: revision - 1, live_edges: live_edges, affected: 0},"
+        },
+        "atto-kafka-clone.atto": {
+          "file": "src/admin/topics.atto",
+          "line": 49,
+          "text": "^ make {name: name, partitions: PartitionCount(1), retention_ms: RetentionMs(86400000)};"
+        }
+      }
+    },
+    {
+      "id": "integer-div-trunc",
+      "area": "expressions",
+      "spec": "decisions/2026-12-31-int-division.md",
+      "count": 4,
+      "app_count": 4,
+      "repos": {
+        "atto-durable-objects.atto": {
+          "file": "src/durable/counter.atto",
+          "line": 94,
+          "text": "^ if Integer.div_trunc(after, MILESTONE_EVERY) gt Integer.div_trunc(before, MILESTONE_EVERY)"
+        },
+        "atto-pingora-clone.atto": {
+          "file": "src/limits.atto",
+          "line": 23,
+          "text": "^ Integer.div_trunc(bytes + 1023, 1024) * 1024;"
+        },
+        "atto-streaming-graph.atto": {
+          "file": "bench/workload.atto",
+          "line": 106,
+          "text": "unless report.fresh_updates eq UPDATES and report.checkpoints eq Integer.div_trunc(UPDATES, CHECKPOINT_EVERY) {"
+        },
+        "atto-kafka-clone.atto": {
+          "file": "src/controller/raft.atto",
+          "line": 73,
+          "text": "pub fnc majority(int voters) -> int :: Integer.div_trunc(voters, 2) + 1 end   // `/` would give a double"
+        }
+      }
+    },
+    {
+      "id": "dotted-module-name",
+      "area": "imports",
+      "spec": "decisions/2026-12-31-dotted-module-names.md",
+      "count": 2,
+      "app_count": 2,
+      "repos": {
+        "atto-kafka-clone.atto": {
+          "file": "src/admin/topics.atto",
+          "line": 19,
+          "text": "define pub module kafka.admin as"
+        },
+        "atto-orleans-demo.atto": {
+          "file": "src/ontology.atto",
+          "line": 27,
+          "text": "define pub module orleans.catalogue as"
+        }
+      }
+    },
+    {
+      "id": "byval-param",
+      "area": "ownership",
+      "spec": "decisions/2026-12-31-ownership-operators-call-site-only.md",
+      "count": 2,
+      "app_count": 2,
+      "repos": {
+        "atto-streaming-graph.atto": {
+          "file": "src/shapes.atto",
+          "line": 89,
+          "text": "pub fnc edge_hash(byval EdgeKey key) -> u64 {"
+        },
+        "atto-kafka-clone.atto": {
+          "file": "src/admin/topics.atto",
+          "line": 54,
+          "text": "pub fnc key_bytes(byval OrderPlaced order) -> int :: order.order_id.length + 8 end"
         }
       }
     }

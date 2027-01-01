@@ -4,16 +4,16 @@ Rule: every feature is used by at least 2 of these 8 repositories.
 
 Repositories: `atto-durable-objects.atto`, `atto-pingora-clone.atto`, `atto-streaming-graph.atto`, `atto-kafka-clone.atto`, `atto-orleans-demo.atto`, `atto-saga-engine.atto`, `atto-event-sourcing.atto`, `atto-stdio-cli-demo.atto`
 
-Result: **192 / 192 features covered**.
+Result: **209 / 209 features covered**.
 
-Comments and string contents do not count. "App repos" counts repos that use the feature outside `tests/`, `verification/` and `scenarios/` fixtures. 27 covered features reach 2 only through fixtures: `option-sugar`, `tuple-bracket-type`, `refined-type`, `type-alias`, `decimal-double`, `abstract-class`, `record-decl`, `state-container`, `static-method`, `callable-call-member`, `callable-apply`, `callable-partial-hole`, `callable-signature-bang`, `const-local`, `match-arm-type`, `try-catch-finally`, `recover`, `using-const-alias`, `brace-bar-record`, `tuple-literal`, `bool-builtins`, `unicode-identifiers`, `nested-block-comment`, `is-type-test`, `persistent-actor`, `virtual-actor`, `virtual-actor-get`.
+Comments and string contents do not count. "App repos" counts repos that use the feature outside `tests/`, `verification/` and `scenarios/` fixtures. 30 covered features reach 2 only through fixtures: `option-sugar`, `tuple-bracket-type`, `refined-type`, `type-alias`, `decimal-double`, `abstract-class`, `record-decl`, `state-container`, `static-method`, `callable-call-member`, `callable-apply`, `callable-partial-hole`, `callable-signature-bang`, `const-local`, `match-arm-type`, `try-catch-finally`, `recover`, `using-const-alias`, `brace-bar-record`, `tuple-literal`, `bool-builtins`, `unicode-identifiers`, `nested-block-comment`, `is-type-test`, `persistent-actor`, `virtual-actor`, `virtual-actor-get`, `state-container-state-block`, `unary-actor`, `infer-binder`.
 
 | Feature | Area | Repos | App repos | Spec |
 | --- | --- | --- | --- | --- |
 | [`import-namespace-default`](#import-namespace-default) | imports | 8 | 8 | `language/static-imports-v2.md` |
 | [`import-ns-synonym`](#import-ns-synonym) | imports | 5 | 4 | `language/static-imports-v2.md` |
-| [`import-project-root`](#import-project-root) | imports | 7 | 7 | `language/static-imports-v2.md` |
-| [`define-module`](#define-module) | imports | 3 | 2 | `spec/09-modules-and-aot.md` |
+| [`import-project-root`](#import-project-root) | imports | 8 | 8 | `language/static-imports-v2.md` |
+| [`define-module`](#define-module) | imports | 3 | 3 | `spec/09-modules-and-aot.md` |
 | [`annotation-java-style`](#annotation-java-style) | annotations | 3 | 3 | `language/unified-annotations-attributes-v1.md` |
 | [`annotation-declaration`](#annotation-declaration) | annotations | 2 | 2 | `language/unified-annotations-attributes-v1.md` |
 | [`annotation-retention-target`](#annotation-retention-target) | annotations | 2 | 2 | `language/unified-annotations-attributes-v1.md` |
@@ -92,8 +92,8 @@ Comments and string contents do not count. "App repos" counts repos that use the
 | [`callable-compose`](#callable-compose) | callables | 2 | 2 | `language/explicit-invocation-v1.md` |
 | [`paren-free-plain-call`](#paren-free-plain-call) | callables | 2 | 2 | `language/unparenthesized-invocation-v1.md` |
 | [`set-arrow-local`](#set-arrow-local) | mutation | 8 | 7 | `spec/27-optional-and-named-arguments.md` |
-| [`set-arrow-field`](#set-arrow-field) | mutation | 6 | 6 | `decisions/2026-12-31-method-receivers-and-field-writes.md` |
-| [`set-compound`](#set-compound) | mutation | 5 | 5 | `language/math-mutation-named-shapes-v1.md` |
+| [`set-arrow-field`](#set-arrow-field) | mutation | 8 | 8 | `decisions/2026-12-31-method-receivers-and-field-writes.md` |
+| [`set-compound`](#set-compound) | mutation | 6 | 6 | `language/math-mutation-named-shapes-v1.md` |
 | [`set-increment`](#set-increment) | mutation | 2 | 2 | `language/math-mutation-named-shapes-v1.md` |
 | [`let-mut`](#let-mut) | mutation | 8 | 8 | `language/local-binding-mutability-v1.md` |
 | [`val-binding`](#val-binding) | mutation | 8 | 8 | `language/local-binding-mutability-v1.md` |
@@ -202,6 +202,23 @@ Comments and string contents do not count. "App repos" counts repos that use the
 | [`telemetry-span`](#telemetry-span) | actors | 8 | 8 | `spec/27-telemetry-source-identity-and-tracing.md` |
 | [`permissions-attribute`](#permissions-attribute) | actors | 3 | 3 | `language/host-permissions-v1.md` |
 | [`event-sourcing-decide-apply`](#event-sourcing-decide-apply) | actors | 2 | 2 | `architecture/event-sourced-actors-v1.md` |
+| [`tuple-element-select`](#tuple-element-select) | expressions | 4 | 3 | `decisions/2026-12-31-open-surface-forms.md` |
+| [`dotted-builtin-import`](#dotted-builtin-import) | imports | 3 | 3 | `decisions/2026-12-31-open-surface-forms.md` |
+| [`using-capability-arg`](#using-capability-arg) | callables | 2 | 2 | `decisions/2026-12-31-open-surface-forms.md` |
+| [`state-container-state-block`](#state-container-state-block) | declarations | 2 | 1 | `decisions/2026-12-31-open-surface-forms.md` |
+| [`supervisor-spawn-options`](#supervisor-spawn-options) | actors | 2 | 2 | `decisions/2026-12-31-open-surface-forms.md` |
+| [`unary-actor`](#unary-actor) | actors | 2 | 1 | `decisions/2026-12-31-open-surface-forms.md` |
+| [`written-receiver`](#written-receiver) | callables | 2 | 2 | `decisions/2026-12-31-method-receivers-and-field-writes.md` |
+| [`pattern-value`](#pattern-value) | patterns | 2 | 2 | `language/first-class-pattern-values-v1.md` |
+| [`assert-module`](#assert-module) | testing | 6 | 3 | `language/standard-assert-module-v1.md` |
+| [`bundle-alias`](#bundle-alias) | types | 2 | 2 | `language/parametric-bundles-inference-v1.md` |
+| [`bundle-derive`](#bundle-derive) | types | 2 | 2 | `language/parametric-bundles-inference-v1.md` |
+| [`infer-binder`](#infer-binder) | types | 2 | 1 | `language/parametric-bundles-inference-v1.md` |
+| [`bundle-specialized-literal`](#bundle-specialized-literal) | expressions | 2 | 2 | `language/parametric-bundles-inference-v1.md` |
+| [`contextual-construct`](#contextual-construct) | expressions | 2 | 2 | `language/parametric-bundles-inference-v1.md` |
+| [`integer-div-trunc`](#integer-div-trunc) | expressions | 4 | 4 | `decisions/2026-12-31-int-division.md` |
+| [`dotted-module-name`](#dotted-module-name) | imports | 2 | 2 | `decisions/2026-12-31-dotted-module-names.md` |
+| [`byval-param`](#byval-param) | ownership | 2 | 2 | `decisions/2026-12-31-ownership-operators-call-site-only.md` |
 
 ## Where each feature is used
 
@@ -221,7 +238,7 @@ The first use in each repository, preferring application code.
 ### import-ns-synonym
 
 - durable-objects: `src/durable/ids.atto:13` `import ns text from std.text;          // 'ns' is an exact synonym for 'namespace'`
-- pingora-clone: `src/main.atto:24` `import ns text from std.text;`
+- pingora-clone: `src/main.atto:26` `import ns text from std.text;`
 - kafka-clone: `src/partition/stdio_bridge.atto:22` `import ns text from std.text;`
 - orleans-demo: `tests/scenarios/features.atto:4` `import namespace stdio from std.io;`
 - stdio-cli-demo: `src/batch_data.atto:2` `import namespace sqlite from std.db.sqlite;`
@@ -235,16 +252,17 @@ The first use in each repository, preferring application code.
 - orleans-demo: `src/gap-fill.atto:12` `import ids from +src/identity;`
 - saga-engine: `tip/coordinator.atto:22` `import s from +tip/saga;`
 - event-sourcing: `tip/main.atto:7` `import c from +tip/cart;`
+- stdio-cli-demo: `src/latest-idioms.atto:8` `import caps from +src/capabilities;`
 
 ### define-module
 
-- kafka-clone: `src/admin/topics.atto:19` `define pub module admin as`
-- orleans-demo: `tests/scenarios/features.atto:51` `define module GrainModule as`
+- kafka-clone: `src/admin/topics.atto:19` `define pub module kafka.admin as`
+- orleans-demo: `src/ontology.atto:27` `define pub module orleans.catalogue as`
 - stdio-cli-demo: `src/batch_data.atto:6` `define pub module batch_data as`
 
 ### annotation-java-style
 
-- kafka-clone: `src/admin/topics.atto:104` `@Override`
+- kafka-clone: `src/admin/topics.atto:134` `@Override`
 - saga-engine: `tip/coordinator.atto:27` `@retention(#runtime)`
 - event-sourcing: `tip/cart.atto:18` `@retention(#binary)`
 
@@ -270,8 +288,8 @@ The first use in each repository, preferring application code.
 ### attribute-inner
 
 - durable-objects: `src/main.atto:22` `#![permissions(net.listen("127.0.0.1:18790"), fs.read_write("./data"))]`
-- pingora-clone: `src/main.atto:27` `#![permissions(net.listen("127.0.0.1:18080"), net.connect("127.0.0.1:18081"))]`
-- kafka-clone: `src/main.atto:14` `#![permissions(net.listen("127.0.0.1:19092"))]`
+- pingora-clone: `src/main.atto:19` `#![permissions(net.listen("127.0.0.1:18080"), net.connect("127.0.0.1:18081"))]`
+- kafka-clone: `src/main.atto:10` `#![permissions(net.listen("127.0.0.1:19092"))]`
 - saga-engine: `tip/coordinator.atto:18` `#![deny(unsafe)]`
 - event-sourcing: `tip/cart.atto:10` `#![deny(unsafe)]`
 
@@ -292,7 +310,7 @@ The first use in each repository, preferring application code.
 
 ### annotation-override-throws
 
-- kafka-clone: `src/admin/topics.atto:104` `@Override`
+- kafka-clone: `src/admin/topics.atto:134` `@Override`
 - saga-engine: `tip/policies.atto:35` `@Throws(PolicyViolation)`
 
 ### newtype
@@ -318,17 +336,17 @@ The first use in each repository, preferring application code.
 ### const-generics
 
 - streaming-graph: `src/shapes.atto:19` `define pub struct Tile<const usize W> as`
-- kafka-clone: `src/admin/topics.atto:60` `define pub struct Assignment<const usize B, const usize P> as`
+- kafka-clone: `src/admin/topics.atto:90` `define pub struct Assignment<const usize B, const usize P> as`
 
 ### option-sugar
 
-- pingora-clone: `tests/scenarios/features.atto:173` `val int? maybe2 = 5;`
-- orleans-demo: `tests/scenarios/features.atto:130` `val int? maybe2 = 5;`
+- pingora-clone: `tests/scenarios/features.atto:176` `val int? maybe2 = 5;`
+- orleans-demo: `tests/scenarios/features.atto:132` `val int? maybe2 = 5;`
 
 ### result-type
 
-- durable-objects: `src/durable/contracts.atto:56` `pub susp fnc load_state(ids.DurableObjectId stream) -> Result<Option<storage.Snapshot<AlarmIndexStat`
-- pingora-clone: `src/policy.atto:139` `pub fnc media_of(List<string> content_types) -> Result<Media, string> {`
+- durable-objects: `src/durable/contracts.atto:57` `pub susp fnc load_state(ids.DurableObjectId stream) -> Result<Option<storage.Snapshot<AlarmIndexStat`
+- pingora-clone: `src/policy.atto:152` `pub fnc media_of(List<string> content_types) -> Result<Media, string> {`
 - streaming-graph: `bench/workload.atto:65` `pub fnc run_pure(List<g.EdgeUpdate> log) -> Result<BenchReport, string> {`
 - kafka-clone: `src/broker.atto:108` `val Result<Option<Bytes>, IoError> read = (socket.reader(max_bytes = READ_CHUNK) >>);`
 - orleans-demo: `src/gap-fill.atto:33` `pub fnc upgrade(GrainVersion live, GrainVersion offered) -> Result<GrainVersion, UpgradeError>`
@@ -359,7 +377,7 @@ The first use in each repository, preferring application code.
 
 ### refined-type
 
-- pingora-clone: `tests/scenarios/features.atto:196` `type Positive = i32 where self > 0;`
+- pingora-clone: `tests/scenarios/features.atto:96` `type Positive = i32 where self > 0;`
 - kafka-clone: `src/admin/topics.atto:37` `type RetentionMs = i64 where self >= 60000;               // at least a minute`
 
 ### union-type
@@ -380,19 +398,19 @@ The first use in each repository, preferring application code.
 ### sized-integers
 
 - durable-objects: `src/durable/directory.atto:75` `let u64 next_epoch: 1;`
-- pingora-clone: `src/policy.atto:252` `pub fnc expiry_decision(i64 now, i64 opened, i64 last_idle, i64 age_limit, i64 idle_limit) -> Expiry`
+- pingora-clone: `src/policy.atto:265` `pub fnc expiry_decision(i64 now, i64 opened, i64 last_idle, i64 age_limit, i64 idle_limit) -> Expiry`
 - streaming-graph: `bench/workload.atto:29` `private i64 state = 20261223;`
 - kafka-clone: `src/admin/topics.atto:33` `i64 amount;`
 - orleans-demo: `src/grains.atto:32` `pub fnc decide(i64 current, CounterOp op) -> Result<i64, GrainError>`
 
 ### decimal-double
 
-- pingora-clone: `tests/scenarios/features.atto:147` `val float rate = 1.5;`
-- orleans-demo: `tests/scenarios/features.atto:119` `val float rate = 1.5;`
+- pingora-clone: `tests/scenarios/features.atto:150` `val float rate = 1.5;`
+- orleans-demo: `tests/scenarios/features.atto:121` `val float rate = 1.5;`
 
 ### struct
 
-- durable-objects: `src/durable/contracts.atto:46` `define pub struct AlarmIndexState as`
+- durable-objects: `src/durable/contracts.atto:47` `define pub struct AlarmIndexState as`
 - pingora-clone: `src/main.atto:137` `define pub struct Observe as`
 - streaming-graph: `bench/workload.atto:56` `define pub struct BenchReport as`
 - kafka-clone: `src/admin/topics.atto:31` `define pub struct OrderPlaced as`
@@ -426,9 +444,9 @@ The first use in each repository, preferring application code.
 ### class-extends-implements
 
 - durable-objects: `src/durable/contracts.atto:25` `define pub class EpochRegression extends Error as`
-- pingora-clone: `src/limits.atto:57` `define pub class FilterHeaders implements actors.UnaryRequest<List<(string, string)>> as`
+- pingora-clone: `src/limits.atto:64` `define pub class FilterHeaders implements actors.UnaryRequest<List<(string, string)>> as`
 - streaming-graph: `src/main.atto:2` `define class Update implements UnaryRequest<int> as`
-- kafka-clone: `src/admin/topics.atto:100` `define pub class StaticMetadata implements MetadataSource as`
+- kafka-clone: `src/admin/topics.atto:130` `define pub class StaticMetadata implements MetadataSource as`
 - orleans-demo: `src/grains.atto:46` `define pub class CounterRequest implements actors.UnaryRequest<Result<i64, GrainError>> as`
 - saga-engine: `tip/coordinator.atto:77` `define pub class RunSaga implements actors.UnaryRequest<Result<SagaReceipt, string>> as`
 - event-sourcing: `tip/schema.atto:43` `define pub final class AddedRow extends StoredEvent as`
@@ -437,20 +455,20 @@ The first use in each repository, preferring application code.
 ### interface
 
 - durable-objects: `src/durable/directory.atto:280` `define pub interface AlarmIndex as`
-- kafka-clone: `src/admin/topics.atto:96` `define pub interface MetadataSource as`
+- kafka-clone: `src/admin/topics.atto:126` `define pub interface MetadataSource as`
 - saga-engine: `tip/coordinator.atto:54` `define pub interface SagaJournal as`
-- stdio-cli-demo: `src/latest-idioms.atto:113` `define pub interface Schedulable as`
+- stdio-cli-demo: `src/latest-idioms.atto:121` `define pub interface Schedulable as`
 
 ### trait
 
 - durable-objects: `src/durable/storage.atto:123` `define pub trait ActorPersistence<S> as`
 - pingora-clone: `tests/scenarios/features.atto:21` `define trait Handler as`
-- stdio-cli-demo: `src/latest-idioms.atto:117` `define pub trait Audited as`
+- stdio-cli-demo: `src/latest-idioms.atto:125` `define pub trait Audited as`
 
 ### enum-adt
 
 - durable-objects: `src/durable/counter.atto:23` `define pub enum CounterCommand as`
-- pingora-clone: `src/policy.atto:133` `define pub enum Media as`
+- pingora-clone: `src/policy.atto:146` `define pub enum Media as`
 - streaming-graph: `src/adapters.atto:117` `define pub enum SinkStop as`
 - kafka-clone: `src/groups/coordinator.atto:49` `define pub enum GroupError as`
 - orleans-demo: `src/gap-fill.atto:26` `define pub enum UpgradeError as`
@@ -460,7 +478,7 @@ The first use in each repository, preferring application code.
 ### pattern-enum
 
 - durable-objects: `src/durable/counter.atto:44` `Negative -> on < 0`
-- pingora-clone: `src/policy.atto:125` `Informational -> on 100..=199`
+- pingora-clone: `src/policy.atto:138` `Informational -> on 100..=199`
 - kafka-clone: `src/broker.atto:36` `None_ -> on 0`
 
 ### record-decl
@@ -473,7 +491,7 @@ The first use in each repository, preferring application code.
 - durable-objects: `src/durable/counter.atto:18` `define pub const MAX_COUNT: int = 1000000000;`
 - pingora-clone: `src/limits.atto:31` `define pub const PULL_SIZE: Fnc<int, int> = clamp_pull::compose round_to_kib;`
 - streaming-graph: `bench/workload.atto:22` `define pub const UPDATES: int = 1000;`
-- kafka-clone: `src/broker.atto:27` `define pub const TOPIC: string = "atto";`
+- kafka-clone: `src/admin/topics.atto:58` `define pub const RETRIABLE: Pattern[] = [on 6, on 7];`
 - orleans-demo: `src/silo.atto:26` `define pub const IDLE_AFTER: Duration = 30s;`
 - saga-engine: `tip/policies.atto:75` `define pub const BACKOFF_FROM_50: Fnc<int, int> = backoff_ms::partial ::, 50;`
 - event-sourcing: `tip/cart.atto:12` `define pub const MAX_ITEMS: int = 3;`
@@ -496,7 +514,7 @@ The first use in each repository, preferring application code.
 ### fnc-overload-arity
 
 - pingora-clone: `src/gap-fill.atto:29` `fnc respond(int status, int body_len) -> int {`
-- kafka-clone: `src/admin/topics.atto:53` `pub fnc topic_config(string name) -> TopicConfig {`
+- kafka-clone: `src/admin/topics.atto:83` `pub fnc topic_config(string name) -> TopicConfig {`
 
 ### class-invariant
 
@@ -518,7 +536,7 @@ The first use in each repository, preferring application code.
 ### layout
 
 - streaming-graph: `src/graph_domain.atto:71` `define pub layout EdgeLogColumns for EdgeUpdate as`
-- kafka-clone: `src/admin/topics.atto:79` `define pub layout OffsetIndexColumns for IndexEntry as`
+- kafka-clone: `src/admin/topics.atto:109` `define pub layout OffsetIndexColumns for IndexEntry as`
 
 ### capability
 
@@ -558,14 +576,14 @@ The first use in each repository, preferring application code.
 ### static-method
 
 - pingora-clone: `tests/scenarios/features.atto:85` `pub static fnc make(int v): Wrap<int> { return new Wrap<int>(v); }`
-- stdio-cli-demo: `src/latest-idioms.atto:136` `pub static fnc nightly(): SyncJob {`
+- stdio-cli-demo: `src/latest-idioms.atto:144` `pub static fnc nightly(): SyncJob {`
 
 ### susp-effect
 
-- durable-objects: `src/durable/contracts.atto:56` `pub susp fnc load_state(ids.DurableObjectId stream) -> Result<Option<storage.Snapshot<AlarmIndexStat`
+- durable-objects: `src/durable/contracts.atto:57` `pub susp fnc load_state(ids.DurableObjectId stream) -> Result<Option<storage.Snapshot<AlarmIndexStat`
 - pingora-clone: `guest/v0/main.atto:6` `susp receive(ActorMail<String> mail): void {`
 - streaming-graph: `bench/workload.atto:96` `pub susp fnc main() -> int {`
-- kafka-clone: `src/admin/topics.atto:97` `susp fnc topics() -> List<TopicConfig>;`
+- kafka-clone: `src/admin/topics.atto:127` `susp fnc topics() -> List<TopicConfig>;`
 - orleans-demo: `src/grains.atto:84` `susp receive(ActorMail<CounterRequest | Deactivate> mail) -> void using state.read, state.write {`
 - saga-engine: `tip/coordinator.atto:55` `susp fnc append(p.OrderId order, SagaEvent event) -> Result<void, string>;`
 - event-sourcing: `tip/main.atto:14` `susp fnc send(ActorRef<es.CartAggregate> cart, int expected, c.CartCommand command) -> Result<es.Rev`
@@ -575,12 +593,12 @@ The first use in each repository, preferring application code.
 
 - durable-objects: `tests/scenarios/durable_tip_self_test.atto:52` `fnc *gen deltas(int seed, int n): Generator<int> {`
 - streaming-graph: `bench/workload.atto:37` `pub fnc *gen seeded_log(int updates): Generator<g.EdgeUpdate> {`
-- stdio-cli-demo: `src/latest-idioms.atto:55` `fnc *gen countdown(int n): Generator<int> {`
+- stdio-cli-demo: `src/latest-idioms.atto:63` `fnc *gen countdown(int n): Generator<int> {`
 
 ### yield-delegate
 
 - streaming-graph: `src/adapters.atto:82` `yield* final_barrier(high, last_barrier);`
-- stdio-cli-demo: `src/latest-idioms.atto:65` `yield* countdown(n);`
+- stdio-cli-demo: `src/latest-idioms.atto:73` `yield* countdown(n);`
 
 ### return-first-header
 
@@ -592,7 +610,7 @@ The first use in each repository, preferring application code.
 - durable-objects: `src/durable/ids.atto:94` `mtd (self: DurableObjectId) same_tenant(TenantId other) -> bool :: self.tenant eq other end`
 - pingora-clone: `src/limits.atto:34` `pub fnc pull_size(int requested) -> int :: PULL_SIZE(requested) end`
 - streaming-graph: `bench/workload.atto:34` `pub fnc below(i64 bound) -> i64 :: self.next() % bound end`
-- kafka-clone: `src/admin/topics.atto:142` `pub fnc config_type_name() -> string :: typeof!(topic_config("t", PartitionCount(1))).name end`
+- kafka-clone: `src/admin/topics.atto:54` `pub fnc key_bytes(byval OrderPlaced order) -> int :: order.order_id.length + 8 end`
 - orleans-demo: `src/identity.atto:19` `pub fnc counter_id(i64 key) -> GrainId :: new GrainId(GrainType("counter"), key) end`
 - saga-engine: `tip/coordinator.atto:63` `pub fnc apply_event(s.Phase phase, SagaEvent event) -> s.Phase ::`
 - event-sourcing: `tip/cart.atto:50` `pub fnc initial() -> CartState :: CartState.Open(0) end`
@@ -605,7 +623,7 @@ The first use in each repository, preferring application code.
 
 ### mtd-receiver
 
-- durable-objects: `src/durable/counter.atto:145` `mtd (self: CounterRequest) request_digest() -> string {`
+- durable-objects: `src/durable/counter.atto:147` `mtd (self: CounterRequest) request_digest() -> string {`
 - pingora-clone: `src/gap-fill.atto:63` `mtd (mut self: Budget) charge(int bytes) -> bool {`
 - streaming-graph: `src/graph_domain.atto:28` `mtd (self: Revision) next() -> Revision :: Revision(self.value + 1) end`
 - kafka-clone: `src/protocol/records.atto:241` `mtd (self: RecordBatch) last_offset() -> i64 :: self.header.base_offset + self.header.last_offset_de`
@@ -616,7 +634,7 @@ The first use in each repository, preferring application code.
 ### contract-requires
 
 - durable-objects: `src/durable/counter.atto:54` `requires committed gte 0 and committed lte MAX_COUNT;`
-- pingora-clone: `src/policy.atto:201` `requires consecutive_failures gte 0 and threshold gte 1;`
+- pingora-clone: `src/policy.atto:214` `requires consecutive_failures gte 0 and threshold gte 1;`
 - streaming-graph: `src/adapters.atto:54` `requires amount gte 0;`
 - kafka-clone: `src/partition/log.atto:70` `requires stamped.header.base_offset eq self.log_end_offset;`
 - orleans-demo: `src/grains.atto:33` `requires current gte 0;`
@@ -630,13 +648,13 @@ The first use in each repository, preferring application code.
 
 ### raises-clause
 
-- durable-objects: `src/durable/contracts.atto:34` `pub fnc next_epoch(ids.Epoch current, ids.Epoch proposed) -> ids.Epoch raises(EpochRegression) {`
-- stdio-cli-demo: `src/latest-idioms.atto:82` `fnc escalate(int window): int raises(Error) {`
+- durable-objects: `src/durable/contracts.atto:35` `pub fnc next_epoch(ids.Epoch current, ids.Epoch proposed) -> ids.Epoch raises(EpochRegression) {`
+- stdio-cli-demo: `src/latest-idioms.atto:90` `fnc escalate(int window): int raises(Error) {`
 
 ### omittable-param
 
 - durable-objects: `src/durable/lock_queue.atto:124` `constructor(ids.TenantId tenant, ids.IsolateGeneration generation, QueueLimits limits?) {`
-- kafka-clone: `src/admin/topics.atto:47` `pub fnc topic_config(string name, PartitionCount partitions, RetentionMs retention_ms?) -> TopicConf`
+- kafka-clone: `src/admin/topics.atto:77` `pub fnc topic_config(string name, PartitionCount partitions, RetentionMs retention_ms?) -> TopicConf`
 
 ### using-capability-param
 
@@ -645,18 +663,18 @@ The first use in each repository, preferring application code.
 
 ### mut-param
 
-- pingora-clone: `tests/scenarios/features.atto:103` `fnc bump(mut int n): int { n = n + 1; return n; }`
+- pingora-clone: `tests/scenarios/features.atto:106` `fnc bump(mut int n): int { n = n + 1; return n; }`
 - streaming-graph: `src/adapters.atto:93` `mut BackpressureLedger ledger,`
 - kafka-clone: `src/broker.atto:149` `susp fnc write_next(mut net.TcpStream socket, mut collections.Deque<TaskFuture<Option<Bytes>>> pendi`
 
 ### rebind-param
 
-- streaming-graph: `src/shapes.atto:80` `pub fnc push(rebind Window window, CheckpointSummary next) -> Window {`
-- kafka-clone: `src/admin/topics.atto:87` `pub fnc rebalance(rebind TopicConfig config, int brokers) -> TopicConfig {`
+- streaming-graph: `src/shapes.atto:108` `pub fnc push(rebind Window window, CheckpointSummary next) -> Window {`
+- kafka-clone: `src/admin/topics.atto:117` `pub fnc rebalance(rebind TopicConfig config, int brokers) -> TopicConfig {`
 
 ### named-args
 
-- durable-objects: `src/durable/contracts.atto:52` `let AlarmIndexState index: AlarmIndexState(due_by_name: {});`
+- durable-objects: `src/durable/contracts.atto:53` `let AlarmIndexState index: AlarmIndexState(due_by_name: {});`
 - pingora-clone: `src/gap-fill.atto:79` `val int b = respond(status: 200, body_len: 5);`
 - streaming-graph: `bench/workload.atto:86` `^ Ok(BenchReport(`
 - kafka-clone: `src/broker.atto:70` `send leader.BecomeLeader(epoch: plog.LeaderEpoch(1), in_sync_replicas: Set.of(BROKER_ID), min_in_syn`
@@ -670,7 +688,7 @@ The first use in each repository, preferring application code.
 - durable-objects: `src/durable/directory.atto:312` `val request = counter.CounterRequest(operation: idempotency_key, :command);`
 - pingora-clone: `src/pool.atto:244` `let mut lease = (await pool.request(Checkout(:wait_at_most)))?;`
 - streaming-graph: `bench/workload.atto:89` `:checkpoints,`
-- kafka-clone: `src/admin/topics.atto:48` `^ TopicConfig(:name, :partitions, retention_ms: retention_ms ?? RetentionMs(604800000));`
+- kafka-clone: `src/admin/topics.atto:78` `^ TopicConfig(:name, :partitions, retention_ms: retention_ms ?? RetentionMs(604800000));`
 - orleans-demo: `src/grains.atto:114` `val saved = await ledger.request(store.Save(:id, value: next, expected: version));`
 - saga-engine: `tip/coordinator.atto:149` `^ Ok(SagaReceipt(:order, :phase, :compensated));`
 - event-sourcing: `tip/main.atto:15` `^ await cart.request(es.Command(expected: es.Revision(expected), :command));`
@@ -678,7 +696,7 @@ The first use in each repository, preferring application code.
 ### lambda-expression
 
 - durable-objects: `src/durable/counter.atto:55` `ensures |result| -> result.is_err() or result.unwrap().length lte 1;`
-- pingora-clone: `src/limits.atto:70` `.filter(|(name, _)| -> name eq "Content-Type" or name eq "Cache-Control")`
+- pingora-clone: `src/limits.atto:79` `.filter(|(name, _)| -> name eq "Content-Type" or name eq "Cache-Control")`
 - streaming-graph: `src/graph_domain.atto:101` `invariant self.live eq self.out.values().iter().map(|targets| -> targets.length).sum();`
 - kafka-clone: `src/broker.atto:128` `.map(|(header, _)| -> header.api_key eq 0).unwrap_or(false);`
 - orleans-demo: `src/gap-fill.atto:34` `ensures |result| -> result.is_err() or result.unwrap().generation.value gt live.generation.value;`
@@ -688,7 +706,7 @@ The first use in each repository, preferring application code.
 
 ### lambda-block
 
-- durable-objects: `src/durable/contracts.atto:64` `self.handle_state(critical-write |mut s| -> { set s.last_saved <- Some(detached); });`
+- durable-objects: `src/durable/contracts.atto:65` `self.handle_state(critical-write |mut s| -> { s.last_saved = Some(detached); });`
 - pingora-clone: `src/main.atto:158` `self.handle_state(critical-write |mut s| -> {`
 - streaming-graph: `src/main.atto:151` `self.handle_state(critical-write |s| -> {`
 - kafka-clone: `src/controller/raft.atto:120` `val term = self.handle_state(critical-write |mut s| -> {`
@@ -745,16 +763,16 @@ The first use in each repository, preferring application code.
 
 ### paren-free-plain-call
 
-- pingora-clone: `src/limits.atto:74` `note_filtered mail.value.headers.length, kept.length;`
-- kafka-clone: `src/admin/topics.atto:132` `note_change config.name, published;`
+- pingora-clone: `src/limits.atto:83` `note_filtered mail.value.headers.length, kept.length;`
+- kafka-clone: `src/admin/topics.atto:162` `note_change config.name, published;`
 
 ### set-arrow-local
 
-- durable-objects: `src/durable/counter.atto:194` `set head <- storage.verify_chain(startup.id, head, page).or_raise();`
+- durable-objects: `src/durable/counter.atto:196` `set head <- storage.verify_chain(startup.id, head, page).or_raise();`
 - pingora-clone: `guest/v0/main.atto:60` `set content_type <- "text/plain";`
 - streaming-graph: `bench/workload.atto:47` `set rev <- rev + 1;`
-- kafka-clone: `src/admin/topics.atto:89` `set config <- config with {partitions: PartitionCount(brokers)};`
-- orleans-demo: `tests/scenarios/features.atto:146` `set grade <- 0;`
+- kafka-clone: `src/admin/topics.atto:119` `set config <- config with {partitions: PartitionCount(brokers)};`
+- orleans-demo: `tests/scenarios/features.atto:148` `set grade <- 0;`
 - saga-engine: `tip/coordinator.atto:139` `set phase <- apply_event(phase, event);`
 - event-sourcing: `tip/main.atto:45` `set stats <- es.project(stats, sequence, event);`
 - stdio-cli-demo: `src/actor_pipeline.atto:157` `if follower_status != 0 do set outcome <- 2; fi`
@@ -762,7 +780,9 @@ The first use in each repository, preferring application code.
 ### set-arrow-field
 
 - durable-objects: `guest/durable_counter_actor.atto:31` `set self.count <- self.count + delta;`
-- kafka-clone: `src/admin/topics.atto:102` `constructor(List<TopicConfig> known) { set self.known <- known; }`
+- pingora-clone: `src/gap-fill.atto:58` `constructor(int remaining) { set self.remaining <- remaining; }`
+- streaming-graph: `bench/workload.atto:31` `set self.state <- (self.state * 1103515245 + 12345) % 2147483647;`
+- kafka-clone: `src/admin/topics.atto:132` `constructor(List<TopicConfig> known) { set self.known <- known; }`
 - orleans-demo: `src/gap-fill.atto:21` `set self.grain_type <- grain_type;`
 - saga-engine: `tip/coordinator.atto:200` `set self.events <- self.events.with_entry(order => [...self.events.get(order).unwrap_or([]), event])`
 - event-sourcing: `tip/schema.atto:45` `constructor(int seq) { set self.seq <- seq; }`
@@ -770,8 +790,9 @@ The first use in each repository, preferring application code.
 
 ### set-compound
 
-- streaming-graph: `src/shapes.atto:46` `set total += w;`
-- kafka-clone: `src/admin/topics.atto:129` `set published += 1;`
+- pingora-clone: `src/main.atto:163` `set s.readmissions += 1;`
+- streaming-graph: `src/adapters.atto:36` `pub fnc note_producer_park() -> void { set self.producer_parks += 1; }`
+- kafka-clone: `src/admin/topics.atto:159` `set published += 1;`
 - orleans-demo: `src/main.atto:65` `if (await p).is_ok() do set acknowledged += 1; fi`
 - saga-engine: `tip/coordinator.atto:161` `set attempt += 1;`
 - event-sourcing: `tip/parity_test.atto:62` `set histories += 1;`
@@ -783,14 +804,14 @@ The first use in each repository, preferring application code.
 
 ### let-mut
 
-- durable-objects: `src/durable/counter.atto:186` `let mut count = base;`
+- durable-objects: `src/durable/counter.atto:188` `let mut count = base;`
 - pingora-clone: `src/gap-fill.atto:83` `let mut budget = new Budget();`
 - streaming-graph: `bench/workload.atto:38` `let mut rng = new Lcg();`
 - kafka-clone: `guest/kafka_native_async_frame_preflight.atto:13` `let mut List<int> length_bytes = [];`
 - orleans-demo: `src/main.atto:59` `let mut pending = List<TaskFuture<Result<i64, g.GrainError>>>.empty();`
 - saga-engine: `tip/coordinator.atto:126` `let mut phase = replay((await journal.load(order))?);`
 - event-sourcing: `src/main.atto:10` `let mut Array<int> events = [0,0,0,0];`
-- stdio-cli-demo: `src/latest-idioms.atto:56` `let mut int i = n;`
+- stdio-cli-demo: `src/latest-idioms.atto:64` `let mut int i = n;`
 
 ### val-binding
 
@@ -805,14 +826,14 @@ The first use in each repository, preferring application code.
 
 ### const-local
 
-- pingora-clone: `tests/scenarios/features.atto:131` `const int limit = 10;`
+- pingora-clone: `tests/scenarios/features.atto:134` `const int limit = 10;`
 - kafka-clone: `tests/native/net_actor_reject.atto:12` `const worker = spawn Counter();`
 
 ### tuple-destructure
 
 - durable-objects: `guest/durable_counter_actor.atto:20` `val (mail_epoch, delta) = mail.value;`
 - pingora-clone: `src/main.atto:95` `val (status, media) = match<(int, policy.Media)> admitted over`
-- streaming-graph: `src/operators.atto:224` `val (prefix, duplicates) = await log.request(LogPrefix(:at));`
+- streaming-graph: `src/operators.atto:225` `val (prefix, duplicates) = await log.request(LogPrefix(:at));`
 - kafka-clone: `src/broker.atto:125` `val (payload, consumed) = next.unwrap();`
 - orleans-demo: `src/grains.atto:103` `val (id, current, version, deactivating, ledger) = self.handle_state(critical-read |s| ->`
 - saga-engine: `tip/coordinator.atto:125` `val (participants, journal) = self.handle_state(critical-read |st| -> (st.participants, st.journal.c`
@@ -820,10 +841,10 @@ The first use in each repository, preferring application code.
 
 ### caret-return
 
-- durable-objects: `src/durable/contracts.atto:38` `^ proposed;`
+- durable-objects: `src/durable/contracts.atto:39` `^ proposed;`
 - pingora-clone: `src/gap-fill.atto:26` `^ if status gte 500 then -1 else status fi;`
 - streaming-graph: `bench/workload.atto:32` `^ self.state;`
-- kafka-clone: `src/admin/topics.atto:48` `^ TopicConfig(:name, :partitions, retention_ms: retention_ms ?? RetentionMs(604800000));`
+- kafka-clone: `src/admin/topics.atto:49` `^ make {name: name, partitions: PartitionCount(1), retention_ms: RetentionMs(86400000)};`
 - orleans-demo: `src/gap-fill.atto:48` `^ if upgraded.is_ok() and replayed.is_err() and foreign.is_err() then 0 else 1 fi;`
 - saga-engine: `tip/coordinator.atto:149` `^ Ok(SagaReceipt(:order, :phase, :compensated));`
 - event-sourcing: `tip/cart.atto:106` `^ command_of(code).and_then(|command| -> decide(before, command).ok());`
@@ -831,7 +852,7 @@ The first use in each repository, preferring application code.
 
 ### value-if
 
-- durable-objects: `src/durable/counter.atto:92` `^ if after / MILESTONE_EVERY gt before / MILESTONE_EVERY`
+- durable-objects: `src/durable/counter.atto:94` `^ if Integer.div_trunc(after, MILESTONE_EVERY) gt Integer.div_trunc(before, MILESTONE_EVERY)`
 - pingora-clone: `src/gap-fill.atto:26` `^ if status gte 500 then -1 else status fi;`
 - streaming-graph: `bench/workload.atto:50` `val update = if rng.below(4) eq 0 then g.delete(src, dst, rev) else g.insert(src, dst, rev) fi;`
 - kafka-clone: `src/controller/raft.atto:63` `val stepped = if request.term.value gt state.current_term.value`
@@ -854,14 +875,14 @@ The first use in each repository, preferring application code.
 
 - pingora-clone: `guest/v0/main.atto:61` `elif media eq "text/plain; charset=utf-8" do`
 - streaming-graph: `src/main.atto:262` `elif shard == 1 do`
-- orleans-demo: `tests/scenarios/features.atto:34` `elif mail.value.kind == 2 do`
+- orleans-demo: `tests/scenarios/features.atto:36` `elif mail.value.kind == 2 do`
 - stdio-cli-demo: `src/common.atto:103` `elif flag eq "--tail" do`
 
 ### unless
 
-- durable-objects: `src/durable/counter.atto:103` `unless committed |> match |c| over on CountBand.InDomain -> true, on _ -> false end {`
-- pingora-clone: `src/policy.atto:288` `unless ok { ^ code; }`
-- streaming-graph: `bench/workload.atto:106` `unless report.fresh_updates eq UPDATES and report.checkpoints eq UPDATES / CHECKPOINT_EVERY {`
+- durable-objects: `src/durable/counter.atto:105` `unless committed |> match |c| over on CountBand.InDomain -> true, on _ -> false end {`
+- pingora-clone: `src/policy.atto:301` `unless ok { ^ code; }`
+- streaming-graph: `bench/workload.atto:106` `unless report.fresh_updates eq UPDATES and report.checkpoints eq Integer.div_trunc(UPDATES, CHECKPOI`
 - kafka-clone: `src/controller/raft.atto:149` `unless stale { await self.start_election(); }`
 - orleans-demo: `src/main.atto:20` `unless ok { throw! new Error("FAIL " + scenario); }`
 - saga-engine: `tip/main.atto:12` `unless ok { throw! new Error("FAIL " + scenario); }`
@@ -876,11 +897,11 @@ The first use in each repository, preferring application code.
 - orleans-demo: `src/grains.atto:105` `guard !deactivating {`
 - saga-engine: `tip/participants.atto:69` `guard st.ops.contains(request.op) {`
 - event-sourcing: `tip/stream.atto:42` `guard expected eq stream.revision() {`
-- stdio-cli-demo: `src/latest-idioms.atto:35` `guard window >= 1 {`
+- stdio-cli-demo: `src/latest-idioms.atto:43` `guard window >= 1 {`
 
 ### while-do-done
 
-- pingora-clone: `tests/scenarios/features.atto:221` `while k < 3 do`
+- pingora-clone: `tests/scenarios/features.atto:223` `while k < 3 do`
 - streaming-graph: `bench/workload.atto:41` `while fresh.length lt updates do`
 - kafka-clone: `src/broker.atto:130` `while pending.length gte MAX_IN_FLIGHT or (is_produce and !pending.is_empty()) do`
 - saga-engine: `src/main.atto:35` `while a < 6; do`
@@ -889,46 +910,46 @@ The first use in each repository, preferring application code.
 
 ### for-in-do
 
-- durable-objects: `src/durable/counter.atto:272` `for event in events do emit(event); done`
+- durable-objects: `src/durable/counter.atto:274` `for event in events do emit(event); done`
 - pingora-clone: `src/main.atto:102` `for (name, value) in policy.response_headers(media).entries() do`
 - streaming-graph: `bench/workload.atto:71` `for update in log do`
-- kafka-clone: `src/admin/topics.atto:66` `for p in 0..P do`
+- kafka-clone: `src/admin/topics.atto:96` `for p in 0..P do`
 - orleans-demo: `src/main.atto:48` `for _ in 0..10 do`
 - saga-engine: `tip/coordinator.atto:130` `for op in [s.Op.Reserve, s.Op.Pay, s.Op.Ship] do`
 - event-sourcing: `tip/parity_test.atto:27` `for a in 0..4 do`
-- stdio-cli-demo: `src/latest-idioms.atto:71` `for value in countdown_with_replay(n) do`
+- stdio-cli-demo: `src/latest-idioms.atto:79` `for value in countdown_with_replay(n) do`
 
 ### for-range
 
 - durable-objects: `tests/scenarios/durable_tip_self_test.atto:54` `for _ in 0..n do`
-- pingora-clone: `tests/scenarios/features.atto:216` `for j in 0..3 do`
+- pingora-clone: `tests/scenarios/features.atto:218` `for j in 0..3 do`
 - streaming-graph: `formal/invariants.atto:33` `for rev in 1..=length do`
-- kafka-clone: `src/admin/topics.atto:66` `for p in 0..P do`
+- kafka-clone: `src/admin/topics.atto:96` `for p in 0..P do`
 - orleans-demo: `src/main.atto:48` `for _ in 0..10 do`
 - saga-engine: `tip/parity_test.atto:41` `for a in 0..6 do`
 - event-sourcing: `tip/parity_test.atto:27` `for a in 0..4 do`
 
 ### loop
 
-- durable-objects: `src/durable/counter.atto:191` `loop {`
+- durable-objects: `src/durable/counter.atto:193` `loop {`
 - pingora-clone: `guest/v0/main.atto:94` `loop {`
 - streaming-graph: `src/adapters.atto:133` `loop {`
 - kafka-clone: `guest/kafka_native_async_frame_preflight.atto:17` `loop {`
-- orleans-demo: `tests/scenarios/features.atto:155` `loop {`
+- orleans-demo: `tests/scenarios/features.atto:157` `loop {`
 - saga-engine: `tip/coordinator.atto:155` `loop {`
 - stdio-cli-demo: `src/actors.atto:42` `loop {`
 
 ### for-await
 
-- streaming-graph: `src/operators.atto:281` `for await const checkpoint of sink.tee().async_iter() {`
-- kafka-clone: `src/admin/topics.atto:127` `for await const config of stream.async_iter() {`
+- streaming-graph: `src/operators.atto:285` `for await const checkpoint of sink.tee().async_iter() {`
+- kafka-clone: `src/admin/topics.atto:157` `for await const config of stream.async_iter() {`
 
 ### match-over-typed
 
 - durable-objects: `src/durable/counter.atto:57` `^ match<Result<List<CounterEvent>, Rejection>> command over`
 - pingora-clone: `src/gap-fill.atto:43` `^ match<string> kind over`
 - streaming-graph: `bench/workload.atto:72` `do match<void> adjacency.apply(update) over`
-- kafka-clone: `src/broker.atto:49` `^ match<i16> error over`
+- kafka-clone: `src/admin/topics.atto:61` `match<bool> code.to_int() over`
 - orleans-demo: `src/grains.atto:36` `match<Result<i64, GrainError>> op over`
 - saga-engine: `tip/coordinator.atto:64` `match<s.Phase> event over`
 - event-sourcing: `tip/cart.atto:55` `match<Result<CartEvent, Rejection>> (state, command) over`
@@ -936,14 +957,14 @@ The first use in each repository, preferring application code.
 
 ### do-match-void
 
-- durable-objects: `src/durable/counter.atto:226` `do match<void> await journal.receipt(id, request.operation) over`
+- durable-objects: `src/durable/counter.atto:228` `do match<void> await journal.receipt(id, request.operation) over`
 - pingora-clone: `src/main.atto:40` `do match<void> outcome over`
 - streaming-graph: `bench/workload.atto:72` `do match<void> adjacency.apply(update) over`
 - kafka-clone: `src/controller/raft.atto:131` `do match<void> mail.value over`
 - orleans-demo: `src/grains.atto:85` `do match<void> mail.value over`
 - saga-engine: `tip/coordinator.atto:157` `do match<void> result over`
 - event-sourcing: `tip/parity_test.atto:101` `do match<void> trap! test() over`
-- stdio-cli-demo: `src/latest-idioms.atto:21` `do match<void> command over`
+- stdio-cli-demo: `src/latest-idioms.atto:29` `do match<void> command over`
 
 ### match-arm-type
 
@@ -953,7 +974,7 @@ The first use in each repository, preferring application code.
 ### match-guard-when
 
 - durable-objects: `src/durable/counter.atto:59` `on CounterCommand.Increment(delta) when delta lte 0 -> Err(Rejection.NonPositiveDelta(delta)),`
-- pingora-clone: `src/policy.atto:171` `on StatusClass.Final when ADMITTED_FINALS.contains(head.status) -> Ok((head.status, media)),`
+- pingora-clone: `src/policy.atto:184` `on StatusClass.Final when ADMITTED_FINALS.contains(head.status) -> Ok((head.status, media)),`
 - streaming-graph: `src/oracle.atto:74` `on (None, None) when incremental.live_edges() neq reference.live_edges() ->`
 - kafka-clone: `src/groups/coordinator.atto:96` `on (_, GroupEvent.Leave(id)) when view.members.contains_key(id) -> Ok(view with {`
 - orleans-demo: `src/grains.atto:39` `on CounterOp.Decrement when current eq 0 -> Err(GrainError.Underflow),`
@@ -961,8 +982,8 @@ The first use in each repository, preferring application code.
 
 ### switch-case-default
 
-- durable-objects: `src/durable/counter.atto:106` `val Option<CounterCommand> command = switch<Option<CounterCommand>> (op, delta) over`
-- pingora-clone: `src/policy.atto:106` `switch<Verdict> head over`
+- durable-objects: `src/durable/counter.atto:108` `val Option<CounterCommand> command = switch<Option<CounterCommand>> (op, delta) over`
+- pingora-clone: `src/policy.atto:119` `switch<Verdict> head over`
 
 ### is-narrowing-arm
 
@@ -984,50 +1005,50 @@ The first use in each repository, preferring application code.
 - pingora-clone: `src/main.atto:184` `val failed = probe |> match |p| over`
 - streaming-graph: `src/oracle.atto:45` `^ snapshot_at(log, at) |> |snapshot| -> snapshot.degree(v);`
 - kafka-clone: `src/partition/log.atto:62` `|> |b| -> b with {`
-- orleans-demo: `tests/scenarios/features.atto:123` `val int piped = 21 |> |int x| -> x * 2;`
+- orleans-demo: `tests/scenarios/features.atto:125` `val int piped = 21 |> |int x| -> x * 2;`
 - stdio-cli-demo: `src/functional.atto:12` `|> stream.map(|line| -> support.decode_event(line))`
 
 ### seq-block
 
-- pingora-clone: `src/policy.atto:102` `return seq`
+- pingora-clone: `src/policy.atto:115` `return seq`
 - kafka-clone: `src/groups/coordinator.atto:92` `on (GroupPhase.CompletingRebalance, GroupEvent.Sync(id, generation)) -> seq`
 
 ### maybe-else
 
-- durable-objects: `src/durable/counter.atto:112` `^ maybe`
+- durable-objects: `src/durable/counter.atto:114` `^ maybe`
 - kafka-clone: `src/partition/follower.atto:89` `val at = maybe`
 
 ### defer
 
 - durable-objects: `src/main.atto:47` `defer || -> { terminate! dir; };`
-- pingora-clone: `src/pool.atto:174` `defer || -> { self.handle_state(critical-write |mut s| -> { s.waiting -= 1; }); };`
+- pingora-clone: `src/pool.atto:174` `defer || -> { self.handle_state(critical-write |mut s| -> { set s.waiting -= 1; }); };`
 - kafka-clone: `src/main.atto:18` `defer || -> { terminate! supervisor; };`
 - orleans-demo: `src/main.atto:40` `defer || -> { terminate! s; };`
 - event-sourcing: `tip/main.atto:20` `defer || -> { terminate! cart; };`
-- stdio-cli-demo: `src/latest-idioms.atto:45` `defer || -> { stdio.println("defer: close trace span"); };`
+- stdio-cli-demo: `src/latest-idioms.atto:53` `defer || -> { stdio.println("defer: close trace span"); };`
 
 ### try-catch-finally
 
-- pingora-clone: `tests/scenarios/features.atto:247` `} finally {`
-- orleans-demo: `tests/scenarios/features.atto:175` `} finally {`
-- stdio-cli-demo: `src/latest-idioms.atto:104` `} finally {`
+- pingora-clone: `tests/scenarios/features.atto:249` `} finally {`
+- orleans-demo: `tests/scenarios/features.atto:177` `} finally {`
+- stdio-cli-demo: `src/latest-idioms.atto:112` `} finally {`
 
 ### throw-bang
 
-- pingora-clone: `tests/scenarios/features.atto:95` `if !ok do throw! new Error(scenario); fi`
+- pingora-clone: `tests/scenarios/features.atto:98` `if !ok do throw! new Error(scenario); fi`
 - streaming-graph: `src/main.atto:65` `if edges.size >= 2000 do throw! new Error("edge budget exhausted"); fi`
 - orleans-demo: `src/main.atto:20` `unless ok { throw! new Error("FAIL " + scenario); }`
 - saga-engine: `tip/main.atto:12` `unless ok { throw! new Error("FAIL " + scenario); }`
 - event-sourcing: `tip/main.atto:11` `unless ok { throw! new Error("FAIL " + scenario); }`
-- stdio-cli-demo: `src/latest-idioms.atto:36` `throw! new Error("window must be at least 1");`
+- stdio-cli-demo: `src/latest-idioms.atto:44` `throw! new Error("window must be at least 1");`
 
 ### raise-bang
 
-- durable-objects: `src/durable/contracts.atto:36` `raise! new EpochRegression(proposed);`
-- pingora-clone: `tests/scenarios/features.atto:286` `raise! new Error("unreachable");`
+- durable-objects: `src/durable/contracts.atto:37` `raise! new EpochRegression(proposed);`
+- pingora-clone: `tests/scenarios/features.atto:288` `raise! new Error("unreachable");`
 - streaming-graph: `src/operators.atto:92` `guard s.log.length lt MAX_RETAINED_LOG { raise! new LogFull(MAX_RETAINED_LOG); }`
-- orleans-demo: `tests/scenarios/features.atto:190` `raise! new Error("unreachable");`
-- stdio-cli-demo: `src/latest-idioms.atto:84` `raise new Error("zero window escalates");`
+- orleans-demo: `tests/scenarios/features.atto:192` `raise! new Error("unreachable");`
+- stdio-cli-demo: `src/latest-idioms.atto:92` `raise new Error("zero window escalates");`
 
 ### trap-bang
 
@@ -1043,7 +1064,7 @@ The first use in each repository, preferring application code.
 ### question-propagation
 
 - durable-objects: `src/durable/ids.atto:136` `.map_err(|_| -> component_error("name", raw_name))?;`
-- pingora-clone: `src/policy.atto:169` `val media = media_of(head.content_types)?;`
+- pingora-clone: `src/policy.atto:182` `val media = media_of(head.content_types)?;`
 - kafka-clone: `src/groups/coordinator.atto:93` `let checked = fence(view, id, generation)?,`
 - orleans-demo: `src/grains.atto:108` `val next = decide(current, op)?;`
 - saga-engine: `tip/coordinator.atto:126` `let mut phase = replay((await journal.load(order))?);`
@@ -1051,23 +1072,23 @@ The first use in each repository, preferring application code.
 
 ### recover
 
-- pingora-clone: `tests/scenarios/features.atto:240` `recover |err, cursor| -> { return 99; };`
-- orleans-demo: `tests/scenarios/features.atto:168` `recover |err, cursor| -> { return 99; };`
-- stdio-cli-demo: `src/latest-idioms.atto:90` `recover (|string context| -> |err, c| -> {`
+- pingora-clone: `tests/scenarios/features.atto:242` `recover |err, cursor| -> { return 99; };`
+- orleans-demo: `tests/scenarios/features.atto:170` `recover |err, cursor| -> { return 99; };`
+- stdio-cli-demo: `src/latest-idioms.atto:98` `recover (|string context| -> |err, c| -> {`
 
 ### with-timeout
 
-- durable-objects: `src/durable/counter.atto:190` `with timeout(5s) {`
+- durable-objects: `src/durable/counter.atto:192` `with timeout(5s) {`
 - pingora-clone: `src/main.atto:85` `with timeout(10s) {`
 
 ### using-const-alias
 
-- pingora-clone: `tests/scenarios/features.atto:259` `using await load(1) as @scope {`
-- orleans-demo: `tests/scenarios/features.atto:86` `using await load(1) as @scope {`
+- pingora-clone: `tests/scenarios/features.atto:261` `using await load(1) as @scope {`
+- orleans-demo: `tests/scenarios/features.atto:88` `using await load(1) as @scope {`
 
 ### using-mut-alias
 
-- durable-objects: `src/durable/counter.atto:189` `using telemetry.span("durable.counter.recover") as mut @span {`
+- durable-objects: `src/durable/counter.atto:191` `using telemetry.span("durable.counter.recover") as mut @span {`
 - pingora-clone: `src/main.atto:37` `using telemetry.span("proxy.request") as mut @span {`
 - streaming-graph: `bench/workload.atto:97` `using telemetry.span("streaming-graph.bench") as mut @span {`
 - kafka-clone: `src/broker.atto:84` `using await net.listen_tcp("127.0.0.1", PORT, backlog = 64) as mut @listener {`
@@ -1079,9 +1100,9 @@ The first use in each repository, preferring application code.
 ### with-copy-update
 
 - durable-objects: `src/durable/directory.atto:123` `s.active.upsert(target.digest => activation with {last_turn: time.now()});`
-- pingora-clone: `src/policy.atto:275` `(!reusable(Some(all_true with {body_drained: false})), 6),`
-- streaming-graph: `src/shapes.atto:82` `set window <- window with {items: window.items.slice(1, window.items.length)};`
-- kafka-clone: `src/admin/topics.atto:89` `set config <- config with {partitions: PartitionCount(brokers)};`
+- pingora-clone: `src/policy.atto:288` `(!reusable(Some(all_true with {body_drained: false})), 6),`
+- streaming-graph: `src/shapes.atto:110` `set window <- window with {items: window.items.slice(1, window.items.length)};`
+- kafka-clone: `src/admin/topics.atto:119` `set config <- config with {partitions: PartitionCount(brokers)};`
 - orleans-demo: `src/silo.atto:57` `on None -> (table with {`
 - event-sourcing: `tip/stream.atto:120` `on c.CartEvent.CheckedOut(items) -> stats with {`
 
@@ -1096,25 +1117,25 @@ The first use in each repository, preferring application code.
 ### brace-bar-record
 
 - durable-objects: `tests/scenarios/durable_tip_self_test.atto:24` `{|committed=0,          op=1, delta=1,          expect=1|},`
-- pingora-clone: `src/policy.atto:180` `define pub const BASE_HEADERS: Record = {|`
+- pingora-clone: `src/policy.atto:193` `define pub const BASE_HEADERS: Record = {|`
 
 ### list-spread
 
 - durable-objects: `src/durable/lock_queue.atto:261` `on [head | tail] -> [...tail, head]`
-- streaming-graph: `src/shapes.atto:84` `set window <- window with {items: [...window.items, next]};`
+- streaming-graph: `src/shapes.atto:112` `set window <- window with {items: [...window.items, next]};`
 - orleans-demo: `src/silo.atto:64` `(table with {slots: table.slots.with_entry(id => Slot.Activating([...parked, call]))}, Route.Park),`
 - saga-engine: `tip/coordinator.atto:200` `set self.events <- self.events.with_entry(order => [...self.events.get(order).unwrap_or([]), event])`
 - event-sourcing: `tip/stream.atto:49` `^ Ok(Stream(events: [...stream.events, event], state: c.apply(stream.state, event)));`
 
 ### tuple-literal
 
-- pingora-clone: `tests/scenarios/features.atto:161` `val (int, string) pair = (1, "one");`
+- pingora-clone: `tests/scenarios/features.atto:164` `val (int, string) pair = (1, "one");`
 - orleans-demo: `tests/scenarios/tuples.atto:12` `return tuple(n, k);`
 - saga-engine: `tip/policies.atto:88` `pub fnc delay_applied(int attempt) -> int :: backoff_ms.apply(tuple(attempt, 50)).min(5000) end`
 
 ### duration-literal
 
-- durable-objects: `src/durable/counter.atto:190` `with timeout(5s) {`
+- durable-objects: `src/durable/counter.atto:192` `with timeout(5s) {`
 - pingora-clone: `src/main.atto:85` `with timeout(10s) {`
 - kafka-clone: `src/controller/raft.atto:197` `val delay = 150ms + Duration.milliseconds(random.below(150));`
 - orleans-demo: `src/silo.atto:26` `define pub const IDLE_AFTER: Duration = 30s;`
@@ -1124,7 +1145,7 @@ The first use in each repository, preferring application code.
 
 - durable-objects: `src/durable/directory.atto:80` `val db = await sqlite.SerialService.open(startup.database_path, wal = true, synchronous = #full);`
 - pingora-clone: `src/main.atto:152` `await self.spawn_actor(Prober(), restart: #transient);`
-- streaming-graph: `src/operators.atto:260` `val log = await self.spawn_actor(EdgeLog(), restart: #permanent);`
+- streaming-graph: `src/operators.atto:262` `val log = await self.spawn_actor(EdgeLog(), restart: #permanent) with {`
 - kafka-clone: `src/admin/topics.atto:16` `define pub marker #replicated;`
 - orleans-demo: `src/silo.atto:137` `val ledger = await self.spawn_actor(store.VersionedStore(), restart: #permanent);`
 - saga-engine: `tip/coordinator.atto:27` `@retention(#runtime)`
@@ -1133,10 +1154,10 @@ The first use in each repository, preferring application code.
 
 ### string-interpolation
 
-- durable-objects: `src/durable/counter.atto:148` `on CounterCommand.Increment(delta) -> "counter.increment.v1|${delta}"`
+- durable-objects: `src/durable/counter.atto:150` `on CounterCommand.Increment(delta) -> "counter.increment.v1|${delta}"`
 - pingora-clone: `src/gap-fill.atto:85` `stdio.out << "gap-fill: ${a} ${b} ${c} ${d} ${e} ${f}";`
 - streaming-graph: `bench/workload.atto:81` `return Err("checkpoint r=${at.value}: ${divergence}");`
-- kafka-clone: `src/admin/topics.atto:138` `stdio.out << "topic ${name}: change ${seq}";`
+- kafka-clone: `src/admin/topics.atto:168` `stdio.out << "topic ${name}: change ${seq}";`
 - orleans-demo: `src/identity.atto:21` `mtd (self: GrainId) display() -> string :: "${self.grain_type.value}/${self.key}" end`
 - saga-engine: `tip/coordinator.atto:164` `on Retry.GiveUp -> { return Err("gave up after ${attempt} attempts: ${why}"); }`
 - event-sourcing: `tip/parity_test.atto:102` `on Ok(_) -> { stdio.out << "PASS ${name}"; }`
@@ -1156,7 +1177,7 @@ The first use in each repository, preferring application code.
 - durable-objects: `guest/durable_counter.atto:11` `if (delta neq 0) {`
 - pingora-clone: `guest/v0/main.atto:8` `if request.method neq "GET" do`
 - streaming-graph: `bench/workload.atto:41` `while fresh.length lt updates do`
-- kafka-clone: `src/admin/topics.atto:88` `if config.partitions.value lt brokers do`
+- kafka-clone: `src/admin/topics.atto:118` `if config.partitions.value lt brokers do`
 - orleans-demo: `src/gap-fill.atto:34` `ensures |result| -> result.is_err() or result.unwrap().generation.value gt live.generation.value;`
 - saga-engine: `tip/coordinator.atto:90` `if compensating or attempt lt max_attempts`
 - event-sourcing: `tip/cart.atto:57` `on (CartState.Open(n), CartCommand.AddItem) when n lt MAX_ITEMS -> Ok(CartEvent.ItemAdded),`
@@ -1195,8 +1216,8 @@ The first use in each repository, preferring application code.
 
 ### unicode-identifiers
 
-- pingora-clone: `tests/scenarios/features.atto:157` `let int α = 1;`
-- orleans-demo: `src/ontology.atto:28` `let int α = 5;                      // base cost of a cold activation`
+- pingora-clone: `tests/scenarios/features.atto:160` `let int α = 1;`
+- orleans-demo: `src/ontology.atto:34` `let int α = 5;                      // base cost of a cold activation`
 
 ### nested-block-comment
 
@@ -1205,19 +1226,19 @@ The first use in each repository, preferring application code.
 
 ### is-type-test
 
-- pingora-clone: `tests/scenarios/features.atto:238` `guard maybe is Some { return; }`
-- orleans-demo: `tests/scenarios/features.atto:166` `guard maybe is Some { return; }                    // a guard block must leave the scope`
+- pingora-clone: `tests/scenarios/features.atto:240` `guard maybe is Some { return; }`
+- orleans-demo: `tests/scenarios/features.atto:168` `guard maybe is Some { return; }                    // a guard block must leave the scope`
 
 ### null-coalesce
 
 - durable-objects: `src/durable/lock_queue.atto:129` `s.limits = limits ?? DEFAULT_LIMITS;`
-- kafka-clone: `src/admin/topics.atto:48` `^ TopicConfig(:name, :partitions, retention_ms: retention_ms ?? RetentionMs(604800000));`
-- orleans-demo: `src/ontology.atto:31` `val heap = heap_megabytes ?? 1;`
+- kafka-clone: `src/admin/topics.atto:78` `^ TopicConfig(:name, :partitions, retention_ms: retention_ms ?? RetentionMs(604800000));`
+- orleans-demo: `src/ontology.atto:37` `val heap = heap_megabytes ?? 1;`
 
 ### lazy-iterator-collect
 
-- durable-objects: `src/durable/counter.atto:197` `.collect(max_items = 64)).or_raise();`
-- pingora-clone: `src/limits.atto:71` `.collect(max_items = 16);`
+- durable-objects: `src/durable/counter.atto:199` `.collect(max_items = 64)).or_raise();`
+- pingora-clone: `src/limits.atto:80` `.collect(max_items = 16);`
 - streaming-graph: `bench/workload.atto:101` `val List<g.EdgeUpdate> log = seeded_log(UPDATES).collect(max_items = 2 * UPDATES);`
 - kafka-clone: `src/protocol/records.atto:236` `.collect(max_items = MAX_RECORDS),`
 - orleans-demo: `src/silo.atto:223` `.collect(max_items = 1024));`
@@ -1231,7 +1252,7 @@ The first use in each repository, preferring application code.
 
 ### record-pattern
 
-- pingora-clone: `src/policy.atto:107` `case {method: m} when m neq "GET" -> new Refuse(405, "method not supported", Some(("Allow", "GET")))`
+- pingora-clone: `src/policy.atto:120` `case {method: m} when m neq "GET" -> new Refuse(405, "method not supported", Some(("Allow", "GET")))`
 - streaming-graph: `docs/evidence.atto:50` `on {status: EvidenceStatus.Executed, receipt: None} -> false,`
 
 ### adt-discard-pattern
@@ -1239,13 +1260,13 @@ The first use in each repository, preferring application code.
 - durable-objects: `src/main.atto:71` `on Err() -> None`
 - pingora-clone: `src/main.atto:186` `on Err() -> true`
 - kafka-clone: `src/broker.atto:112` `on Err() -> None`
-- orleans-demo: `src/store.atto:69` `on Err() -> { s.fenced += 1; }`
+- orleans-demo: `src/store.atto:69` `on Err() -> { set s.fenced += 1; }`
 - event-sourcing: `tip/stream.atto:87` `on Err() -> {}`
 
 ### range-pattern
 
 - durable-objects: `src/durable/counter.atto:45` `InDomain -> on 0..=1000000000`
-- pingora-clone: `src/policy.atto:125` `Informational -> on 100..=199`
+- pingora-clone: `src/policy.atto:138` `Informational -> on 100..=199`
 
 ### binary-packet-pattern
 
@@ -1271,43 +1292,43 @@ The first use in each repository, preferring application code.
 
 ### pattern-typed-arm
 
-- pingora-clone: `src/policy.atto:112` `SAFE_PATH -> match<Verdict> ROUTES.get(t) over`
+- pingora-clone: `src/policy.atto:125` `SAFE_PATH -> match<Verdict> ROUTES.get(t) over`
 - stdio-cli-demo: `src/capabilities.atto:40` `LEVEL -> Ok(raw),`
 
 ### take-callsite
 
-- durable-objects: `src/durable/counter.atto:206` `s.journal = take! startup.journal;`
+- durable-objects: `src/durable/counter.atto:208` `s.journal = take! startup.journal;`
 - pingora-clone: `guest/v0/main.atto:42` `val response = (take! opened).unwrap();`
 - streaming-graph: `src/adapters.atto:104` `ingress << take! returned;          // suspends the task, never the carrier`
 - kafka-clone: `src/broker.atto:88` `init { socket = take! socket; }`
 - orleans-demo: `src/silo.atto:234` `grain.request_to(g.CounterRequest(op: call.op), take! call.reply);`
-- saga-engine: `tip/coordinator.atto:114` `st.journal = take! startup.journal;`
+- saga-engine: `tip/coordinator.atto:114` `set st.journal <- take! startup.journal;`
 - stdio-cli-demo: `src/actor_pipeline.atto:25` `if accepted do await emit(take! mail.value); fi`
 
 ### share-callsite
 
-- pingora-clone: `tests/scenarios/features.atto:277` `val int shared = share! xs.get(2);`
-- streaming-graph: `src/operators.atto:282` `topic.try_publish(share! checkpoint).or_throw();`
-- kafka-clone: `src/admin/topics.atto:128` `topic.try_publish(share! config).or_throw();`
-- orleans-demo: `tests/scenarios/features.atto:185` `val int shared = share! xs.get(2);`
+- pingora-clone: `tests/scenarios/features.atto:279` `val int shared = share! xs.get(2);`
+- streaming-graph: `src/operators.atto:286` `topic.try_publish(share! checkpoint).or_throw();`
+- kafka-clone: `src/admin/topics.atto:158` `topic.try_publish(share! config).or_throw();`
+- orleans-demo: `tests/scenarios/features.atto:187` `val int shared = share! xs.get(2);`
 
 ### copy-callsite
 
 - durable-objects: `src/durable/wire.atto:75` `val op_text = text.utf8(copy! operation).map_err(|_| -> FrameError.InvalidUtf8("operation"))?;`
 - pingora-clone: `src/wire.atto:95` `source_addr: copy! src,        // explicit owned copy; the view cannot escape`
 - kafka-clone: `src/broker.atto:120` `on Ok(Some((payload, rest))) -> Some((copy! payload, buffer.size - rest.size)),`
-- orleans-demo: `tests/scenarios/features.atto:187` `val int copied = copy! xs.get(0);`
+- orleans-demo: `tests/scenarios/features.atto:189` `val int copied = copy! xs.get(0);`
 
 ### copy-deep
 
-- durable-objects: `src/durable/contracts.atto:63` `val detached = copy!! snapshot.state;`
-- streaming-graph: `src/shapes.atto:68` `topic.try_publish(copy!! summary).or_throw();`
+- durable-objects: `src/durable/contracts.atto:64` `val detached = copy!! snapshot.state;`
+- streaming-graph: `src/shapes.atto:96` `topic.try_publish(copy!! summary).or_throw();`
 
 ### drop-bang
 
 - durable-objects: `src/durable/lock_queue.atto:205` `drop! ticket;                          // replay-reject: the ticket no longer exists`
 - pingora-clone: `src/pool.atto:136` `drop! conn;                     // expired or stale: close, never reuse`
-- orleans-demo: `tests/scenarios/features.atto:164` `drop! temp;`
+- orleans-demo: `tests/scenarios/features.atto:166` `drop! temp;`
 
 ### borrow-callsite
 
@@ -1317,8 +1338,8 @@ The first use in each repository, preferring application code.
 
 ### ownership-bang-intrinsics
 
-- streaming-graph: `src/shapes.atto:103` `^ pin! tile;`
-- kafka-clone: `src/admin/topics.atto:107` `^ freeze! self.known;`
+- streaming-graph: `src/shapes.atto:131` `^ pin! tile;`
+- kafka-clone: `src/admin/topics.atto:137` `^ freeze! self.known;`
 
 ### lifetime-relation
 
@@ -1328,12 +1349,12 @@ The first use in each repository, preferring application code.
 
 ### macro-expand
 
-- durable-objects: `src/durable/contracts.atto:74` `^ expand! dbg(next_epoch(current, proposed));`
+- durable-objects: `src/durable/contracts.atto:75` `^ expand! dbg(next_epoch(current, proposed));`
 - stdio-cli-demo: `src/capabilities.atto:67` `^ expand! dbg(level_flag(raw));`
 
 ### type-query
 
-- kafka-clone: `src/admin/topics.atto:142` `pub fnc config_type_name() -> string :: typeof!(topic_config("t", PartitionCount(1))).name end`
+- kafka-clone: `src/admin/topics.atto:172` `pub fnc config_type_name() -> string :: typeof!(topic_config("t", PartitionCount(1))).name end`
 - stdio-cli-demo: `src/capabilities.atto:70` `pub fnc level_type_name() -> string :: typeof!(level_flag("info")).name end`
 
 ### define-actor
@@ -1349,7 +1370,7 @@ The first use in each repository, preferring application code.
 
 ### serial-actor
 
-- durable-objects: `src/durable/counter.atto:159` `define pub serial durable actor Counter receives CounterRequest emits CounterEvent as`
+- durable-objects: `src/durable/counter.atto:161` `define pub serial durable actor Counter receives CounterRequest emits CounterEvent as`
 - pingora-clone: `tests/scenarios/features.atto:49` `define serial actor Proxy receives string emits string as`
 - streaming-graph: `src/main.atto:147` `define serial actor EdgeLog receives Update | Snapshot sends int | Array<int> as`
 - kafka-clone: `src/controller/raft.atto:99` `define pub serial actor MetadataController receives RequestVote | ElectionTimeout | VoteResult as`
@@ -1367,7 +1388,7 @@ The first use in each repository, preferring application code.
 
 ### persistent-actor
 
-- durable-objects: `src/durable/contracts.atto:50` `define pub persistent actor AlarmIndexActor implements storage.ActorPersistence<AlarmIndexState> as`
+- durable-objects: `src/durable/contracts.atto:51` `define pub persistent actor AlarmIndexActor implements storage.ActorPersistence<AlarmIndexState> as`
 - pingora-clone: `tests/scenarios/features.atto:60` `define persistent actor CacheActor as`
 
 ### virtual-actor
@@ -1377,21 +1398,21 @@ The first use in each repository, preferring application code.
 
 ### execution-class-actor
 
-- pingora-clone: `src/limits.atto:66` `define pub isolated actor HeaderFilter receives FilterHeaders as`
+- pingora-clone: `src/limits.atto:88` `define pub untrusted actor PluginFilter receives FilterHeaders as`
 - stdio-cli-demo: `src/capabilities.atto:87` `define pub isolated actor LineValidator receives ValidateLine as`
 
 ### supervisor
 
 - durable-objects: `src/durable/directory.atto:63` `define pub supervisor DurableDirectory receives Route | SetAlarm | PassivateIdle as`
 - pingora-clone: `src/main.atto:143` `define pub supervisor UpstreamHealth receives Observe | Admit as`
-- streaming-graph: `src/operators.atto:257` `define pub supervisor GraphPipeline receives Start as`
+- streaming-graph: `src/operators.atto:258` `define pub supervisor GraphPipeline receives Start as`
 - kafka-clone: `src/broker.atto:63` `define pub supervisor BrokerSupervisor as`
 - orleans-demo: `src/silo.atto:130` `define pub supervisor Silo receives Call | Evict | GetStats | Sweep as`
 
 ### actor-receives-emits
 
-- durable-objects: `src/durable/counter.atto:159` `define pub serial durable actor Counter receives CounterRequest emits CounterEvent as`
-- pingora-clone: `src/limits.atto:66` `define pub isolated actor HeaderFilter receives FilterHeaders as`
+- durable-objects: `src/durable/counter.atto:161` `define pub serial durable actor Counter receives CounterRequest emits CounterEvent as`
+- pingora-clone: `src/limits.atto:75` `define pub isolated unary actor HeaderFilter receives FilterHeaders as`
 - streaming-graph: `src/main.atto:147` `define serial actor EdgeLog receives Update | Snapshot sends int | Array<int> as`
 - kafka-clone: `src/controller/raft.atto:99` `define pub serial actor MetadataController receives RequestVote | ElectionTimeout | VoteResult as`
 - orleans-demo: `src/grains.atto:58` `define pub serial virtual actor CounterGrain receives CounterRequest | Deactivate as`
@@ -1411,7 +1432,7 @@ The first use in each repository, preferring application code.
 
 ### handle-state
 
-- durable-objects: `src/durable/contracts.atto:64` `self.handle_state(critical-write |mut s| -> { set s.last_saved <- Some(detached); });`
+- durable-objects: `src/durable/contracts.atto:65` `self.handle_state(critical-write |mut s| -> { s.last_saved = Some(detached); });`
 - pingora-clone: `src/main.atto:158` `self.handle_state(critical-write |mut s| -> {`
 - streaming-graph: `src/main.atto:151` `self.handle_state(critical-write |s| -> {`
 - kafka-clone: `src/controller/raft.atto:120` `val term = self.handle_state(critical-write |mut s| -> {`
@@ -1422,7 +1443,7 @@ The first use in each repository, preferring application code.
 
 ### state-block
 
-- durable-objects: `src/durable/contracts.atto:51` `state {`
+- durable-objects: `src/durable/contracts.atto:52` `state {`
 - pingora-clone: `src/main.atto:144` `state {`
 - streaming-graph: `src/main.atto:148` `state { let Array<int> prefix; let int watermark; }`
 - kafka-clone: `src/controller/raft.atto:105` `state {`
@@ -1433,8 +1454,8 @@ The first use in each repository, preferring application code.
 
 ### init-block-take-init
 
-- durable-objects: `src/durable/counter.atto:180` `val startup = self.take_init();`
-- streaming-graph: `src/operators.atto:121` `val startup = self.take_init();`
+- durable-objects: `src/durable/counter.atto:182` `val startup = self.take_init();`
+- streaming-graph: `src/operators.atto:122` `val startup = self.take_init();`
 - kafka-clone: `src/broker.atto:102` `val startup = self.take_init();`
 - orleans-demo: `src/grains.atto:75` `val startup = self.take_init();`
 - saga-engine: `tip/coordinator.atto:111` `val startup = self.take_init();`
@@ -1443,7 +1464,7 @@ The first use in each repository, preferring application code.
 
 - durable-objects: `src/durable/directory.atto:147` `val ref = await spawn counter.Counter() with {`
 - pingora-clone: `src/main.atto:201` `val health = await spawn UpstreamHealth() with {`
-- streaming-graph: `src/operators.atto:265` `shards.push(await spawn VertexShard() with {`
+- streaming-graph: `src/operators.atto:269` `shards.push(await spawn VertexShard() with {`
 - kafka-clone: `src/broker.atto:87` `await spawn ConnectionActor() with {`
 - orleans-demo: `src/silo.atto:182` `val grain = await spawn g.CounterGrain() with {`
 - saga-engine: `tip/main.atto:17` `inventory: await spawn p.Participant() with { init { role = "inventory"; ops = Set.of(s.Op.Reserve, `
@@ -1451,8 +1472,8 @@ The first use in each repository, preferring application code.
 
 ### unary-request-reply
 
-- durable-objects: `src/durable/counter.atto:139` `define pub class CounterRequest implements actors.UnaryRequest<Result<CounterReply, CounterFailure>>`
-- pingora-clone: `src/limits.atto:57` `define pub class FilterHeaders implements actors.UnaryRequest<List<(string, string)>> as`
+- durable-objects: `src/durable/counter.atto:141` `define pub class CounterRequest implements actors.UnaryRequest<Result<CounterReply, CounterFailure>>`
+- pingora-clone: `src/limits.atto:64` `define pub class FilterHeaders implements actors.UnaryRequest<List<(string, string)>> as`
 - streaming-graph: `src/main.atto:2` `define class Update implements UnaryRequest<int> as`
 - kafka-clone: `src/controller/raft.atto:84` `define pub class RequestVote implements actors.UnaryRequest<VoteResponse> as`
 - orleans-demo: `src/grains.atto:46` `define pub class CounterRequest implements actors.UnaryRequest<Result<i64, GrainError>> as`
@@ -1462,8 +1483,8 @@ The first use in each repository, preferring application code.
 
 ### respond-with
 
-- durable-objects: `src/durable/counter.atto:221` `mail.respond_with(Err(CounterFailure.NotReady)).or_throw();`
-- pingora-clone: `src/limits.atto:75` `mail.respond_with(kept).or_throw();`
+- durable-objects: `src/durable/counter.atto:223` `mail.respond_with(Err(CounterFailure.NotReady)).or_throw();`
+- pingora-clone: `src/limits.atto:84` `mail.respond_with(kept).or_throw();`
 - streaming-graph: `src/main.atto:173` `mail.respond_with(admitted).unwrap();`
 - kafka-clone: `src/controller/raft.atto:144` `mail.respond_with(response).or_throw();`
 - orleans-demo: `src/grains.atto:87` `mail.respond_with(await self.handle(request.op)).or_throw();`
@@ -1478,28 +1499,28 @@ The first use in each repository, preferring application code.
 
 ### send-to
 
-- pingora-clone: `tests/scenarios/features.atto:202` `send 1 to upstream;`
-- streaming-graph: `src/operators.atto:130` `send mail.value to shards[index];`
+- pingora-clone: `tests/scenarios/features.atto:204` `send 1 to upstream;`
+- streaming-graph: `src/operators.atto:131` `send mail.value to shards[index];`
 - kafka-clone: `src/broker.atto:70` `send leader.BecomeLeader(epoch: plog.LeaderEpoch(1), in_sync_replicas: Set.of(BROKER_ID), min_in_syn`
-- orleans-demo: `tests/scenarios/features.atto:90` `send 7 to echo;`
+- orleans-demo: `tests/scenarios/features.atto:92` `send 7 to echo;`
 
 ### emit
 
-- durable-objects: `src/durable/counter.atto:272` `for event in events do emit(event); done`
+- durable-objects: `src/durable/counter.atto:274` `for event in events do emit(event); done`
 - streaming-graph: `src/operators.atto:98` `if fresh do emit(item); fi`
 - event-sourcing: `tip/stream.atto:93` `on Some(event) -> { emit(event); }`
 - stdio-cli-demo: `src/actor_pipeline.atto:10` `await emit(support.decode_event(mail.value));`
 
 ### actor-pipe-graph
 
-- pingora-clone: `tests/scenarios/features.atto:167` `val int piped2 = 7 pipe doubler;`
-- streaming-graph: `src/operators.atto:274` `log pipe router;`
+- pingora-clone: `tests/scenarios/features.atto:170` `val int piped2 = 7 pipe doubler;`
+- streaming-graph: `src/operators.atto:278` `log pipe router;`
 - stdio-cli-demo: `src/actor_pipeline.atto:79` `pipe decoder`
 
 ### lifecycle-bang
 
-- durable-objects: `src/durable/counter.atto:278` `terminate! self;   // language/actor-lifecycle-bang-v1.md`
-- streaming-graph: `src/operators.atto:245` `if all_drained do terminate! self; fi`
+- durable-objects: `src/durable/counter.atto:280` `terminate! self;   // language/actor-lifecycle-bang-v1.md`
+- streaming-graph: `src/operators.atto:246` `if all_drained do terminate! self; fi`
 - kafka-clone: `src/main.atto:18` `defer || -> { terminate! supervisor; };`
 - orleans-demo: `src/grains.atto:97` `terminate! self;`
 - event-sourcing: `tip/main.atto:20` `defer || -> { terminate! cart; };`
@@ -1507,12 +1528,12 @@ The first use in each repository, preferring application code.
 ### virtual-actor-get
 
 - durable-objects: `src/durable/directory.atto:328` `^ VirtualActor.get<counter.Counter>(namespace: object_namespace, key: key);`
-- pingora-clone: `tests/scenarios/features.atto:201` `val ActorRef<Upstream> upstream = VirtualActor.get<Upstream>(namespace: "proxy", key: "origin-1");`
+- pingora-clone: `tests/scenarios/features.atto:203` `val ActorRef<Upstream> upstream = VirtualActor.get<Upstream>(namespace: "proxy", key: "origin-1");`
 
 ### pubsub-topic
 
-- streaming-graph: `src/operators.atto:279` `val topic = actors.group("graph").topic<Checkpoint>("checkpoints");`
-- kafka-clone: `src/admin/topics.atto:122` `val topic = actors.group("kafka.admin").topic<TopicConfig>("topic.changes");`
+- streaming-graph: `src/operators.atto:283` `val topic = actors.group("graph").topic<Checkpoint>("checkpoints");`
+- kafka-clone: `src/admin/topics.atto:152` `val topic = actors.group("kafka.admin").topic<TopicConfig>("topic.changes");`
 
 ### task-typed
 
@@ -1524,12 +1545,12 @@ The first use in each repository, preferring application code.
 ### do-nb
 
 - durable-objects: `src/durable/directory.atto:224` `do nb task { await scan_due_alarms(due); };`
-- streaming-graph: `src/operators.atto:280` `do nb task {`
+- streaming-graph: `src/operators.atto:284` `do nb task {`
 - kafka-clone: `src/controller/raft.atto:184` `do nb task {`
 
 ### await
 
-- durable-objects: `src/durable/counter.atto:181` `val (base, base_rev, base_head) = match<(int, ids.Revision, string)> await startup.journal.latest_sn`
+- durable-objects: `src/durable/counter.atto:183` `val (base, base_rev, base_head) = match<(int, ids.Revision, string)> await startup.journal.latest_sn`
 - pingora-clone: `guest/v0/main.atto:10` `await request.respond(405, "text/plain", "method not supported");`
 - streaming-graph: `src/adapters.atto:134` `val Option<SinkStop> stop = await select<Option<SinkStop>> {`
 - kafka-clone: `guest/kafka_native_async_frame_preflight.atto:11` `val listener = await network.listen_async("127.0.0.1", 19093);`
@@ -1547,14 +1568,14 @@ The first use in each repository, preferring application code.
 ### counted-select
 
 - streaming-graph: `src/adapters.atto:148` `val Future<Array<op.Checkpoint>> pending = select<op.Checkpoint>(batch) over`
-- kafka-clone: `src/admin/topics.atto:115` `val Future<Array<TopicConfig>> batch = select<TopicConfig>(4) over`
+- kafka-clone: `src/admin/topics.atto:145` `val Future<Array<TopicConfig>> batch = select<TopicConfig>(4) over`
 
 ### channel-io-direction
 
 - durable-objects: `src/durable/directory.atto:243` `control << mail.value;`
 - pingora-clone: `src/gap-fill.atto:85` `stdio.out << "gap-fill: ${a} ${b} ${c} ${d} ${e} ${f}";`
 - streaming-graph: `bench/workload.atto:104` `on Err(reason) -> { stdio.err << "bench parity failure: ${reason}"; ^ 1; }`
-- kafka-clone: `src/admin/topics.atto:138` `stdio.out << "topic ${name}: change ${seq}";`
+- kafka-clone: `src/admin/topics.atto:168` `stdio.out << "topic ${name}: change ${seq}";`
 - orleans-demo: `src/main.atto:32` `stdio.err << error.message;`
 - saga-engine: `tip/main.atto:71` `stdio.out << "PASS saga-engine tip";`
 - event-sourcing: `tip/main.atto:50` `stdio.out << "PASS event-sourcing tip";`
@@ -1571,7 +1592,7 @@ The first use in each repository, preferring application code.
 
 ### telemetry-span
 
-- durable-objects: `src/durable/counter.atto:189` `using telemetry.span("durable.counter.recover") as mut @span {`
+- durable-objects: `src/durable/counter.atto:191` `using telemetry.span("durable.counter.recover") as mut @span {`
 - pingora-clone: `src/main.atto:37` `using telemetry.span("proxy.request") as mut @span {`
 - streaming-graph: `bench/workload.atto:97` `using telemetry.span("streaming-graph.bench") as mut @span {`
 - kafka-clone: `src/broker.atto:161` `using telemetry.span("kafka.request") as mut @span {`
@@ -1583,10 +1604,104 @@ The first use in each repository, preferring application code.
 ### permissions-attribute
 
 - durable-objects: `src/main.atto:22` `#![permissions(net.listen("127.0.0.1:18790"), fs.read_write("./data"))]`
-- pingora-clone: `src/main.atto:27` `#![permissions(net.listen("127.0.0.1:18080"), net.connect("127.0.0.1:18081"))]`
-- kafka-clone: `src/main.atto:14` `#![permissions(net.listen("127.0.0.1:19092"))]`
+- pingora-clone: `src/main.atto:19` `#![permissions(net.listen("127.0.0.1:18080"), net.connect("127.0.0.1:18081"))]`
+- kafka-clone: `src/main.atto:10` `#![permissions(net.listen("127.0.0.1:19092"))]`
 
 ### event-sourcing-decide-apply
 
 - kafka-clone: `src/transactions/coordinator.atto:60` `pub fnc decide(Option<TxnMetadata> current, TxnCommand command, ProducerId next_id)`
 - event-sourcing: `tip/cart.atto:54` `pub fnc decide(CartState state, CartCommand command) -> Result<CartEvent, Rejection> ::`
+
+### tuple-element-select
+
+- pingora-clone: `src/pool.atto:251` `^ Ok(outcome.or_throw().0);`
+- streaming-graph: `src/shapes.atto:90` `^ key.0.value.to_u64() * 31 + key.1.value.to_u64();`
+- kafka-clone: `src/controller/raft.atto:60` `ensures |result| -> result.0.current_term.value gte state.current_term.value;`
+- orleans-demo: `tests/scenarios/tuples.atto:17` `check(a.0 == 20 && a.1 == 22, "tuple() with .0/.1");`
+
+### dotted-builtin-import
+
+- durable-objects: `src/durable/directory.atto:21` `import sqlite from std.db.sqlite;`
+- kafka-clone: `src/main.atto:13` `import signals from std.process.signals;`
+- stdio-cli-demo: `src/batch_data.atto:2` `import namespace sqlite from std.db.sqlite;`
+
+### using-capability-arg
+
+- durable-objects: `src/durable/ids.atto:149` `^ id_from_name(using authority, object_namespace, name_text);`
+- stdio-cli-demo: `src/latest-idioms.atto:14` `^ await caps.first_line(using tail, "./logs/app.log");`
+
+### state-container-state-block
+
+- durable-objects: `src/durable/lock_queue.atto:104` `define pub state container TenantLockQueues implements TenantQueueProtocol as`
+- pingora-clone: `tests/scenarios/features.atto:28` `define state container Pool as`
+
+### supervisor-spawn-options
+
+- streaming-graph: `src/operators.atto:262` `val log = await self.spawn_actor(EdgeLog(), restart: #permanent) with {`
+- kafka-clone: `src/broker.atto:65` `val partition = await self.spawn_actor(leader.PartitionLeader(), restart: #permanent) with {`
+
+### unary-actor
+
+- pingora-clone: `src/limits.atto:75` `define pub isolated unary actor HeaderFilter receives FilterHeaders as`
+- stdio-cli-demo: `verification/structured_lookup_tasks.atto:8` `define unary actor LookupService receives LookupRequest sends int as`
+
+### written-receiver
+
+- pingora-clone: `src/limits.atto:52` `pub release(mut this)() -> void {`
+- stdio-cli-demo: `src/batch_data.atto:26` `pub append(mut self)(String line, String level) -> Result<bool, String> {`
+
+### pattern-value
+
+- pingora-clone: `src/policy.atto:103` `define pub const CACHEABLE: Pattern[] = [on 200, on 203, on 301];`
+- kafka-clone: `src/admin/topics.atto:58` `define pub const RETRIABLE: Pattern[] = [on 6, on 7];`
+
+### assert-module
+
+- durable-objects: `tests/scenarios/durable_tip_self_test.atto:71` `assert.equal(from_snapshot, live);`
+- streaming-graph: `formal/invariants.atto:89` `assert.true(I4_INGRESS_BOUNDED);`
+- kafka-clone: `tests/scenarios/kafka_tip_self_test.atto:27` `assert.equal(batch.header.records_count, 1);`
+- orleans-demo: `tests/scenarios/globals.atto:32` `assert.true(true);`
+- saga-engine: `tip/parity_test.atto:51` `assert.equal::do s.phase_code(tip), executed;`
+- event-sourcing: `tip/parity_test.atto:37` `assert.equal::do accepted, next.is_ok();`
+
+### bundle-alias
+
+- streaming-graph: `src/shapes.atto:68` `type SummaryBatch = <type=CheckpointSummary, size=4>;`
+- kafka-clone: `src/admin/topics.atto:70` `type Placement = <type=int, size=3>;             // broker ids of three replicas`
+
+### bundle-derive
+
+- streaming-graph: `src/shapes.atto:69` `type SummaryPair = SummaryBatch with {size=2};`
+- kafka-clone: `src/admin/topics.atto:71` `type LeaderOnly = Placement with {size=1};`
+
+### infer-binder
+
+- streaming-graph: `src/shapes.atto:82` `const Array<infer B from SummaryBatch> seeded = [`
+- orleans-demo: `tests/scenarios/tuples.atto:20` `val Tuple<infer T> c = .(1, true);`
+
+### bundle-specialized-literal
+
+- streaming-graph: `src/shapes.atto:77` `] with SummaryPair;`
+- kafka-clone: `src/admin/topics.atto:73` `pub fnc default_placement() -> Array<Placement> :: [0, 1, 2] as Placement end`
+
+### contextual-construct
+
+- streaming-graph: `src/shapes.atto:75` `make {revision: revision - 1, live_edges: live_edges, affected: 0},`
+- kafka-clone: `src/admin/topics.atto:49` `^ make {name: name, partitions: PartitionCount(1), retention_ms: RetentionMs(86400000)};`
+
+### integer-div-trunc
+
+- durable-objects: `src/durable/counter.atto:94` `^ if Integer.div_trunc(after, MILESTONE_EVERY) gt Integer.div_trunc(before, MILESTONE_EVERY)`
+- pingora-clone: `src/limits.atto:23` `^ Integer.div_trunc(bytes + 1023, 1024) * 1024;`
+- streaming-graph: `bench/workload.atto:106` `unless report.fresh_updates eq UPDATES and report.checkpoints eq Integer.div_trunc(UPDATES, CHECKPOI`
+- kafka-clone: `src/controller/raft.atto:73` `pub fnc majority(int voters) -> int :: Integer.div_trunc(voters, 2) + 1 end   // '/' would give a do`
+
+### dotted-module-name
+
+- kafka-clone: `src/admin/topics.atto:19` `define pub module kafka.admin as`
+- orleans-demo: `src/ontology.atto:27` `define pub module orleans.catalogue as`
+
+### byval-param
+
+- streaming-graph: `src/shapes.atto:89` `pub fnc edge_hash(byval EdgeKey key) -> u64 {`
+- kafka-clone: `src/admin/topics.atto:54` `pub fnc key_bytes(byval OrderPlaced order) -> int :: order.order_id.length + 8 end`
