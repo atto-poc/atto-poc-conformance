@@ -1,0 +1,136 @@
+name: Rust nominal fixture diagnostic and exact baseline audit
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths: ['.github/workflows/rust-nominal-diagnostic-823.yml']
+permissions: {}
+jobs:
+  verify:
+    if: github.event.pull_request.head.ref == 'ci/rust-nominal-diagnostic-823-20261202' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: approved-fixtures
+            head: f91c83794a34d58d8d88fc3255da3bd51dba03a4
+            tree: 30066240421b2da91fd16329f5340a6d3f36e61d
+          - lane: current-main-audit
+            head: a0f0b42094d632b1c0017bb0d936c65ad3600bfb
+            tree: 4d5cdec9c3fcefe19960746e265bb3de33070501
+          - lane: consolidated-audit
+            head: 2cf9be182dc442e79c85a9e6a6d7a5f0156dd588
+            tree: 4cc77a520217ad2d5f7785e54ad26a729ba8e72d
+    env:
+      EXPECTED_SOURCE_SHA: ${{ matrix.head }}
+      EXPECTED_TREE: ${{ matrix.tree }}
+      GIT_TERMINAL_PROMPT: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+      RUST_MIN_STACK: '16777216'
+    steps:
+      - name: Fetch exact public source and verify identities
+        run: |
+          set -euo pipefail
+          git init source
+          git -C source -c credential.helper= fetch --depth=1 https://github.com/atto-lang/atto-source.rs.git "$EXPECTED_SOURCE_SHA"
+          git -C source checkout --detach FETCH_HEAD
+          test "$(git -C source rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+          test "$(git -C source rev-parse 'HEAD^{tree}')" = "$EXPECTED_TREE"
+          test -z "$(git -C source status --porcelain)"
+      - name: Build actual compiler
+        working-directory: source
+        run: |
+          rustup toolchain install 1.85.1 --profile minimal
+          cargo +1.85.1 build --locked --bin attoc
+      - name: Require exact nominal fixture diagnostics and no output artifact
+        if: matrix.lane == 'approved-fixtures'
+        working-directory: source
+        run: |
+          set -euo pipefail
+          test "$(git hash-object tests/fixtures/fail/997-class-type-passed-as-value.atto)" = 98f6ee805e6616e3607aa6022e085b6a3c20f4dc
+          test "$(git hash-object tests/fixtures/fail/nominal-array-shadowed-value.atto)" = d2002ff7afbe03fc88257f5b9af8a8ae8bea8b69
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          reject() {
+            local input="$1" code="$2"
+            rm -f "$tmp/out.wasm"
+            if target/debug/attoc "$input" -o "$tmp/out.wasm" >"$tmp/log" 2>&1; then
+              cat "$tmp/log"; echo "unexpected acceptance: $input"; exit 1
+            fi
+            cat "$tmp/log"
+            grep -F "$code:" "$tmp/log"
+            test ! -e "$tmp/out.wasm"
+          }
+          reject tests/fixtures/fail/997-class-type-passed-as-value.atto E_TYPE_NOT_VALUE
+          reject tests/fixtures/fail/nominal-array-shadowed-value.atto E_UNSUPPORTED
+          sed 's/pub int value/int value/' tests/fixtures/fail/997-class-type-passed-as-value.atto >"$tmp/private.atto"
+          test "$(git hash-object "$tmp/private.atto")" = b5851f89f824dfd15ee5cd58150f34b5a0ae1491
+          reject "$tmp/private.atto" E_PRIVATE
+          echo NOMINAL_DIAGNOSTIC_3_OF_3_PASS
+      - name: Report inherited negative fixture behavior without waiving the failures
+        if: matrix.lane != 'approved-fixtures'
+        working-directory: source
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          for fixture in tests/fixtures/fail/34-match.atto tests/fixtures/fail/997-class-type-passed-as-value.atto tests/fixtures/fail/task-await_int.atto; do
+            rm -f "$tmp/out.wasm"
+            echo "AUDIT_FIXTURE $fixture $(git hash-object "$fixture")"
+            rc=0
+            target/debug/attoc "$fixture" -o "$tmp/out.wasm" >"$tmp/log" 2>&1 || rc=$?
+            cat "$tmp/log"
+            echo "AUDIT_EXIT $rc ARTIFACT $(test -e "$tmp/out.wasm" && echo present || echo absent)"
+          done
+          echo AUDIT_ONLY_NOT_A_CONFORMANCE_PASS
+      - name: Audit each typed-task rejection without masking acceptance or crashes
+        if: matrix.lane != 'approved-fixtures'
+        working-directory: source
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, re, subprocess, tempfile
+          src = pathlib.Path("tests/task_sync_admission.rs")
+          raw = src.read_bytes()
+          print("TASK_AUDIT_FIXTURE_SHA256", hashlib.sha256(raw).hexdigest())
+          # Extract only ordinary Rust string literal arguments to the existing
+          # rejected_source helper. Require the known count to avoid silent omission.
+          literals = re.findall(r'rejected_source(?:_with_code)?\(\s*"((?:\\[\s\S]|[^"\\])*)"(?:\s*,\s*"(E_[A-Z_]+)")?\s*,?\s*\)', raw.decode())
+          print("TASK_AUDIT_CASE_COUNT", len(literals))
+          assert len(literals) == 17, "fixture inventory changed; review extraction"
+          failures = []
+          with tempfile.TemporaryDirectory() as root:
+              root = pathlib.Path(root)
+              for i, (lit, expected) in enumerate(literals):
+                  lit = re.sub(r'\\\n\s*', '', lit)
+                  source = json.loads('"' + lit + '"')
+                  inp, out = root / f'{i}.atto', root / f'{i}.wasm'
+                  inp.write_text(source, encoding='utf-8')
+                  run = subprocess.run(['target/debug/attoc', str(inp), '-o', str(out)],
+                                       capture_output=True, text=True, timeout=30)
+                  codes = re.findall(r'\bE_[A-Z_]+\b', run.stderr + run.stdout)
+                  print("TASK_AUDIT", i, "exit", run.returncode, "codes", codes,
+                        "artifact", out.exists(), "source_sha256",
+                        hashlib.sha256(inp.read_bytes()).hexdigest(), flush=True)
+                  print(run.stderr + run.stdout, flush=True)
+                  if run.returncode != 1 or out.exists() or not codes:
+                      failures.append(i)
+          print("TASK_AUDIT_REJECTION_FAILURES", failures)
+          assert not failures, "task negative accepted/crashed/emitted output"
+          print("TASK_AUDIT_ONLY_NOT_EXACT_DIAGNOSTIC_CONFORMANCE")
+          PY
+      - name: Run exact typed-task regression assertions
+        if: matrix.lane == 'consolidated-audit'
+        working-directory: source
+        run: cargo +1.85.1 test --locked --test task_sync_admission
+      - name: Verify source unchanged
+        if: always()
+        working-directory: source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE_SHA"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$EXPECTED_TREE"
+          git diff --exit-code HEAD
+          git log -1 --format='SOURCE_HEAD_TREE_AFTER %H %T'
