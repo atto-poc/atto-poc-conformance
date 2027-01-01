@@ -40,8 +40,8 @@
 | `atto-streaming-graph.atto/src/shapes.atto` | gated | yes |  |
 | `atto-streaming-graph.atto/tests/scenarios/streaming_graph_fixture.atto` | gated | yes |  |
 | `atto-kafka-clone.atto/guest/kafka_native_async_frame_preflight.atto` | compiled | no | line 10: `chunk . size > remaining ⟦;⟧` |
-| `atto-kafka-clone.atto/guest/kafka_partition_stdio.atto` | compiled | no | line 9: `define actor KafkaPartitionActor as ⟦let⟧` |
-| `atto-kafka-clone.atto/guest/partition_actor_smoke.atto` | compiled | no | line 7: `define actor KafkaPartitionSmoke as ⟦let⟧` |
+| `atto-kafka-clone.atto/guest/kafka_partition_stdio.atto` | compiled | no | line 9: `== "STOP" then self . ⟦end⟧` |
+| `atto-kafka-clone.atto/guest/partition_actor_smoke.atto` | compiled | no | line 7: `== "STOP" then self . ⟦end⟧` |
 | `atto-kafka-clone.atto/guest/partition_scalar_smoke.atto` | compiled | no | line 6: `; if offset == 41 ⟦;⟧` |
 | `atto-kafka-clone.atto/src/admin/topics.atto` | gated | yes |  |
 | `atto-kafka-clone.atto/src/broker.atto` | gated | yes |  |

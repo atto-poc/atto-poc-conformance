@@ -1651,7 +1651,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 147,
+          "line": 145,
           "text": "mtd (self: CounterRequest) request_digest() -> string {"
         },
         "atto-pingora-clone.atto": {
@@ -2244,7 +2244,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 196,
+          "line": 194,
           "text": "set head <- storage.verify_chain(startup.id, head, page).or_raise();"
         },
         "atto-pingora-clone.atto": {
@@ -2400,7 +2400,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 188,
+          "line": 186,
           "text": "let mut count = base;"
         },
         "atto-pingora-clone.atto": {
@@ -2610,8 +2610,8 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 94,
-          "text": "^ if Integer.div_trunc(after, MILESTONE_EVERY) gt Integer.div_trunc(before, MILESTONE_EVERY)"
+          "line": 92,
+          "text": "^ if after / MILESTONE_EVERY gt before / MILESTONE_EVERY"
         },
         "atto-pingora-clone.atto": {
           "file": "src/gap-fill.atto",
@@ -2732,7 +2732,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 105,
+          "line": 103,
           "text": "unless committed |> match |c| over on CountBand.InDomain -> true, on _ -> false end {"
         },
         "atto-pingora-clone.atto": {
@@ -2864,7 +2864,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 274,
+          "line": 272,
           "text": "for event in events do emit(event); done"
         },
         "atto-pingora-clone.atto": {
@@ -2957,7 +2957,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 193,
+          "line": 191,
           "text": "loop {"
         },
         "atto-pingora-clone.atto": {
@@ -3069,7 +3069,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 228,
+          "line": 226,
           "text": "do match<void> await journal.receipt(id, request.operation) over"
         },
         "atto-pingora-clone.atto": {
@@ -3176,7 +3176,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 108,
+          "line": 106,
           "text": "val Option<CounterCommand> command = switch<Option<CounterCommand>> (op, delta) over"
         },
         "atto-pingora-clone.atto": {
@@ -3311,7 +3311,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 114,
+          "line": 112,
           "text": "^ maybe"
         },
         "atto-kafka-clone.atto": {
@@ -3578,7 +3578,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 192,
+          "line": 190,
           "text": "with timeout(5s) {"
         },
         "atto-pingora-clone.atto": {
@@ -3616,7 +3616,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 191,
+          "line": 189,
           "text": "using telemetry.span(\"durable.counter.recover\") as mut @span {"
         },
         "atto-pingora-clone.atto": {
@@ -3815,7 +3815,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 192,
+          "line": 190,
           "text": "with timeout(5s) {"
         },
         "atto-pingora-clone.atto": {
@@ -3898,7 +3898,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 150,
+          "line": 148,
           "text": "on CounterCommand.Increment(delta) -> \"counter.increment.v1|${delta}\""
         },
         "atto-pingora-clone.atto": {
@@ -4241,7 +4241,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 199,
+          "line": 197,
           "text": ".collect(max_items = 64)).or_raise();"
         },
         "atto-pingora-clone.atto": {
@@ -4481,7 +4481,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 208,
+          "line": 206,
           "text": "s.journal = take! startup.journal;"
         },
         "atto-pingora-clone.atto": {
@@ -4780,7 +4780,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 161,
+          "line": 159,
           "text": "define pub serial durable actor Counter receives CounterRequest emits CounterEvent as"
         },
         "atto-pingora-clone.atto": {
@@ -4949,7 +4949,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 161,
+          "line": 159,
           "text": "define pub serial durable actor Counter receives CounterRequest emits CounterEvent as"
         },
         "atto-pingora-clone.atto": {
@@ -5140,7 +5140,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 182,
+          "line": 180,
           "text": "val startup = self.take_init();"
         },
         "atto-streaming-graph.atto": {
@@ -5218,7 +5218,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 141,
+          "line": 139,
           "text": "define pub class CounterRequest implements actors.UnaryRequest<Result<CounterReply, CounterFailure>> as"
         },
         "atto-pingora-clone.atto": {
@@ -5267,7 +5267,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 223,
+          "line": 221,
           "text": "mail.respond_with(Err(CounterFailure.NotReady)).or_throw();"
         },
         "atto-pingora-clone.atto": {
@@ -5364,7 +5364,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 274,
+          "line": 272,
           "text": "for event in events do emit(event); done"
         },
         "atto-streaming-graph.atto": {
@@ -5417,7 +5417,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 280,
+          "line": 278,
           "text": "terminate! self;   // language/actor-lifecycle-bang-v1.md"
         },
         "atto-streaming-graph.atto": {
@@ -5542,7 +5542,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 183,
+          "line": 181,
           "text": "val (base, base_rev, base_head) = match<(int, ids.Revision, string)> await startup.journal.latest_snapshot(startup.id) over"
         },
         "atto-pingora-clone.atto": {
@@ -5716,7 +5716,7 @@
       "repos": {
         "atto-durable-objects.atto": {
           "file": "src/durable/counter.atto",
-          "line": 191,
+          "line": 189,
           "text": "using telemetry.span(\"durable.counter.recover\") as mut @span {"
         },
         "atto-pingora-clone.atto": {
@@ -6034,12 +6034,12 @@
         "atto-streaming-graph.atto": {
           "file": "src/shapes.atto",
           "line": 69,
-          "text": "type SummaryPair = SummaryBatch with {size=2};"
+          "text": "type SummaryPair = SummaryBatch with <size=2>;"
         },
         "atto-kafka-clone.atto": {
           "file": "src/admin/topics.atto",
           "line": 71,
-          "text": "type LeaderOnly = Placement with {size=1};"
+          "text": "type LeaderOnly = Placement with <size=1>;"
         }
       }
     },
@@ -6104,14 +6104,9 @@
       "id": "integer-div-trunc",
       "area": "expressions",
       "spec": "decisions/2026-12-31-int-division.md",
-      "count": 4,
-      "app_count": 4,
+      "count": 3,
+      "app_count": 3,
       "repos": {
-        "atto-durable-objects.atto": {
-          "file": "src/durable/counter.atto",
-          "line": 94,
-          "text": "^ if Integer.div_trunc(after, MILESTONE_EVERY) gt Integer.div_trunc(before, MILESTONE_EVERY)"
-        },
         "atto-pingora-clone.atto": {
           "file": "src/limits.atto",
           "line": 23,

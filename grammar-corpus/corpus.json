@@ -252,7 +252,7 @@
       "file": "guest/kafka_partition_stdio.atto",
       "kind": "compiled",
       "accepted": false,
-      "at": "define actor KafkaPartitionActor as ⟦let⟧",
+      "at": "== \"STOP\" then self . ⟦end⟧",
       "line": 9
     },
     {
@@ -260,7 +260,7 @@
       "file": "guest/partition_actor_smoke.atto",
       "kind": "compiled",
       "accepted": false,
-      "at": "define actor KafkaPartitionSmoke as ⟦let⟧",
+      "at": "== \"STOP\" then self . ⟦end⟧",
       "line": 7
     },
     {
