@@ -112,130 +112,40 @@
       "pr": "atto-poc/atto-durable-objects.atto#30, #31"
     },
     {
-      "repo": "atto-pingora-clone.atto",
-      "file": "guest/v0/main.atto",
-      "kind": "compiled",
-      "accepted": true
-    },
-    {
-      "repo": "atto-pingora-clone.atto",
-      "file": "src/gap-fill.atto",
-      "kind": "gated",
-      "accepted": true
-    },
-    {
-      "repo": "atto-pingora-clone.atto",
-      "file": "src/limits.atto",
-      "kind": "gated",
-      "accepted": true
-    },
-    {
-      "repo": "atto-pingora-clone.atto",
-      "file": "src/main.atto",
-      "kind": "gated",
-      "accepted": true
-    },
-    {
-      "repo": "atto-pingora-clone.atto",
-      "file": "src/policy.atto",
-      "kind": "gated",
-      "accepted": true
-    },
-    {
-      "repo": "atto-pingora-clone.atto",
-      "file": "src/pool.atto",
-      "kind": "gated",
-      "accepted": true
-    },
-    {
-      "repo": "atto-pingora-clone.atto",
-      "file": "src/wire.atto",
-      "kind": "gated",
-      "accepted": true
-    },
-    {
-      "repo": "atto-pingora-clone.atto",
-      "file": "tests/scenarios/features.atto",
-      "kind": "gated",
-      "accepted": true
-    },
-    {
-      "repo": "atto-pingora-clone.atto",
-      "file": "tests/scenarios/pool_expiry.atto",
-      "kind": "gated",
-      "accepted": true
-    },
-    {
-      "repo": "atto-pingora-clone.atto",
-      "file": "tests/scenarios/tip_self_test.atto",
-      "kind": "gated",
-      "accepted": true
-    },
-    {
-      "repo": "atto-streaming-graph.atto",
-      "file": "bench/workload.atto",
-      "kind": "gated",
-      "accepted": true
-    },
-    {
-      "repo": "atto-streaming-graph.atto",
-      "file": "docs/evidence.atto",
-      "kind": "gated",
-      "accepted": true
-    },
-    {
-      "repo": "atto-streaming-graph.atto",
-      "file": "formal/invariants.atto",
-      "kind": "gated",
-      "accepted": true
-    },
-    {
-      "repo": "atto-streaming-graph.atto",
-      "file": "src/adapters.atto",
-      "kind": "gated",
-      "accepted": true
-    },
-    {
-      "repo": "atto-streaming-graph.atto",
-      "file": "src/checkpoint_view.atto",
-      "kind": "gated",
-      "accepted": true
-    },
-    {
-      "repo": "atto-streaming-graph.atto",
-      "file": "src/graph_domain.atto",
-      "kind": "gated",
-      "accepted": true
-    },
-    {
-      "repo": "atto-streaming-graph.atto",
+      "repo": "atto-event-sourcing.atto",
       "file": "src/main.atto",
       "kind": "compiled",
       "accepted": false,
-      "at": "; } fnc contains ( ⟦borrow!⟧",
-      "line": 33
+      "at": "{ if state == 4 ⟦;⟧",
+      "line": 2
     },
     {
-      "repo": "atto-streaming-graph.atto",
-      "file": "src/operators.atto",
+      "repo": "atto-event-sourcing.atto",
+      "file": "tip/cart.atto",
       "kind": "gated",
       "accepted": true
     },
     {
-      "repo": "atto-streaming-graph.atto",
-      "file": "src/oracle.atto",
+      "repo": "atto-event-sourcing.atto",
+      "file": "tip/main.atto",
       "kind": "gated",
       "accepted": true
     },
     {
-      "repo": "atto-streaming-graph.atto",
-      "file": "src/shapes.atto",
+      "repo": "atto-event-sourcing.atto",
+      "file": "tip/parity_test.atto",
       "kind": "gated",
       "accepted": true
     },
     {
-      "repo": "atto-streaming-graph.atto",
-      "file": "tests/scenarios/streaming_graph_fixture.atto",
+      "repo": "atto-event-sourcing.atto",
+      "file": "tip/schema.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-event-sourcing.atto",
+      "file": "tip/stream.atto",
       "kind": "gated",
       "accepted": true
     },
@@ -252,7 +162,7 @@
       "file": "guest/kafka_partition_stdio.atto",
       "kind": "compiled",
       "accepted": false,
-      "at": "define actor KafkaPartitionActor as ⟦let⟧",
+      "at": "== \"STOP\" then self . ⟦end⟧",
       "line": 9
     },
     {
@@ -260,7 +170,7 @@
       "file": "guest/partition_actor_smoke.atto",
       "kind": "compiled",
       "accepted": false,
-      "at": "define actor KafkaPartitionSmoke as ⟦let⟧",
+      "at": "== \"STOP\" then self . ⟦end⟧",
       "line": 7
     },
     {
@@ -440,6 +350,66 @@
       "accepted": true
     },
     {
+      "repo": "atto-pingora-clone.atto",
+      "file": "guest/v0/main.atto",
+      "kind": "compiled",
+      "accepted": true
+    },
+    {
+      "repo": "atto-pingora-clone.atto",
+      "file": "src/gap-fill.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-pingora-clone.atto",
+      "file": "src/limits.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-pingora-clone.atto",
+      "file": "src/main.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-pingora-clone.atto",
+      "file": "src/policy.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-pingora-clone.atto",
+      "file": "src/pool.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-pingora-clone.atto",
+      "file": "src/wire.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-pingora-clone.atto",
+      "file": "tests/scenarios/features.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-pingora-clone.atto",
+      "file": "tests/scenarios/pool_expiry.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-pingora-clone.atto",
+      "file": "tests/scenarios/tip_self_test.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
       "repo": "atto-saga-engine.atto",
       "file": "src/main.atto",
       "kind": "compiled",
@@ -480,44 +450,6 @@
     {
       "repo": "atto-saga-engine.atto",
       "file": "tip/saga.atto",
-      "kind": "gated",
-      "accepted": true
-    },
-    {
-      "repo": "atto-event-sourcing.atto",
-      "file": "src/main.atto",
-      "kind": "compiled",
-      "accepted": false,
-      "at": "{ if state == 4 ⟦;⟧",
-      "line": 2
-    },
-    {
-      "repo": "atto-event-sourcing.atto",
-      "file": "tip/cart.atto",
-      "kind": "gated",
-      "accepted": true
-    },
-    {
-      "repo": "atto-event-sourcing.atto",
-      "file": "tip/main.atto",
-      "kind": "gated",
-      "accepted": true
-    },
-    {
-      "repo": "atto-event-sourcing.atto",
-      "file": "tip/parity_test.atto",
-      "kind": "gated",
-      "accepted": true
-    },
-    {
-      "repo": "atto-event-sourcing.atto",
-      "file": "tip/schema.atto",
-      "kind": "gated",
-      "accepted": true
-    },
-    {
-      "repo": "atto-event-sourcing.atto",
-      "file": "tip/stream.atto",
       "kind": "gated",
       "accepted": true
     },
@@ -676,6 +608,74 @@
     {
       "repo": "atto-stdio-cli-demo.atto",
       "file": "verification/typed_request_reply.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-streaming-graph.atto",
+      "file": "bench/workload.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-streaming-graph.atto",
+      "file": "docs/evidence.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-streaming-graph.atto",
+      "file": "formal/invariants.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-streaming-graph.atto",
+      "file": "src/adapters.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-streaming-graph.atto",
+      "file": "src/checkpoint_view.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-streaming-graph.atto",
+      "file": "src/graph_domain.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-streaming-graph.atto",
+      "file": "src/main.atto",
+      "kind": "compiled",
+      "accepted": false,
+      "at": "; } fnc contains ( ⟦borrow!⟧",
+      "line": 33
+    },
+    {
+      "repo": "atto-streaming-graph.atto",
+      "file": "src/operators.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-streaming-graph.atto",
+      "file": "src/oracle.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-streaming-graph.atto",
+      "file": "src/shapes.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-streaming-graph.atto",
+      "file": "tests/scenarios/streaming_graph_fixture.atto",
       "kind": "gated",
       "accepted": true
     }

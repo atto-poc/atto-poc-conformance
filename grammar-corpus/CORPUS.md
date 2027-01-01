@@ -18,30 +18,15 @@
 | `atto-durable-objects.atto/src/durable/wire.atto` | gated | yes |  |
 | `atto-durable-objects.atto/src/main.atto` | pending (atto-poc/atto-durable-objects.atto#30) | no | line 35: `/ durable / wire ; ⟦#![⟧` |
 | `atto-durable-objects.atto/tests/scenarios/durable_tip_self_test.atto` | pending (atto-poc/atto-durable-objects.atto#30, #31) | no | line 114: `. TenantId tenant , u64 ⟦actor⟧` |
-| `atto-pingora-clone.atto/guest/v0/main.atto` | compiled | yes |  |
-| `atto-pingora-clone.atto/src/gap-fill.atto` | gated | yes |  |
-| `atto-pingora-clone.atto/src/limits.atto` | gated | yes |  |
-| `atto-pingora-clone.atto/src/main.atto` | gated | yes |  |
-| `atto-pingora-clone.atto/src/policy.atto` | gated | yes |  |
-| `atto-pingora-clone.atto/src/pool.atto` | gated | yes |  |
-| `atto-pingora-clone.atto/src/wire.atto` | gated | yes |  |
-| `atto-pingora-clone.atto/tests/scenarios/features.atto` | gated | yes |  |
-| `atto-pingora-clone.atto/tests/scenarios/pool_expiry.atto` | gated | yes |  |
-| `atto-pingora-clone.atto/tests/scenarios/tip_self_test.atto` | gated | yes |  |
-| `atto-streaming-graph.atto/bench/workload.atto` | gated | yes |  |
-| `atto-streaming-graph.atto/docs/evidence.atto` | gated | yes |  |
-| `atto-streaming-graph.atto/formal/invariants.atto` | gated | yes |  |
-| `atto-streaming-graph.atto/src/adapters.atto` | gated | yes |  |
-| `atto-streaming-graph.atto/src/checkpoint_view.atto` | gated | yes |  |
-| `atto-streaming-graph.atto/src/graph_domain.atto` | gated | yes |  |
-| `atto-streaming-graph.atto/src/main.atto` | compiled | no | line 33: `; } fnc contains ( ⟦borrow!⟧` |
-| `atto-streaming-graph.atto/src/operators.atto` | gated | yes |  |
-| `atto-streaming-graph.atto/src/oracle.atto` | gated | yes |  |
-| `atto-streaming-graph.atto/src/shapes.atto` | gated | yes |  |
-| `atto-streaming-graph.atto/tests/scenarios/streaming_graph_fixture.atto` | gated | yes |  |
+| `atto-event-sourcing.atto/src/main.atto` | compiled | no | line 2: `{ if state == 4 ⟦;⟧` |
+| `atto-event-sourcing.atto/tip/cart.atto` | gated | yes |  |
+| `atto-event-sourcing.atto/tip/main.atto` | gated | yes |  |
+| `atto-event-sourcing.atto/tip/parity_test.atto` | gated | yes |  |
+| `atto-event-sourcing.atto/tip/schema.atto` | gated | yes |  |
+| `atto-event-sourcing.atto/tip/stream.atto` | gated | yes |  |
 | `atto-kafka-clone.atto/guest/kafka_native_async_frame_preflight.atto` | compiled | no | line 10: `chunk . size > remaining ⟦;⟧` |
-| `atto-kafka-clone.atto/guest/kafka_partition_stdio.atto` | compiled | no | line 9: `define actor KafkaPartitionActor as ⟦let⟧` |
-| `atto-kafka-clone.atto/guest/partition_actor_smoke.atto` | compiled | no | line 7: `define actor KafkaPartitionSmoke as ⟦let⟧` |
+| `atto-kafka-clone.atto/guest/kafka_partition_stdio.atto` | compiled | no | line 9: `== "STOP" then self . ⟦end⟧` |
+| `atto-kafka-clone.atto/guest/partition_actor_smoke.atto` | compiled | no | line 7: `== "STOP" then self . ⟦end⟧` |
 | `atto-kafka-clone.atto/guest/partition_scalar_smoke.atto` | compiled | no | line 6: `; if offset == 41 ⟦;⟧` |
 | `atto-kafka-clone.atto/src/admin/topics.atto` | gated | yes |  |
 | `atto-kafka-clone.atto/src/broker.atto` | gated | yes |  |
@@ -70,6 +55,16 @@
 | `atto-orleans-demo.atto/tests/scenarios/globals.atto` | gated | yes |  |
 | `atto-orleans-demo.atto/tests/scenarios/orleans_fixture.atto` | gated | yes |  |
 | `atto-orleans-demo.atto/tests/scenarios/tuples.atto` | gated | yes |  |
+| `atto-pingora-clone.atto/guest/v0/main.atto` | compiled | yes |  |
+| `atto-pingora-clone.atto/src/gap-fill.atto` | gated | yes |  |
+| `atto-pingora-clone.atto/src/limits.atto` | gated | yes |  |
+| `atto-pingora-clone.atto/src/main.atto` | gated | yes |  |
+| `atto-pingora-clone.atto/src/policy.atto` | gated | yes |  |
+| `atto-pingora-clone.atto/src/pool.atto` | gated | yes |  |
+| `atto-pingora-clone.atto/src/wire.atto` | gated | yes |  |
+| `atto-pingora-clone.atto/tests/scenarios/features.atto` | gated | yes |  |
+| `atto-pingora-clone.atto/tests/scenarios/pool_expiry.atto` | gated | yes |  |
+| `atto-pingora-clone.atto/tests/scenarios/tip_self_test.atto` | gated | yes |  |
 | `atto-saga-engine.atto/src/main.atto` | compiled | no | line 29: `void { if ! ok ⟦;⟧` |
 | `atto-saga-engine.atto/tip/coordinator.atto` | gated | yes |  |
 | `atto-saga-engine.atto/tip/main.atto` | gated | yes |  |
@@ -77,12 +72,6 @@
 | `atto-saga-engine.atto/tip/participants.atto` | gated | yes |  |
 | `atto-saga-engine.atto/tip/policies.atto` | gated | yes |  |
 | `atto-saga-engine.atto/tip/saga.atto` | gated | yes |  |
-| `atto-event-sourcing.atto/src/main.atto` | compiled | no | line 2: `{ if state == 4 ⟦;⟧` |
-| `atto-event-sourcing.atto/tip/cart.atto` | gated | yes |  |
-| `atto-event-sourcing.atto/tip/main.atto` | gated | yes |  |
-| `atto-event-sourcing.atto/tip/parity_test.atto` | gated | yes |  |
-| `atto-event-sourcing.atto/tip/schema.atto` | gated | yes |  |
-| `atto-event-sourcing.atto/tip/stream.atto` | gated | yes |  |
 | `atto-stdio-cli-demo.atto/src/actor_pipeline.atto` | compiled | no | line 14: `) using state . write ⟦{⟧` |
 | `atto-stdio-cli-demo.atto/src/actors.atto` | compiled | no | line 6: `. SQLiteService > db , ⟦take!⟧` |
 | `atto-stdio-cli-demo.atto/src/batch_data.atto` | compiled | no | line 6: `pub module batch_data as pub ⟦define⟧` |
@@ -105,3 +94,14 @@
 | `atto-stdio-cli-demo.atto/verification/log_cursor.atto` | gated | yes |  |
 | `atto-stdio-cli-demo.atto/verification/structured_lookup_tasks.atto` | gated | yes |  |
 | `atto-stdio-cli-demo.atto/verification/typed_request_reply.atto` | gated | yes |  |
+| `atto-streaming-graph.atto/bench/workload.atto` | gated | yes |  |
+| `atto-streaming-graph.atto/docs/evidence.atto` | gated | yes |  |
+| `atto-streaming-graph.atto/formal/invariants.atto` | gated | yes |  |
+| `atto-streaming-graph.atto/src/adapters.atto` | gated | yes |  |
+| `atto-streaming-graph.atto/src/checkpoint_view.atto` | gated | yes |  |
+| `atto-streaming-graph.atto/src/graph_domain.atto` | gated | yes |  |
+| `atto-streaming-graph.atto/src/main.atto` | compiled | no | line 33: `; } fnc contains ( ⟦borrow!⟧` |
+| `atto-streaming-graph.atto/src/operators.atto` | gated | yes |  |
+| `atto-streaming-graph.atto/src/oracle.atto` | gated | yes |  |
+| `atto-streaming-graph.atto/src/shapes.atto` | gated | yes |  |
+| `atto-streaming-graph.atto/tests/scenarios/streaming_graph_fixture.atto` | gated | yes |  |
