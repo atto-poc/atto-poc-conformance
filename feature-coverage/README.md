@@ -68,6 +68,20 @@ the real uses the corrected patterns require. `atto-orleans-demo.atto` needs no
 change. 25 features still reach two repositories only through test fixtures;
 `COVERAGE.md` lists them.
 
+## 2027-01-01: the 2026-12-31 forms
+
+Seventeen entries track the forms that the atto-spec decisions of 2026-12-31
+made part of the language: tuple `t.0`, dotted builtin imports, `using`
+capability arguments, a `state { }` block in a state container, supervisor
+spawn options, the `unary` actor, written receivers `name(mut self)(...)`,
+first-class pattern values, the `assert` module, parametric bundles (alias,
+derivation, `infer` binders, specialized literals), `make {...}` / `new {...}`
+construction, `Integer.div_trunc`, dotted module names and `byval` parameters.
+Each has an example and negatives. 209 / 209 features are covered with the
+demo repositories' `feat/forms-20261231` pull requests, which add the real
+uses and fix `int / int` sites that the new division rule broke. 30 features
+reach two repositories only through test fixtures.
+
 When a feature is added to atto-spec (and to `grammar/grammar.ebnf`, which
 must not lag the spec), add it to `features.mjs` with an example and
 negatives, and rerun the scan.
