@@ -82,6 +82,12 @@ Generate an offline-readable matrix with one row per POC and columns for applica
 Benchmark the validator and dispatcher on synthetic manifests, reporting validation latency, throughput, peak memory and crash-safe recovery. No fabricated performance or conformance claims.
 <!-- /atto-poc-implementation-v2 -->
 
+## Grammar corpus
+
+`grammar-corpus/` checks that atto-spec's grammar accepts every demo file
+outside a CI-compiled lane, so the grammar cannot fall behind the code written
+against the spec. See [grammar-corpus/README.md](grammar-corpus/README.md).
+
 ## Feature coverage
 
 `feature-coverage/` checks that every atto-spec and atto-platform-conformance

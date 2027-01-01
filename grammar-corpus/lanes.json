@@ -1,0 +1,21 @@
+{
+  "note": "Files the grammar corpus check treats specially. `compiled`: files a repository's CI compiles with pinned backends, or its tests read as text. They keep the syntax their pinned compiler accepts and move with it (decisions/2026-12-31-open-surface-forms.md, Q11), so they are reported, not gated. `pending`: files that fail today and whose fix is in an open pull request. A pending file that starts to parse fails the check until its entry is removed.",
+  "compiled": {
+    "atto-durable-objects.atto": {"paths": ["guest/**"], "why": "durable-counter and native workflows compile guest/"},
+    "atto-pingora-clone.atto": {"paths": ["guest/**"], "why": "guest.yml and native-ci.sh compile guest/v0/main.atto"},
+    "atto-streaming-graph.atto": {"paths": ["src/main.atto"], "why": "native-graph.yml compiles src/main.atto with three backends"},
+    "atto-kafka-clone.atto": {"paths": ["guest/**", "tests/native/**", "tests/native_actor_isolation_guest.atto"], "why": "host-wire and native workflows compile these"},
+    "atto-orleans-demo.atto": {"paths": [], "why": "no CI compiles Atto source"},
+    "atto-saga-engine.atto": {"paths": ["src/**"], "why": "qualification.yml runs --check over source.roots = [\"src\"]"},
+    "atto-event-sourcing.atto": {"paths": ["src/**"], "why": "qualification.yml runs --check over source.roots = [\"src\"]"},
+    "atto-stdio-cli-demo.atto": {"paths": ["src/actor_pipeline.atto", "src/actors.atto", "src/batch_data.atto", "src/batched.atto", "src/capabilities.atto", "src/common.atto", "src/flow.atto", "src/functional.atto", "src/hosted.atto", "src/pipeline_support.atto", "src/rx.atto", "src/select-plan.atto", "src/select.atto", "src/services.atto", "src/tasks.atto"], "why": "native-ci.sh compiles nine variants; Python tests read the rest as text"}
+  },
+  "pending": {
+    "atto-durable-objects.atto/src/durable/contracts.atto": "atto-poc/atto-durable-objects.atto#30",
+    "atto-durable-objects.atto/src/durable/counter.atto": "atto-poc/atto-durable-objects.atto#30, #31",
+    "atto-durable-objects.atto/src/durable/directory.atto": "atto-poc/atto-durable-objects.atto#30",
+    "atto-durable-objects.atto/src/durable/lock_queue.atto": "atto-poc/atto-durable-objects.atto#30",
+    "atto-durable-objects.atto/src/main.atto": "atto-poc/atto-durable-objects.atto#30",
+    "atto-durable-objects.atto/tests/scenarios/durable_tip_self_test.atto": "atto-poc/atto-durable-objects.atto#30, #31"
+  }
+}

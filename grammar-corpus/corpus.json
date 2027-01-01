@@ -1,0 +1,683 @@
+{
+  "summary": "ATTO_GRAMMAR_CORPUS files=101 gated=64/64 pending_failing=6 compiled_accepted=4/31 failures=0",
+  "rows": [
+    {
+      "repo": "atto-durable-objects.atto",
+      "file": "guest/durable_counter.atto",
+      "kind": "compiled",
+      "accepted": false,
+      "at": "return - 1 ; } ⟦fi⟧",
+      "line": 6
+    },
+    {
+      "repo": "atto-durable-objects.atto",
+      "file": "guest/durable_counter_actor.atto",
+      "kind": "compiled",
+      "accepted": false,
+      "at": "durable actor Counter as state ⟦count⟧",
+      "line": 8
+    },
+    {
+      "repo": "atto-durable-objects.atto",
+      "file": "guest/durable_queue_actor.atto",
+      "kind": "compiled",
+      "accepted": false,
+      "at": "durable actor TenantQueue as state ⟦running⟧",
+      "line": 16
+    },
+    {
+      "repo": "atto-durable-objects.atto",
+      "file": "guest/tip/durable_counter.atto",
+      "kind": "compiled",
+      "accepted": true
+    },
+    {
+      "repo": "atto-durable-objects.atto",
+      "file": "guest/tip/durable_counter_actor.atto",
+      "kind": "compiled",
+      "accepted": false,
+      "at": "durable actor Counter as state ⟦count⟧",
+      "line": 6
+    },
+    {
+      "repo": "atto-durable-objects.atto",
+      "file": "src/durable/contracts.atto",
+      "kind": "pending",
+      "accepted": false,
+      "at": ". Epoch presented ) { ⟦super⟧",
+      "line": 25,
+      "pr": "atto-poc/atto-durable-objects.atto#30"
+    },
+    {
+      "repo": "atto-durable-objects.atto",
+      "file": "src/durable/counter.atto",
+      "kind": "pending",
+      "accepted": false,
+      "at": "const ids . OperationId operation ⟦;⟧",
+      "line": 139,
+      "pr": "atto-poc/atto-durable-objects.atto#30, #31"
+    },
+    {
+      "repo": "atto-durable-objects.atto",
+      "file": "src/durable/directory.atto",
+      "kind": "pending",
+      "accepted": false,
+      "at": "const ids . DurableObjectId target ⟦;⟧",
+      "line": 33,
+      "pr": "atto-poc/atto-durable-objects.atto#30"
+    },
+    {
+      "repo": "atto-durable-objects.atto",
+      "file": "src/durable/ids.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-durable-objects.atto",
+      "file": "src/durable/lock_queue.atto",
+      "kind": "pending",
+      "accepted": false,
+      "at": "pub final ids . ExecutionKey ⟦actor⟧",
+      "line": 43,
+      "pr": "atto-poc/atto-durable-objects.atto#30"
+    },
+    {
+      "repo": "atto-durable-objects.atto",
+      "file": "src/durable/storage.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-durable-objects.atto",
+      "file": "src/durable/wire.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-durable-objects.atto",
+      "file": "src/main.atto",
+      "kind": "pending",
+      "accepted": false,
+      "at": "/ durable / wire ; ⟦#![⟧",
+      "line": 35,
+      "pr": "atto-poc/atto-durable-objects.atto#30"
+    },
+    {
+      "repo": "atto-durable-objects.atto",
+      "file": "tests/scenarios/durable_tip_self_test.atto",
+      "kind": "pending",
+      "accepted": false,
+      "at": ". TenantId tenant , u64 ⟦actor⟧",
+      "line": 114,
+      "pr": "atto-poc/atto-durable-objects.atto#30, #31"
+    },
+    {
+      "repo": "atto-pingora-clone.atto",
+      "file": "guest/v0/main.atto",
+      "kind": "compiled",
+      "accepted": true
+    },
+    {
+      "repo": "atto-pingora-clone.atto",
+      "file": "src/gap-fill.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-pingora-clone.atto",
+      "file": "src/limits.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-pingora-clone.atto",
+      "file": "src/main.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-pingora-clone.atto",
+      "file": "src/policy.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-pingora-clone.atto",
+      "file": "src/pool.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-pingora-clone.atto",
+      "file": "src/wire.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-pingora-clone.atto",
+      "file": "tests/scenarios/features.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-pingora-clone.atto",
+      "file": "tests/scenarios/pool_expiry.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-pingora-clone.atto",
+      "file": "tests/scenarios/tip_self_test.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-streaming-graph.atto",
+      "file": "bench/workload.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-streaming-graph.atto",
+      "file": "docs/evidence.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-streaming-graph.atto",
+      "file": "formal/invariants.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-streaming-graph.atto",
+      "file": "src/adapters.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-streaming-graph.atto",
+      "file": "src/checkpoint_view.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-streaming-graph.atto",
+      "file": "src/graph_domain.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-streaming-graph.atto",
+      "file": "src/main.atto",
+      "kind": "compiled",
+      "accepted": false,
+      "at": "; } fnc contains ( ⟦borrow!⟧",
+      "line": 33
+    },
+    {
+      "repo": "atto-streaming-graph.atto",
+      "file": "src/operators.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-streaming-graph.atto",
+      "file": "src/oracle.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-streaming-graph.atto",
+      "file": "src/shapes.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-streaming-graph.atto",
+      "file": "tests/scenarios/streaming_graph_fixture.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-kafka-clone.atto",
+      "file": "guest/kafka_native_async_frame_preflight.atto",
+      "kind": "compiled",
+      "accepted": false,
+      "at": "chunk . size > remaining ⟦;⟧",
+      "line": 10
+    },
+    {
+      "repo": "atto-kafka-clone.atto",
+      "file": "guest/kafka_partition_stdio.atto",
+      "kind": "compiled",
+      "accepted": false,
+      "at": "define actor KafkaPartitionActor as ⟦let⟧",
+      "line": 9
+    },
+    {
+      "repo": "atto-kafka-clone.atto",
+      "file": "guest/partition_actor_smoke.atto",
+      "kind": "compiled",
+      "accepted": false,
+      "at": "define actor KafkaPartitionSmoke as ⟦let⟧",
+      "line": 7
+    },
+    {
+      "repo": "atto-kafka-clone.atto",
+      "file": "guest/partition_scalar_smoke.atto",
+      "kind": "compiled",
+      "accepted": false,
+      "at": "; if offset == 41 ⟦;⟧",
+      "line": 6
+    },
+    {
+      "repo": "atto-kafka-clone.atto",
+      "file": "src/admin/topics.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-kafka-clone.atto",
+      "file": "src/broker.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-kafka-clone.atto",
+      "file": "src/controller/raft.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-kafka-clone.atto",
+      "file": "src/groups/coordinator.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-kafka-clone.atto",
+      "file": "src/main.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-kafka-clone.atto",
+      "file": "src/partition/follower.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-kafka-clone.atto",
+      "file": "src/partition/leader.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-kafka-clone.atto",
+      "file": "src/partition/log.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-kafka-clone.atto",
+      "file": "src/partition/stdio_bridge.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-kafka-clone.atto",
+      "file": "src/protocol/records.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-kafka-clone.atto",
+      "file": "src/protocol/wire.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-kafka-clone.atto",
+      "file": "src/transactions/coordinator.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-kafka-clone.atto",
+      "file": "tests/native/net_actor_reject.atto",
+      "kind": "compiled",
+      "accepted": false,
+      "at": "define actor Counter as ⟦{⟧",
+      "line": 4
+    },
+    {
+      "repo": "atto-kafka-clone.atto",
+      "file": "tests/native/scalar_exact_source.atto",
+      "kind": "compiled",
+      "accepted": false,
+      "at": "define pub ⟦fnc⟧",
+      "line": 3
+    },
+    {
+      "repo": "atto-kafka-clone.atto",
+      "file": "tests/native_actor_isolation_guest.atto",
+      "kind": "compiled",
+      "accepted": false,
+      "at": ") ; fi self . ⟦end⟧",
+      "line": 10
+    },
+    {
+      "repo": "atto-kafka-clone.atto",
+      "file": "tests/scenarios/kafka_tip_self_test.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-orleans-demo.atto",
+      "file": "src/gap-fill.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-orleans-demo.atto",
+      "file": "src/grains.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-orleans-demo.atto",
+      "file": "src/identity.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-orleans-demo.atto",
+      "file": "src/main.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-orleans-demo.atto",
+      "file": "src/ontology.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-orleans-demo.atto",
+      "file": "src/silo.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-orleans-demo.atto",
+      "file": "src/store.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-orleans-demo.atto",
+      "file": "tests/scenarios/features.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-orleans-demo.atto",
+      "file": "tests/scenarios/globals.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-orleans-demo.atto",
+      "file": "tests/scenarios/orleans_fixture.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-orleans-demo.atto",
+      "file": "tests/scenarios/tuples.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-saga-engine.atto",
+      "file": "src/main.atto",
+      "kind": "compiled",
+      "accepted": false,
+      "at": "void { if ! ok ⟦;⟧",
+      "line": 29
+    },
+    {
+      "repo": "atto-saga-engine.atto",
+      "file": "tip/coordinator.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-saga-engine.atto",
+      "file": "tip/main.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-saga-engine.atto",
+      "file": "tip/parity_test.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-saga-engine.atto",
+      "file": "tip/participants.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-saga-engine.atto",
+      "file": "tip/policies.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-saga-engine.atto",
+      "file": "tip/saga.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-event-sourcing.atto",
+      "file": "src/main.atto",
+      "kind": "compiled",
+      "accepted": false,
+      "at": "{ if state == 4 ⟦;⟧",
+      "line": 2
+    },
+    {
+      "repo": "atto-event-sourcing.atto",
+      "file": "tip/cart.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-event-sourcing.atto",
+      "file": "tip/main.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-event-sourcing.atto",
+      "file": "tip/parity_test.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-event-sourcing.atto",
+      "file": "tip/schema.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-event-sourcing.atto",
+      "file": "tip/stream.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-stdio-cli-demo.atto",
+      "file": "src/actor_pipeline.atto",
+      "kind": "compiled",
+      "accepted": false,
+      "at": ") using state . write ⟦{⟧",
+      "line": 14
+    },
+    {
+      "repo": "atto-stdio-cli-demo.atto",
+      "file": "src/actors.atto",
+      "kind": "compiled",
+      "accepted": false,
+      "at": ". SQLiteService > db , ⟦take!⟧",
+      "line": 6
+    },
+    {
+      "repo": "atto-stdio-cli-demo.atto",
+      "file": "src/batch_data.atto",
+      "kind": "compiled",
+      "accepted": false,
+      "at": "pub module batch_data as pub ⟦define⟧",
+      "line": 6
+    },
+    {
+      "repo": "atto-stdio-cli-demo.atto",
+      "file": "src/batched.atto",
+      "kind": "compiled",
+      "accepted": false,
+      "at": "level , bool matched_only , ⟦take!⟧",
+      "line": 57
+    },
+    {
+      "repo": "atto-stdio-cli-demo.atto",
+      "file": "src/capabilities.atto",
+      "kind": "compiled",
+      "accepted": true
+    },
+    {
+      "repo": "atto-stdio-cli-demo.atto",
+      "file": "src/common.atto",
+      "kind": "compiled",
+      "accepted": false,
+      "at": "pub module demo as pub ⟦define⟧",
+      "line": 8
+    },
+    {
+      "repo": "atto-stdio-cli-demo.atto",
+      "file": "src/flow.atto",
+      "kind": "compiled",
+      "accepted": false,
+      "at": "level , bool matched_only , ⟦take!⟧",
+      "line": 34
+    },
+    {
+      "repo": "atto-stdio-cli-demo.atto",
+      "file": "src/functional.atto",
+      "kind": "compiled",
+      "accepted": false,
+      "at": "level , bool matched_only , ⟦take!⟧",
+      "line": 26
+    },
+    {
+      "repo": "atto-stdio-cli-demo.atto",
+      "file": "src/gap-fill.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-stdio-cli-demo.atto",
+      "file": "src/hosted.atto",
+      "kind": "compiled",
+      "accepted": false,
+      "at": "} pub fnc seed ( ⟦borrow!⟧",
+      "line": 8
+    },
+    {
+      "repo": "atto-stdio-cli-demo.atto",
+      "file": "src/latest-idioms.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-stdio-cli-demo.atto",
+      "file": "src/pipeline_support.atto",
+      "kind": "compiled",
+      "accepted": false,
+      "at": "pub module support as pub ⟦define⟧",
+      "line": 6
+    },
+    {
+      "repo": "atto-stdio-cli-demo.atto",
+      "file": "src/rx.atto",
+      "kind": "compiled",
+      "accepted": false,
+      "at": "level , bool matched_only , ⟦take!⟧",
+      "line": 27
+    },
+    {
+      "repo": "atto-stdio-cli-demo.atto",
+      "file": "src/select-plan.atto",
+      "kind": "compiled",
+      "accepted": true
+    },
+    {
+      "repo": "atto-stdio-cli-demo.atto",
+      "file": "src/select.atto",
+      "kind": "compiled",
+      "accepted": false,
+      "at": "> , String > > ⟦fair⟧",
+      "line": 8
+    },
+    {
+      "repo": "atto-stdio-cli-demo.atto",
+      "file": "src/services.atto",
+      "kind": "compiled",
+      "accepted": false,
+      "at": "pub module services as pub ⟦define⟧",
+      "line": 9
+    },
+    {
+      "repo": "atto-stdio-cli-demo.atto",
+      "file": "src/tasks.atto",
+      "kind": "compiled",
+      "accepted": false,
+      "at": ". SQLiteService > db , ⟦take!⟧",
+      "line": 7
+    },
+    {
+      "repo": "atto-stdio-cli-demo.atto",
+      "file": "verification/common_contracts.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-stdio-cli-demo.atto",
+      "file": "verification/json_text_object.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-stdio-cli-demo.atto",
+      "file": "verification/log_cursor.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-stdio-cli-demo.atto",
+      "file": "verification/structured_lookup_tasks.atto",
+      "kind": "gated",
+      "accepted": true
+    },
+    {
+      "repo": "atto-stdio-cli-demo.atto",
+      "file": "verification/typed_request_reply.atto",
+      "kind": "gated",
+      "accepted": true
+    }
+  ]
+}
