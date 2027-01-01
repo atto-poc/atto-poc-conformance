@@ -82,6 +82,12 @@ Generate an offline-readable matrix with one row per POC and columns for applica
 Benchmark the validator and dispatcher on synthetic manifests, reporting validation latency, throughput, peak memory and crash-safe recovery. No fabricated performance or conformance claims.
 <!-- /atto-poc-implementation-v2 -->
 
+## Owner rules
+
+`owner-rules/` checks the language owner's source rules (explicit returns,
+`using ... as @name`, call-site-only ownership operators) over the demo
+repositories. See [owner-rules/README.md](owner-rules/README.md).
+
 ## Grammar corpus
 
 `grammar-corpus/` checks that atto-spec's grammar accepts every demo file
