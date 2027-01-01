@@ -1,0 +1,43 @@
+name: owner-rules
+
+on:
+  pull_request:
+    paths:
+      - 'owner-rules/**'
+      - 'grammar-corpus/lanes.json'
+      - '.github/workflows/owner-rules.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'owner-rules/**'
+      - 'grammar-corpus/lanes.json'
+      - '.github/workflows/owner-rules.yml'
+  schedule:
+    - cron: '53 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  self-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -I -m unittest discover -s owner-rules -p 'test_*.py'
+
+  # The owner's rules hold in every demo file outside a CI-compiled lane.
+  # Not on pull requests: the demo repositories change through their own.
+  check:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out the demo repositories
+        run: |
+          for repo in atto-durable-objects.atto atto-pingora-clone.atto atto-streaming-graph.atto \
+                      atto-kafka-clone.atto atto-orleans-demo.atto atto-saga-engine.atto \
+                      atto-event-sourcing.atto atto-stdio-cli-demo.atto; do
+            git clone --quiet --depth 1 "https://github.com/atto-poc/${repo}.git" "demos/${repo}"
+          done
+      - run: python3 -I owner-rules/check.py demos/*
